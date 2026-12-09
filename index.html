@@ -169,6 +169,26 @@ body.revealed .top nav a.near{opacity:1;pointer-events:auto;transform:none}
 .join input{border:0;background:none;padding:8px 0;font-size:15px}
 .join input:focus{outline:none}
 .join .btn{min-height:38px;padding:8px 16px;font-size:14px}
+#regRow{margin-top:8px}
+.side:has(.panel:not([hidden])) #regRow{display:none}
+.side .panel select,.panel select{width:100%;font:16px "Inter Tight",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--edge);border-radius:8px;padding:10px 12px}
+.panel fieldset.opts{margin-top:12px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:8px;margin:6px 0}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 10px}
+.ghead h3{margin:0}
+.filt{display:flex;gap:8px;align-items:center;margin:0;font-size:14px;color:var(--mute)}
+.filt select,.tbl select,td select{font:inherit;font-size:14px;border:1px solid var(--edge);border-radius:8px;padding:6px 8px;background:#fff;color:var(--ink);max-width:260px}
+.tbls{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tbl{border-top:2px solid var(--ink);padding:12px 0;display:grid;gap:8px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto 64px auto;gap:8px;align-items:center}
+.tbl input{font-size:14px;padding:7px 10px}
+.tbl .tname{font:400 22px/1.1 "Instrument Serif",serif;padding:4px 8px}
+.tocc{font-size:13px;color:var(--mute);white-space:nowrap}
+.twho{margin:0;font-size:13px;color:var(--mute)}
+.tbl .acts{display:flex;gap:8px;flex-wrap:wrap}
+td.prof{font-size:13px;max-width:360px}
+td.prof i{font-style:normal;color:var(--mute)}
+.tseat{font-size:12px;color:var(--mute)}
 .steps h3{font:400 28px/1.1 "Instrument Serif",serif;margin:0}
 .steps p{margin:6px 0 0;font-size:15px;color:var(--mute)}
 .steps .addr{font:italic 400 30px/1.15 "Instrument Serif",serif;filter:blur(calc(var(--rev,1)*7px))}
@@ -219,30 +239,40 @@ body[data-view="landing"] .stage{max-width:none}
     </div>
     <aside class="side" id="invitacion" data-v="event" aria-label="La cena">
     <dl class="facts">
-      <div><dt>Cuándo</dt><dd id="iWhen">—</dd></div>
+      <div><dt>Cuándo</dt><dd id="iWhen">—</dd><dd class="sub" id="iWhenSub"></dd></div>
       <div><dt>Dónde</dt><dd id="iWhere">—</dd><dd class="sub" id="iWhereSub"></dd></div>
       <div><dt>Cuántos</dt><dd id="iHow">—</dd><dd class="sub" id="iHowSub"></dd></div>
     </dl>
+    <div class="row" id="regRow"><button class="btn" id="regBtn" type="button">Apuntarme</button></div>
     <div class="panel" id="panel" hidden role="region" aria-labelledby="pTitle">
       <button class="close" id="pClose" type="button" aria-label="Cerrar">×</button>
-      <h2 id="pTitle">Sitio</h2>
+      <h2 id="pTitle">Apúntate</h2>
       <p id="pText"></p>
       <form id="form" autocomplete="on">
         <label for="fName">Tu nombre</label>
         <input id="fName" name="name" maxlength="40" required>
-        <div class="fld" data-f="email"><label for="fEmail">Email (solo lo ve quien organiza)</label>
-        <input id="fEmail" name="email" type="email" maxlength="80"></div>
-        <div class="fld" data-f="note"><label for="fNote">Alergias o algo que debamos saber</label>
-        <textarea id="fNote" name="note" maxlength="200" rows="2"></textarea></div>
+        <div class="fld" data-f="email"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" maxlength="80"></div>
+        <fieldset class="fld opts" data-f="dates"><legend>¿Qué fechas te van?</legend><div id="fDates"></div></fieldset>
+        <div class="fld" data-f="food"><label for="fFood">Qué te apetece cenar</label><input id="fFood" maxlength="120" placeholder="Japonés, italiano, de cuchara…"></div>
+        <div class="fld" data-f="diet"><label for="fDiet">Dieta y alergias</label><input id="fDiet" maxlength="120" placeholder="Vegetariano, sin gluten…"></div>
+        <div class="fld" data-f="interests"><label for="fInt">De qué te gusta hablar</label><input id="fInt" maxlength="160" placeholder="Arte, tecnología, viajes…"></div>
+        <div class="f2">
+          <div class="fld" data-f="lang"><label for="fLang">Idiomas</label><input id="fLang" maxlength="80" placeholder="Español, inglés…"></div>
+          <div class="fld" data-f="age"><label for="fAge">Edad</label><select id="fAge"><option value="">Prefiero no decirlo</option><option>18–25</option><option>26–35</option><option>36–45</option><option>46–60</option><option>Más de 60</option></select></div>
+        </div>
+        <div class="fld" data-f="with"><label for="fWith">Con quién te gustaría sentarte</label><input id="fWith" maxlength="120"></div>
+        <div class="fld" data-f="avoid"><label for="fAvoid">Con quién prefieres no coincidir</label><input id="fAvoid" maxlength="120"></div>
+        <div class="fld" data-f="note"><label for="fNote">Algo más que debamos saber</label><textarea id="fNote" name="note" maxlength="200" rows="2"></textarea></div>
         <div class="f2 socials">
           <div class="fld" data-f="instagram"><label for="fIg">Instagram</label><input id="fIg" maxlength="80" placeholder="@usuario"></div>
           <div class="fld" data-f="x"><label for="fX">X / Twitter</label><input id="fX" maxlength="80" placeholder="@usuario"></div>
           <div class="fld" data-f="linkedin"><label for="fLi">LinkedIn</label><input id="fLi" maxlength="80" placeholder="usuario o enlace"></div>
           <div class="fld" data-f="github"><label for="fGh">GitHub</label><input id="fGh" maxlength="80" placeholder="usuario"></div>
         </div>
-        <div class="row"><button class="btn" id="fGo" type="submit">Me siento aquí</button></div>
+        <p class="sample">Solo quien organiza ve tus respuestas.</p>
+        <div class="row"><button class="btn" id="fGo" type="submit">Apuntarme</button></div>
       </form>
-      <div class="row" id="mineRow" hidden><button class="btn ghost" id="release" type="button">Dejar mi sitio</button></div>
+      <div class="row" id="mineRow" hidden><button class="btn ghost" id="release" type="button">Borrarme</button></div>
     </div>
     </aside>
     <ol class="steps" id="steps" data-v="landing" aria-label="Cómo funciona">
@@ -263,39 +293,31 @@ body[data-view="landing"] .stage{max-width:none}
 
 <section class="band org" id="org" data-v="org"><div class="wrap">
   <h2>Organizar</h2>
-  <p class="sample" id="orgNo">Esta parte es solo para quien monta las cenas. Si te han invitado, abre el enlace que te enviaron.</p>
+  <p class="sample" id="orgNo">Esta parte es solo para quien monta las gulas. Si te han invitado, abre el enlace que te enviaron.</p>
   <div id="orgBody" hidden>
   <div class="orggrid">
     <form id="newEv">
-      <h3 id="evFormT">Nueva cena</h3>
-      <div class="f2"><div><label for="eDate">Día</label><input id="eDate" type="date" required></div><div><label for="eTime">Hora</label><input id="eTime" type="time" value="21:00" required></div></div>
-      <div class="f2"><div><label for="eCity">Ciudad</label><input id="eCity" value="Madrid" maxlength="40" required></div><div><label for="eSeats">Personas</label><input id="eSeats" type="number" min="2" max="16" value="12" required></div></div>
-      <label for="eAddr">Dirección exacta (nadie la ve hasta ese día)</label>
-      <input id="eAddr" maxlength="140" placeholder="Restaurante, calle y número">
-      <fieldset class="opts"><legend>Invitados</legend>
-        <label class="chk"><input type="checkbox" id="eVisible" checked> Se ven entre sí</label>
-        <label class="chk"><input type="checkbox" id="eApproval"> Apruebo yo a cada uno (lista de espera)</label>
+      <h3 id="evFormT">Nueva gula</h3>
+      <div class="f2"><div><label for="eCity">Ciudad</label><input id="eCity" value="Madrid" maxlength="40" required></div><div><label for="eSeats">Personas por mesa</label><input id="eSeats" type="number" min="2" max="16" value="10" required></div></div>
+      <fieldset class="opts"><legend>Fechas posibles</legend><div id="eDates"></div><button class="mini" type="button" id="eAddDate">+ Otra fecha</button></fieldset>
+      <fieldset class="opts"><legend>Comensales</legend>
+        <label class="chk"><input type="checkbox" id="eVisible" checked> Los de una misma mesa se ven entre sí</label>
       </fieldset>
-      <fieldset class="opts"><legend>Qué les pido, además del nombre</legend>
-        <div class="chks">
-          <label class="chk"><input type="checkbox" data-f="email" checked> Email</label>
-          <label class="chk"><input type="checkbox" data-f="note" checked> Notas</label>
-          <label class="chk"><input type="checkbox" data-f="instagram"> Instagram</label>
-          <label class="chk"><input type="checkbox" data-f="x"> X / Twitter</label>
-          <label class="chk"><input type="checkbox" data-f="linkedin"> LinkedIn</label>
-          <label class="chk"><input type="checkbox" data-f="github"> GitHub</label>
-        </div>
-      </fieldset>
-      <div class="row"><button class="btn" type="submit" id="evGo">Crear cena e invitación</button><button class="btn ghost" type="button" id="evCancel" hidden>Cancelar</button></div>
-      <p class="sample">De 2 a 16 personas. Todo se puede cambiar después.</p>
+      <fieldset class="opts"><legend>Qué les pido al apuntarse, además del nombre</legend><div class="chks" id="eFields"></div></fieldset>
+      <div class="row"><button class="btn" type="submit" id="evGo">Crear gula</button><button class="btn ghost" type="button" id="evCancel" hidden>Cancelar</button></div>
+      <p class="sample">Con más de una fecha, cada comensal marca las que le van. Todo se puede cambiar después.</p>
     </form>
     <div>
-      <h3>Tus cenas</h3>
+      <h3>Tus gulas</h3>
       <div id="evList"></div>
     </div>
   </div>
-  <h3 id="gTitle">Invitados</h3>
-  <div class="scroll"><table><thead><tr><th>Sitio</th><th>Nombre</th><th>Estado</th><th>Email</th><th>Notas</th><th>Redes</th><th></th></tr></thead><tbody id="orgRows"></tbody></table></div>
+  <div id="gBox">
+    <div class="ghead"><h3 id="gTitle">Mesas</h3><button class="mini" id="addTbl" type="button">+ Añadir mesa</button></div>
+    <div class="tbls" id="tblList"></div>
+    <div class="ghead"><h3 id="rTitle">Inscritos</h3><label class="filt">Fecha <select id="rFilter"></select></label></div>
+    <div class="scroll"><table><thead><tr><th>Nombre</th><th>Fechas</th><th>Perfil</th><th>Mesa</th><th></th></tr></thead><tbody id="orgRows"></tbody></table></div>
+  </div>
   </div>
 </div></section>
 
@@ -333,7 +355,9 @@ const MASKS = [
   {n:'Fiamma', p:'swirl', a:'#2a2a29', b:'#121212', c:'feathers'},
   {n:'Perla', p:'dots', a:'#181818', b:'#b0b0ad', c:'fleur', metal:.35}
 ];
-const FIELDS = [['email', 'fEmail', 80], ['note', 'fNote', 200], ['instagram', 'fIg', 80], ['x', 'fX', 80], ['linkedin', 'fLi', 80], ['github', 'fGh', 80]];
+const FIELDS = [['email', 'fEmail', 80, 'Email'], ['food', 'fFood', 120, 'Qué le apetece cenar'], ['diet', 'fDiet', 120, 'Dieta y alergias'], ['interests', 'fInt', 160, 'Intereses'], ['lang', 'fLang', 80, 'Idiomas'], ['age', 'fAge', 12, 'Edad'], ['with', 'fWith', 120, 'Con quién quiere sentarse'], ['avoid', 'fAvoid', 120, 'Con quién no'], ['note', 'fNote', 200, 'Notas'], ['instagram', 'fIg', 80, 'Instagram'], ['x', 'fX', 80, 'X / Twitter'], ['linkedin', 'fLi', 80, 'LinkedIn'], ['github', 'fGh', 80, 'GitHub']];
+const DEF_F = ['email', 'food', 'diet', 'interests', 'note'];
+const PROF = [['food', 'Cena'], ['diet', 'Dieta'], ['interests', 'Intereses'], ['lang', 'Idiomas'], ['age', 'Edad'], ['with', 'Con'], ['avoid', 'Evitar'], ['note', 'Nota'], ['email', 'Email']];
 const SOC = {instagram: 'IG', x: 'X', linkedin: 'in', github: 'GH'};
 const maskOf = k => MASKS[(k - 1) % MASKS.length];
 
@@ -341,7 +365,7 @@ let N = 12, eid = null, ev = null, missing = false, eventsLoaded = false, orgSel
 let sp = 0;
 let view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : 'landing'; document.body.dataset.view = view;
 let events = new Map(), seatsAll = new Map(), contactsAll = new Map(), secrets = new Map(), myContact = {};
-let docs = [], assigned = new Map(), prev = new Map();
+let regs = [], myReg = null, myTable = null, mySeat = null, assigned = new Map(), prev = new Map();
 let store = null, me = null, sel = null, hover = null, ready = false, overview = false;
 let G = null, seatObjs = [], portrait = null, L = 1;
 
@@ -555,7 +579,7 @@ function fit(){
   portrait = w/h < .95; base = {el: portrait ? .72 : .5, az: .42};
   if (!cs) cs = {az: base.az - .5, el: base.el + .15, d: distFor(base.el, L/2 + CH + .35)*1.35, look: new THREE.Vector3(0, TH*.5, 0)};
 }
-function focusSeat(){ if (sel) return sel; const mine = myDoc(); return mine && !overview && assigned.get(mine.seat)?.id === me ? mine.seat : null; }
+function focusSeat(){ return mySeat && !overview ? mySeat : null; }
 const smooth = p => p*p*(3 - 2*p);
 const angd = (a, b) => { let d = (a - b) % (Math.PI*2); if (d > Math.PI) d -= Math.PI*2; if (d < -Math.PI) d += Math.PI*2; return d; };
 const v3 = new THREE.Vector3(), lookT = new THREE.Vector3(), MQ = new THREE.Matrix4(), QW = new THREE.Quaternion(), QS = new THREE.Quaternion(), QY = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), UPC = new THREE.Vector3(), P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), QL = new THREE.Quaternion();
@@ -605,20 +629,16 @@ function pick(e){ const r = fig.getBoundingClientRect(); mouse.set(((e.clientX -
   ray.setFromCamera(mouse, G.cam); const hit = ray.intersectObjects(G.hits, false)[0]; return hit ? hit.object.userData.k : null; }
 
 /* ---------- state ---------- */
-function myDoc(){ return docs.find(d => d.id === me); }
-function statusOf(e, uid){ const v = e.decisions[uid]; return v === 'no' ? 'no' : !e.approval || v === 'ok' ? 'ok' : 'wait'; }
 function seeAll(){ return !!(ev && (ev.visible || (store && store.isOwner))); }
-function first(n){ return n.split(/\s+/)[0].slice(0, 14); }
-function bookable(){ return ev && !missing && ev.date >= todayStr(); }
-function resolve(){
-  const sorted = docs.filter(d => d.status !== 'no').sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
-  const m = new Map(), lost = [];
-  for (const d of sorted){ if (d.seat >= 1 && d.seat <= N && !m.has(d.seat)) m.set(d.seat, d); else lost.push(d); }
-  return {m, lost};
-}
+function first(n){ return String(n || '').split(/\s+/)[0].slice(0, 14); }
+function lastDate(e){ return e && e.dates.length ? e.dates[e.dates.length - 1].d : ''; }
+function bookable(){ return ev && !missing && lastDate(ev) >= todayStr(); }
+function fmtShort(s){ return parseDay(s).toLocaleDateString('es-ES', {weekday: 'short', day: 'numeric', month: 'short'}); }
+function regsOf(id){ const out = []; for (const [uid, data] of seatsAll){ const x = data && data[id]; if (x && typeof x === 'object') out.push({id: uid, name: String(x.name || 'Comensal').slice(0, 40), at: +x.at || 0}); } return out.sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1)); }
+function seatsIn(e, tid, regs){ const ids = new Set(regs.map(r => r.id)), m = new Map(); for (const [uid, a] of Object.entries(e.assign)) if (a.t === tid && ids.has(uid) && !m.has(a.seat)) m.set(a.seat, uid); return m; }
 function pickDefault(){
-  const list = [...events.values()].sort((a, b) => a.date < b.date ? -1 : 1), today = todayStr();
-  return (list.find(e => e.date >= today) || list[list.length - 1] || null)?.id || null;
+  const today = todayStr(), list = [...events.values()].sort((a, b) => lastDate(a) < lastDate(b) ? -1 : 1);
+  return (list.find(e => lastDate(e) >= today) || list[list.length - 1] || null)?.id || null;
 }
 function route(){
   const m = location.hash.match(/^#e-([a-z0-9]{4,16})$/);
@@ -630,138 +650,187 @@ function route(){
   else eid = null;
   recompute(); storyP();
 }
-function recompute(cached){
+function recompute(){
   ev = eid && !missing ? events.get(eid) || null : null;
-  const n = ev ? Math.min(MAXS, Math.max(2, ev.seats|0)) : 12;
-  docs = [];
-  if (ev) for (const [uid, data] of seatsAll){ const x = data && data[eid]; if (x && typeof x === 'object') docs.push({id: uid, seat: Math.round(+x.seat), name: String(x.name || 'Invitado').slice(0, 40), at: +x.at || 0, status: statusOf(ev, uid)}); }
-  const r = resolve(); assigned = r.m;
-  const mineLost = r.lost.find(d => d.id === me && d.status !== 'no' && d.seat <= n && r.m.get(d.seat)?.id !== me);
-  if (mineLost && !cached && store){ toast(`Alguien eligió el sitio ${mineLost.seat} un instante antes. Elige otro.`); store.release(eid).catch(() => {}); }
+  regs = ev ? regsOf(eid) : [];
+  myReg = regs.find(r => r.id === me) || null;
+  const a = ev && myReg ? ev.assign[me] : null;
+  myTable = a && ev.tables[a.t] ? {id: a.t, ...ev.tables[a.t]} : null;
+  assigned = new Map(); mySeat = null;
+  let n = ev ? ev.size : 12;
+  if (view === 'event' && myTable){
+    n = myTable.seats;
+    const names = new Map(regs.map(r => [r.id, r.name]));
+    for (const [seat, uid] of seatsIn(ev, myTable.id, regs)) if (seat >= 1 && seat <= n) assigned.set(seat, {id: uid, name: names.get(uid)});
+    if (assigned.get(a.seat)?.id === me) mySeat = a.seat;
+  }
+  n = Math.min(MAXS, Math.max(2, n | 0));
   if (n !== N){ N = n; if (G) buildTable(); }
   paint();
 }
 
 /* ---------- UI ---------- */
 function paint(rebuilt){
-  const mine = myDoc(), mineOk = mine && assigned.get(mine.seat)?.id === me, all = seeAll();
+  const all = seeAll(), showTable = view === 'event' && !!myTable;
+  tagBox.hidden = !showTable;
   seatObjs.forEach(o => {
-    const d = assigned.get(o.k), was = prev.get(o.k), wait = d && d.status === 'wait', hide = d && d.id !== me && !all;
-    o.tag.classList.toggle('taken', !!d); o.tag.classList.toggle('mine', !!d && d.id === me); o.tag.classList.toggle('sel', sel === o.k && !d); o.tag.classList.toggle('wait', !!wait);
-    o.tag.textContent = !d ? o.k : d.id === me ? (wait ? 'Tú · en espera' : 'Tú · ' + first(d.name)) : hide ? (wait ? 'En espera' : 'Ocupado') : first(d.name) + (wait ? ' · en espera' : '');
-    o.tag.setAttribute('aria-label', `Sitio ${o.k}, ${!d ? 'libre' : d.id === me ? (wait ? 'tu solicitud, en espera' : 'tu sitio') : hide ? (wait ? 'en espera' : 'ocupado') : (wait ? 'en espera: ' : 'ocupado por ') + d.name}`);
-    const nm = view === 'landing' ? o.name : d && !hide && !wait ? first(d.name) : null;
+    const d = assigned.get(o.k), was = prev.get(o.k), hide = d && d.id !== me && !all;
+    o.tag.classList.toggle('taken', !!d); o.tag.classList.toggle('mine', !!d && d.id === me); o.tag.classList.remove('sel', 'wait');
+    o.tag.textContent = !d ? o.k : d.id === me ? 'Tú' : hide ? 'Ocupado' : first(d.name);
+    o.tag.setAttribute('aria-label', `Sitio ${o.k}, ${!d ? 'libre' : d.id === me ? 'tu sitio' : hide ? 'ocupado' : d.name}`);
+    const nm = view === 'landing' ? o.name : d && !hide ? first(d.name) : null;
     if (nm !== o.name){ o.name = nm; if (o.cmat.map) o.cmat.map.dispose(); o.cmat.map = nm ? cardTexture(nm) : null; o.cmat.needsUpdate = true; }
     if (d && !rebuilt && (!was || was.id !== d.id)){ o.tag.classList.remove('arrive'); void o.tag.offsetWidth; o.tag.classList.add('arrive'); }
   });
   prev = new Map(assigned);
-  const free = N - assigned.size, city = ev ? ev.city : '';
+  const city = ev ? ev.city : '';
   if (view === 'landing'){ $('h1a').textContent = 'Una mesa, una ciudad y una dirección'; $('h1b').textContent = 'que nadie conoce hasta el mismo día.'; }
-  else if (!eventsLoaded){ $('h1a').textContent = 'Una mesa, una ciudad y una dirección'; $('h1b').textContent = 'Cargando la invitación…'; }
-  else if (missing){ $('h1a').textContent = 'Esta invitación ya no existe.'; $('h1b').textContent = 'Puede que la cena se haya cancelado. Pide un enlace nuevo a quien organiza.'; }
-  else if (!ev){ $('h1a').textContent = 'Todavía no hay mesa.'; $('h1b').textContent = 'Todavía no hay ninguna convocada. Cuando la haya, la mesa estará aquí.'; }
-  else { $('h1a').textContent = `Una cena para ${NUM[N] || N} en ${city}.`; $('h1b').textContent = bookable() ? 'La dirección exacta, el mismo día. Elige tu silla.' : 'Esta cena ya se celebró.'; }
-  const sec = eid ? secrets.get(eid) : null;
-  $('iWhen').textContent = ev ? `${fmtDay(ev.date)}, ${ev.time}` : 'Por convocar';
-  $('iWhere').textContent = ev ? (ev.address || city) : '—';
-  $('iWhereSub').textContent = !ev ? '' : ev.address ? city : store && store.isOwner && sec ? `Dirección, solo para ti hasta ese día: ${sec}` : 'El organizador indicará dónde exactamente.';
-  $('iHow').textContent = ev ? `${N} personas` : '—';
-  $('iHowSub').textContent = !ev || !ready ? '' : free ? `${free} ${free === 1 ? 'sitio libre' : 'sitios libres'}` : 'Mesa completa';
-  $('hint').textContent = view === 'landing' ? '' : !ev ? (missing ? 'Invitación no encontrada' : 'Aún no hay cena convocada') : mine && mine.status === 'no' ? 'Esta vez no ha podido ser. Habla con quien organiza.' : mineOk ? (mine.status === 'wait' ? `Tu solicitud para el sitio ${mine.seat} está en espera.` : `Tu sitio es el ${mine.seat}.`) : !bookable() ? 'Esta cena ya pasó' : free ? 'Toca una silla para elegir tu sitio' : 'No quedan sitios libres';
-  $('viewBtn').hidden = !mineOk; $('viewBtn').textContent = overview ? 'Volver a mi sitio' : 'Ver la mesa entera';
+  else if (!eventsLoaded){ $('h1a').textContent = 'Una gula'; $('h1b').textContent = 'Cargando la invitación…'; }
+  else if (missing){ $('h1a').textContent = 'Esta invitación ya no existe.'; $('h1b').textContent = 'Puede que la gula se haya cancelado. Pide un enlace nuevo a quien organiza.'; }
+  else if (!ev){ $('h1a').textContent = 'Todavía no hay ninguna gula.'; $('h1b').textContent = 'Cuando la haya, estará aquí.'; }
+  else if (!bookable() && !myTable){ $('h1a').textContent = `Una gula en ${city}.`; $('h1b').textContent = 'Esta gula ya se celebró.'; }
+  else if (myTable){ $('h1a').textContent = `${myTable.name}, ${fmtDay(myTable.d).toLowerCase()}.`; $('h1b').textContent = myTable.address ? 'Ya es el día: esta es la dirección.' : 'La dirección exacta, el mismo día.'; }
+  else if (myReg){ $('h1a').textContent = `Una gula en ${city}.`; $('h1b').textContent = 'Ya estás apuntado. Pronto tendrás mesa.'; }
+  else { $('h1a').textContent = `Una gula en ${city}.`; $('h1b').textContent = 'Apúntate y te sentamos a la mesa.'; }
+  const sec = eid ? secrets.get(eid) || {} : {};
+  const one = ev && ev.dates.length === 1 ? ev.dates[0] : null;
+  $('iWhen').textContent = !ev ? 'Por convocar' : myTable ? `${fmtDay(myTable.d)}, ${myTable.t}` : one ? `${fmtDay(one.d)}, ${one.t}` : ev.dates.length ? `${ev.dates.length} fechas posibles` : 'Por convocar';
+  $('iWhenSub').textContent = ev && !myTable && !one ? ev.dates.map(x => `${fmtShort(x.d)} ${x.t}`).join(' · ') : '';
+  $('iWhere').textContent = ev ? (myTable && myTable.address) || city : '—';
+  $('iWhereSub').textContent = !ev ? '' : myTable && myTable.address ? city : store && store.isOwner && myTable && sec[myTable.id] ? `Dirección, solo para ti hasta ese día: ${sec[myTable.id]}` : 'El organizador indicará dónde exactamente.';
+  $('iHow').textContent = !ev ? '—' : myTable ? `${assigned.size} de ${N} en tu mesa` : `${regs.length} ${regs.length === 1 ? 'apuntado' : 'apuntados'}`;
+  $('iHowSub').textContent = !ev || myTable ? '' : `Mesas de ${ev.size}`;
+  $('hint').textContent = view === 'landing' ? '' : !ev ? (missing ? 'Invitación no encontrada' : 'Aún no hay ninguna gula') : myTable ? (mySeat ? `${myTable.name} · tu sitio es el ${mySeat}` : myTable.name) : myReg ? 'Estás apuntado. Cuando te asignen mesa, la verás aquí.' : !bookable() ? 'Esta gula ya pasó' : 'Apúntate y quien organiza te asignará una mesa.';
+  $('viewBtn').hidden = !mySeat; $('viewBtn').textContent = overview ? 'Volver a mi sitio' : 'Ver la mesa entera';
+  $('regBtn').textContent = myReg ? 'Mis preferencias' : 'Apuntarme'; $('regRow').hidden = !ev || (!bookable() && !myReg);
+  $('invitados').hidden = !showTable;
   const ol = $('guests'); ol.textContent = '';
-  for (let k = 1; k <= N; k++){
-    const d = assigned.get(k), li = document.createElement('li'), n = document.createElement('span'), w = document.createElement('span');
-    const wait = d && d.status === 'wait', hide = d && d.id !== me && !all;
-    n.className = 'n'; n.textContent = k; w.className = 'who'; w.textContent = !d ? 'Libre' : hide ? (wait ? 'En espera' : 'Ocupado') : d.name + (wait ? ' · en espera' : '');
-    if (!d) li.className = 'empty'; else if (wait) li.className = 'wait'; li.append(n, w);
+  if (showTable) for (let k = 1; k <= N; k++){
+    const d = assigned.get(k), li = document.createElement('li'), n = document.createElement('span'), w = document.createElement('span'), hide = d && d.id !== me && !all;
+    n.className = 'n'; n.textContent = k; w.className = 'who'; w.textContent = !d ? 'Libre' : hide ? 'Ocupado' : d.name;
+    if (!d) li.className = 'empty'; li.append(n, w);
     if (d && d.id === me){ const y = document.createElement('span'); y.className = 'you'; y.textContent = 'tú'; li.append(y); }
-    li.dataset.k = k; ol.append(li);
+    ol.append(li);
   }
   paintOrg();
 }
 
 function inviteLink(id){ return (store && store.local ? location.href.split('#')[0] : ART_URL) + '#e-' + id; }
 function btn(label, fn, cls = 'mini'){ const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.onclick = fn; return b; }
+function el(tag, cls, text){ const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+async function act(b, fn){ b.disabled = true; try { await fn(); } catch(e){ toast('No se pudo guardar'); } b.disabled = false; }
+let rFilter = '';
 function paintOrg(){
   const own = !!(store && store.isOwner); $('orgNo').hidden = own; $('orgBody').hidden = !own; $('orgLink').hidden = store && !own; $('orgL').hidden = $('orgLink').hidden;
   if (!own) return;
   const list = $('evList'); list.textContent = '';
-  const evs = [...events.values()].sort((a, b) => a.date < b.date ? 1 : -1);
-  if (!evs.length){ const p = document.createElement('p'); p.className = 'sample'; p.textContent = 'Aún no has creado ninguna cena. Rellena el formulario y te daremos el enlace de invitación.'; list.append(p); }
+  const evs = [...events.values()].sort((a, b) => lastDate(a) < lastDate(b) ? 1 : -1);
+  if (!evs.length) list.append(el('p', 'sample', 'Aún no has creado ninguna gula. Rellena el formulario y te daremos el enlace para compartir.'));
   evs.forEach(e => {
-    const box = document.createElement('div'); box.className = 'ev' + (e.id === orgSel ? ' cur' : '');
-    const h = document.createElement('div'); h.className = 'h'; const b = document.createElement('b'); b.textContent = `${fmtDay(e.date)} · ${e.city}`;
-    let ok = 0, wt = 0; for (const [uid, d] of seatsAll) if (d && d[e.id] && +d[e.id].seat <= e.seats){ const st = statusOf(e, uid); if (st === 'ok') ok++; else if (st === 'wait') wt++; }
-    const s = document.createElement('span'); s.textContent = `${e.time} · ${ok} de ${e.seats} sitios` + (wt ? ` · ${wt} en espera` : '') + (e.visible ? '' : ' · ocultos entre sí');
-    h.append(b, s);
-    const link = document.createElement('input'); link.readOnly = true; link.value = inviteLink(e.id); link.setAttribute('aria-label', 'Enlace de invitación'); link.onfocus = () => link.select();
-    const acts = document.createElement('div'); acts.className = 'acts';
-    acts.append(btn('Copiar invitación', () => { navigator.clipboard?.writeText(link.value).then(() => toast('Invitación copiada'), () => { link.focus(); toast('Copia el enlace a mano'); }) ?? (link.focus(), toast('Copia el enlace a mano')); }));
-    if (e.id !== orgSel) acts.append(btn('Ver invitados', () => { orgSel = e.id; route(); $('gTitle').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); }));
-    acts.append(btn('Editar', () => startEdit(e)));
-    acts.append(btn('Abrir su mesa', () => { location.hash = 'e-' + e.id; }));
-    const sec = secrets.get(e.id);
-    if (sec && !e.address) acts.append(btn('Desvelar dirección ya', async () => { try { await store.reveal(e.id, sec); toast('Dirección desvelada a los invitados'); } catch(err){ toast('No se pudo desvelar'); } }));
+    const rs = regsOf(e.id), ids = new Set(rs.map(r => r.id)), seated = Object.entries(e.assign).filter(([uid, a]) => ids.has(uid) && e.tables[a.t]).length, nt = Object.keys(e.tables).length;
+    const box = el('div', 'ev' + (e.id === orgSel ? ' cur' : '')), h = el('div', 'h');
+    h.append(el('b', '', `${e.city} · ${e.dates.length > 1 ? e.dates.map(x => fmtShort(x.d)).join(', ') : e.dates[0] ? fmtDay(e.dates[0].d) : 'sin fecha'}`),
+      el('span', '', `${rs.length} ${rs.length === 1 ? 'apuntado' : 'apuntados'} · ${nt} ${nt === 1 ? 'mesa' : 'mesas'} · ${seated} con mesa` + (e.visible ? '' : ' · ocultos entre sí')));
+    const link = document.createElement('input'); link.readOnly = true; link.value = inviteLink(e.id); link.setAttribute('aria-label', 'Enlace para apuntarse'); link.onfocus = () => link.select();
+    const acts = el('div', 'acts');
+    acts.append(btn('Copiar enlace', () => { navigator.clipboard?.writeText(link.value).then(() => toast('Enlace copiado'), () => { link.focus(); toast('Copia el enlace a mano'); }) ?? (link.focus(), toast('Copia el enlace a mano')); }));
+    if (e.id !== orgSel) acts.append(btn('Ver mesas e inscritos', () => { orgSel = e.id; route(); $('gBox').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); }));
+    acts.append(btn('Editar', () => startEdit(e)), btn('Abrir su página', () => { location.hash = 'e-' + e.id; }));
+    const sec = secrets.get(e.id) || {}, hidden = Object.keys(e.tables).filter(t => sec[t] && !e.tables[t].address);
+    if (hidden.length) acts.append(btn('Desvelar direcciones ya', async () => { try { for (const t of hidden) await store.reveal(e.id, t, sec[t]); toast('Direcciones desveladas'); } catch(err){ toast('No se pudo desvelar'); } }));
     let armed = false;
-    const del = btn('Borrar', async () => { if (!armed){ armed = true; del.textContent = '¿Seguro? Pulsa otra vez'; return; } try { await store.deleteEvent(e.id); toast('Cena borrada'); } catch(err){ toast('No se pudo borrar'); } });
-    acts.append(del);
-    box.append(h, link, acts); list.append(box);
+    const del = btn('Borrar', async () => { if (!armed){ armed = true; del.textContent = '¿Seguro? Pulsa otra vez'; return; } try { await store.deleteEvent(e.id); toast('Gula borrada'); } catch(err){ toast('No se pudo borrar'); } });
+    acts.append(del); box.append(h, link, acts); list.append(box);
   });
-  $('gTitle').textContent = ev ? `Invitados · ${fmtDay(ev.date)}, ${ev.city}` : 'Invitados';
+  $('gBox').hidden = !ev;
+  if (!ev) return;
+  $('gTitle').textContent = `Mesas · ${ev.city}`;
+  const sec = secrets.get(eid) || {}, names = new Map(regs.map(r => [r.id, r.name])), tl = $('tblList'); tl.textContent = '';
+  const tids = Object.keys(ev.tables).sort((a, b) => (ev.tables[a].d + ev.tables[a].name).localeCompare(ev.tables[b].d + ev.tables[b].name, 'es', {numeric: true}));
+  if (!tids.length) tl.append(el('p', 'sample', 'Todavía no hay mesas. Añade una por cada cena que quieras montar y luego reparte a los inscritos.'));
+  tids.forEach(tid => {
+    const t = ev.tables[tid], occ = seatsIn(ev, tid, regs), box = el('div', 'tbl');
+    const nm = document.createElement('input'); nm.value = t.name; nm.maxLength = 40; nm.setAttribute('aria-label', 'Nombre de la mesa'); nm.className = 'tname';
+    const ds = document.createElement('select'); ds.setAttribute('aria-label', 'Fecha');
+    const opts = ev.dates.some(x => x.d === t.d && x.t === t.t) ? ev.dates : [{d: t.d, t: t.t}, ...ev.dates];
+    opts.forEach(x => { const o = new Option(`${fmtShort(x.d)} · ${x.t}`, `${x.d}|${x.t}`); if (x.d === t.d && x.t === t.t) o.selected = true; ds.append(o); });
+    const st = document.createElement('input'); st.type = 'number'; st.min = 2; st.max = MAXS; st.value = t.seats; st.setAttribute('aria-label', 'Plazas'); st.className = 'tseats';
+    const ad = document.createElement('input'); ad.maxLength = 140; ad.value = sec[tid] || t.address || ''; ad.placeholder = 'Dirección (nadie la ve hasta ese día)'; ad.setAttribute('aria-label', 'Dirección');
+    const who = [...occ.entries()].sort((a, b) => a[0] - b[0]).map(([s, uid]) => `${s}. ${names.get(uid)}`).join(' · ');
+    const row = el('div', 'trow'); row.append(nm, ds, st, el('span', 'tocc', `${occ.size}/${t.seats}`));
+    const acts = el('div', 'acts');
+    const save = btn('Guardar', () => act(save, async () => {
+      const seats = Math.round(+st.value), [d, tm] = ds.value.split('|');
+      if (!(seats >= 2 && seats <= MAXS)){ toast('De 2 a 16 plazas'); return; }
+      if ([...occ.keys()].some(s => s > seats)){ toast('Hay gente sentada en sitios que desaparecen. Muévela primero.'); return; }
+      await store.saveTable(eid, tid, {name: nm.value.trim().slice(0, 40) || t.name, d, t: tm, seats}, ad.value.trim().slice(0, 140)); toast('Mesa guardada');
+    }));
+    let armed = false;
+    const del = btn('Borrar mesa', () => { if (!armed){ armed = true; del.textContent = '¿Seguro?'; return; } act(del, async () => { await store.deleteTable(eid, tid); toast('Mesa borrada'); }); });
+    acts.append(save, del);
+    box.append(row, ad, el('p', 'twho', who || 'Nadie sentado todavía.'), acts); tl.append(box);
+  });
+  const f = $('rFilter'), keep = rFilter; f.textContent = '';
+  f.append(new Option('Todas', ''));
+  ev.dates.forEach(x => f.append(new Option(fmtShort(x.d), x.d)));
+  rFilter = ev.dates.some(x => x.d === keep) ? keep : ''; f.value = rFilter; f.parentNode.hidden = ev.dates.length < 2;
+  $('rTitle').textContent = `Inscritos · ${regs.length}`;
   const tb = $('orgRows'); tb.textContent = '';
-  const rank = {wait: 0, ok: 1, no: 2}, rows = docs.slice().sort((a, b) => rank[a.status] - rank[b.status] || a.seat - b.seat);
-  if (!rows.length){ const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 7; td.textContent = ev ? 'Todavía no se ha sentado nadie.' : 'Elige o crea una cena.'; td.style.color = 'var(--mute)'; }
-  rows.forEach(d => {
-    const c = (contactsAll.get(d.id) || {})[eid] || {}, tr = tb.insertRow();
-    const seated = assigned.get(d.seat)?.id === d.id;
-    const st = d.status === 'no' ? 'Rechazado' : !seated ? 'Sin sitio' : d.status === 'wait' ? 'En espera' : 'Confirmado';
-    const soc = Object.keys(SOC).filter(f => c[f]).map(f => `${SOC[f]} ${c[f]}`).join(' · ');
-    [d.seat, d.name, st, c.email || '—', c.note || '—', soc || '—'].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; td.className = ['x', '', 'st', '', '', 'soc'][i]; });
-    const td = tr.insertCell(), act = (label, fn) => { const b = btn(label, async () => { b.disabled = true; try { await fn(); } catch(e){ b.disabled = false; toast('No se pudo guardar'); } }); td.append(b); };
-    if (d.status !== 'ok') act('Aceptar', async () => { await store.decide(eid, d.id, 'ok'); toast(`${first(d.name)} confirmado`); });
-    if (d.status === 'wait') act('Rechazar', async () => { await store.decide(eid, d.id, 'no'); toast(`${first(d.name)} rechazado`); });
-    act('Quitar', async () => { await store.removeGuest(d.id, eid); toast(`Sitio ${d.seat} liberado`); });
+  const cOf = uid => (contactsAll.get(uid) || {})[eid] || {};
+  const rows = regs.filter(r => { const ds = cOf(r.id).dates; return !rFilter || !Array.isArray(ds) || !ds.length || ds.includes(rFilter); })
+    .sort((a, b) => (ev.tables[ev.assign[a.id]?.t] ? 1 : 0) - (ev.tables[ev.assign[b.id]?.t] ? 1 : 0) || a.at - b.at);
+  if (!rows.length){ const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 5; td.textContent = regs.length ? 'Nadie puede esa fecha.' : 'Todavía no se ha apuntado nadie. Comparte el enlace.'; td.style.color = 'var(--mute)'; }
+  rows.forEach(r => {
+    const c = cOf(r.id), tr = tb.insertRow(), a = ev.assign[r.id], cur = a && ev.tables[a.t] ? a.t : '';
+    tr.insertCell().textContent = r.name;
+    const dc = tr.insertCell(); dc.className = 'st'; dc.textContent = Array.isArray(c.dates) && c.dates.length ? c.dates.map(fmtShort).join(', ') : ev.dates.length > 1 ? 'Sin marcar' : '—';
+    const pc = tr.insertCell(); pc.className = 'prof';
+    PROF.forEach(([k, lab]) => { if (c[k]){ const p = el('div'); p.append(el('i', '', lab + ' '), document.createTextNode(c[k])); pc.append(p); } });
+    const soc = Object.keys(SOC).filter(k => c[k]).map(k => `${SOC[k]} ${c[k]}`).join(' · '); if (soc){ const p = el('div'); p.append(el('i', '', 'Redes '), document.createTextNode(soc)); pc.append(p); }
+    if (!pc.childNodes.length) pc.textContent = '—';
+    const sc = tr.insertCell(), s = document.createElement('select'); s.setAttribute('aria-label', `Mesa de ${r.name}`);
+    s.append(new Option('Sin mesa', ''));
+    tids.forEach(tid => { const t = ev.tables[tid], occ = seatsIn(ev, tid, regs).size, full = occ >= t.seats && cur !== tid, no = Array.isArray(c.dates) && c.dates.length && !c.dates.includes(t.d);
+      const o = new Option(`${t.name} · ${fmtShort(t.d)} (${occ}/${t.seats})${no ? ' · no le va' : ''}${full ? ' · llena' : ''}`, tid); o.disabled = full; s.append(o); });
+    s.value = cur; s.onchange = () => act(s, async () => { await store.assign(eid, r.id, s.value || null); toast(s.value ? `${first(r.name)} a ${ev.tables[s.value]?.name || 'la mesa'}` : `${first(r.name)} sin mesa`); });
+    sc.append(s); if (cur && a) sc.append(el('span', 'tseat', ` sitio ${a.seat}`));
+    const xc = tr.insertCell(); let armed = false;
+    const rm = btn('Quitar', () => { if (!armed){ armed = true; rm.textContent = '¿Seguro?'; return; } act(rm, async () => { await store.removeGuest(r.id, eid); toast(`${first(r.name)} quitado`); }); }); xc.append(rm);
   });
 }
+$('rFilter').onchange = () => { rFilter = $('rFilter').value; paintOrg(); };
+$('addTbl').onclick = () => { if (!ev) return; const n = Object.keys(ev.tables).length + 1, x = ev.dates[0] || {d: todayStr(), t: '21:00'};
+  const tid = 't' + Math.random().toString(36).slice(2, 8).replace(/[^a-z0-9]/g, 'x');
+  act($('addTbl'), async () => { await store.saveTable(eid, tid, {name: `Mesa ${n}`, d: x.d, t: x.t, seats: ev.size}, ''); }); };
 
 let tt; function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3400); }
 
-function openPanel(k){
-  if (view !== 'event') return;
-  if (!ev){ toast(missing ? 'Esta invitación ya no existe.' : 'Todavía no hay ninguna cena convocada.'); return; }
-  const d = assigned.get(k), mine0 = myDoc(), mine = mine0 && mine0.status !== 'no' ? mine0 : null;
-  if (d && d.id !== me){ toast(seeAll() ? `El sitio ${k} es de ${d.name}` : `El sitio ${k} está ocupado`); return; }
-  overview = false; sel = d ? null : k; paint();
-  $('panel').hidden = false; $('pTitle').textContent = `Sitio ${k}`; 
-  const mineHere = d && d.id === me;
-  $('form').hidden = !!mineHere; $('mineRow').hidden = !mine;
-  if (!bookable()){ $('pText').textContent = 'Esta cena ya pasó.'; $('form').hidden = true; $('mineRow').hidden = true; return; }
-  if (mine0 && mine0.status === 'no'){ $('pText').textContent = 'Esta vez no ha podido ser. Si crees que es un error, habla con quien organiza.'; $('form').hidden = true; $('mineRow').hidden = true; return; }
-  if (!store || !store.canWrite){ $('pText').textContent = 'Puedes ver la mesa, pero tu acceso no permite elegir sitio. Pide a quien organiza que te invite.'; $('form').hidden = true; $('mineRow').hidden = true; return; }
-  const wait = mine && mine.status === 'wait', ask = ev.approval;
-  $('pText').textContent = mineHere ? (wait ? 'Tu solicitud está en espera: quien organiza la confirmará. Puedes retirarla si cambias de planes.' : 'Este es tu sitio. Si cambias de planes, déjalo para que otra persona pueda sentarse.')
-    : mine ? `Ya tienes el sitio ${mine.seat}. Si eliges este, dejarás libre el ${mine.seat}.`
-    : ask ? 'Deja tu nombre y pide el sitio. Quien organiza lo confirma.' : `Deja tu nombre y el sitio es tuyo. ${ev.visible ? 'El resto de la mesa lo verá.' : 'Solo lo verá quien organiza.'}`;
-  $('fGo').textContent = mine && !mineHere ? `Cambiarme al ${k}` : ask ? 'Pedir este sitio' : 'Me siento aquí';
-  $('release').textContent = wait ? 'Retirar solicitud' : 'Dejar mi sitio';
-  document.querySelectorAll('#form .fld').forEach(f => f.hidden = !ev.fields[f.dataset.f]);
-  if (!$('fName').value && mine) $('fName').value = mine.name;
-  const mc = myContact[eid] || {}; FIELDS.forEach(([f, id]) => { $(id).value ||= mc[f] || ''; });
+function openReg(){
+  if (view !== 'event' || !ev) return;
+  $('panel').hidden = false; $('pTitle').textContent = myReg ? 'Tus preferencias' : 'Apúntate';
+  $('mineRow').hidden = !myReg; $('form').hidden = false;
+  if (!store || !store.canWrite){ $('pText').textContent = 'Tu acceso no permite apuntarse. Pide a quien organiza que te invite.'; $('form').hidden = true; return; }
+  $('pText').textContent = myTable ? `Ya tienes sitio en ${myTable.name}. Puedes cambiar tus preferencias.` : myReg ? 'Ya estás apuntado. Puedes cambiar lo que nos contaste.' : 'Cuéntanos un poco de ti y quien organiza te sentará en una mesa a tu medida.';
+  $('fGo').textContent = myReg ? 'Guardar' : 'Apuntarme';
+  const fl = {...ev.fields, dates: ev.dates.length > 1};
+  document.querySelectorAll('#form .fld').forEach(f => f.hidden = !fl[f.dataset.f]);
+  const mc = myContact[eid] || {};
+  if (!$('fName').value && myReg) $('fName').value = myReg.name;
+  FIELDS.forEach(([f, id]) => { $(id).value = mc[f] || ($(id).value || ''); });
+  const box = $('fDates'); box.textContent = '';
+  ev.dates.forEach(x => { const l = el('label', 'chk'), c = document.createElement('input'); c.type = 'checkbox'; c.value = x.d; c.checked = !Array.isArray(mc.dates) || mc.dates.includes(x.d); l.append(c, document.createTextNode(` ${fmtDay(x.d)}, ${x.t}`)); box.append(l); });
 }
-function closePanel(){ $('panel').hidden = true; sel = null; paint(); }
+function closePanel(){ $('panel').hidden = true; paint(); }
 
-tagBox.addEventListener('click', e => { const b = e.target.closest('.tag'); if (b) openPanel(+b.dataset.k); });
 tagBox.addEventListener('pointerover', e => { const b = e.target.closest('.tag'); hover = b ? +b.dataset.k : null; });
 tagBox.addEventListener('pointerout', () => { hover = null; });
 fig.addEventListener('pointermove', e => {
   const r = fig.getBoundingClientRect(); parT = ((e.clientX - r.left)/r.width)*2 - 1;
   if (!G || !G.table || e.target.closest('.tag')) return;
-  hover = pick(e); fig.classList.toggle('pointing', hover != null && view === 'event');
+  hover = view === 'event' && myTable ? pick(e) : null;
 });
-fig.addEventListener('pointerleave', () => { hover = null; parT = 0; fig.classList.remove('pointing'); });
-fig.addEventListener('click', e => { if (!G || !G.table || e.target.closest('.tag')) return; const k = pick(e); if (k) openPanel(k); });
-$('guests').addEventListener('click', e => { const li = e.target.closest('li'); if (li){ openPanel(+li.dataset.k); $('mesa').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'center'}); } });
+fig.addEventListener('pointerleave', () => { hover = null; parT = 0; });
+$('regBtn').onclick = openReg;
 $('pClose').onclick = closePanel;
 $('viewBtn').onclick = () => { overview = !overview; paint(); };
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const b = RM ? 'auto' : 'smooth'; if (a.dataset.go === 'cena') scrollTo({top: 0, behavior: b}); else $(a.dataset.go).scrollIntoView({behavior: b, block: 'start'}); }));
@@ -798,104 +867,151 @@ addEventListener('hashchange', () => {
 
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
-  const k = sel, name = $('fName').value.trim().slice(0, 40);
-  if (!k || !name || !ev) return;
-  if (assigned.get(k)){ toast('Alguien acaba de elegir ese sitio. Prueba otro.'); closePanel(); return; }
-  $('fGo').disabled = true;
-  try {
-    const c = {}; FIELDS.forEach(([f, id, max]) => { const v = $(id).value.trim().slice(0, max); if (ev.fields[f] && v) c[f] = v; });
-    const ask = statusOf(ev, me || '') === 'wait';
-    await store.claim(eid, k, name, c);
-    $('panel').hidden = true; sel = null; overview = false; paint();
-    toast(ask ? 'Solicitud enviada. Quien organiza la confirmará.' : `El sitio ${k} es tuyo. Te esperamos, ${first(name)}.`);
-  } catch(err){ toast(err && err.code === 'invalid_argument' ? 'Tu acceso no permite elegir sitio.' : 'No se pudo guardar. Prueba otra vez.'); }
+  const name = $('fName').value.trim().slice(0, 40);
+  if (!name || !ev) return;
+  const c = {}; FIELDS.forEach(([f, id, max]) => { const v = $(id).value.trim().slice(0, max); if (ev.fields[f] && v) c[f] = v; });
+  if (ev.dates.length > 1){ c.dates = [...$('fDates').querySelectorAll('input:checked')].map(x => x.value); if (!c.dates.length){ toast('Marca al menos una fecha'); return; } }
+  const was = !!myReg; $('fGo').disabled = true;
+  try { await store.register(eid, name, c); $('panel').hidden = true; paint(); toast(was ? 'Preferencias guardadas' : `Apuntado. Te avisaremos, ${first(name)}.`); }
+  catch(err){ toast(err && err.code === 'invalid_argument' ? 'Tu acceso no permite apuntarse.' : 'No se pudo guardar. Prueba otra vez.'); }
   $('fGo').disabled = false;
 });
-$('release').onclick = async () => { try { await store.release(eid); closePanel(); toast('Has dejado tu sitio'); } catch(e){ toast('No se pudo dejar el sitio'); } };
-$('eDate').min = todayStr();
-let editing = null, shrinkArmed = false;
+let relArmed = false;
+$('release').onclick = async () => {
+  if (!relArmed){ relArmed = true; $('release').textContent = '¿Seguro? Pulsa otra vez'; return; }
+  relArmed = false; $('release').textContent = 'Borrarme';
+  try { await store.unregister(eid); closePanel(); toast('Te has borrado de esta gula'); } catch(e){ toast('No se pudo borrar'); }
+};
+
+/* organiser: create or edit a gula */
+FIELDS.forEach(([f, , , lab]) => { const l = el('label', 'chk'), c = document.createElement('input'); c.type = 'checkbox'; c.dataset.f = f; c.checked = DEF_F.includes(f); l.append(c, document.createTextNode(' ' + lab)); $('eFields').append(l); });
+function dateRow(d = '', t = '21:00'){
+  const r = el('div', 'drow'), di = document.createElement('input'), ti = document.createElement('input');
+  di.type = 'date'; di.value = d; di.required = true; di.className = 'dD'; di.setAttribute('aria-label', 'Día');
+  ti.type = 'time'; ti.value = t; ti.className = 'dT'; ti.setAttribute('aria-label', 'Hora');
+  const x = btn('Quitar', () => { if ($('eDates').children.length > 1) r.remove(); });
+  r.append(di, ti, x); $('eDates').append(r);
+}
+$('eAddDate').onclick = () => dateRow();
+let editing = null;
 function startEdit(e){
-  editing = e.id; shrinkArmed = false;
-  $('evFormT').textContent = `Editar · ${fmtDay(e.date)}`; $('eDate').min = '';
-  $('eDate').value = e.date; $('eTime').value = e.time; $('eCity').value = e.city; $('eSeats').value = e.seats; $('eAddr').value = secrets.get(e.id) || e.address || '';
-  $('eVisible').checked = e.visible; $('eApproval').checked = e.approval;
+  editing = e.id;
+  $('evFormT').textContent = `Editar · ${e.city}`;
+  $('eCity').value = e.city; $('eSeats').value = e.size; $('eVisible').checked = e.visible;
+  $('eDates').textContent = ''; (e.dates.length ? e.dates : [{d: '', t: '21:00'}]).forEach(x => dateRow(x.d, x.t));
   document.querySelectorAll('#newEv [data-f]').forEach(c => c.checked = !!e.fields[c.dataset.f]);
-  $('evGo').textContent = 'Actualizar cena'; $('evCancel').hidden = false;
+  $('evGo').textContent = 'Actualizar gula'; $('evCancel').hidden = false;
   $('newEv').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'});
 }
 function endEdit(){
-  editing = null; shrinkArmed = false; const city = $('eCity').value, seats = $('eSeats').value;
-  $('newEv').reset(); $('eTime').value = '21:00'; $('eCity').value = city || 'Madrid'; $('eSeats').value = seats || 12; $('eDate').min = todayStr();
-  $('evFormT').textContent = 'Nueva cena'; $('evGo').textContent = 'Crear cena e invitación'; $('evCancel').hidden = true;
+  editing = null; const city = $('eCity').value, seats = $('eSeats').value;
+  $('newEv').reset(); $('eCity').value = city || 'Madrid'; $('eSeats').value = seats || 10;
+  $('eDates').textContent = ''; dateRow();
+  document.querySelectorAll('#newEv [data-f]').forEach(c => c.checked = DEF_F.includes(c.dataset.f));
+  $('evFormT').textContent = 'Nueva gula'; $('evGo').textContent = 'Crear gula'; $('evCancel').hidden = true;
 }
+endEdit();
 $('evCancel').onclick = endEdit;
 $('newEv').addEventListener('submit', async e => {
   e.preventDefault();
-  const date = $('eDate').value, time = $('eTime').value || '21:00', city = $('eCity').value.trim().slice(0, 40), seats = Math.round(+$('eSeats').value), addr = $('eAddr').value.trim().slice(0, 140);
-  if (!date || !city || !(seats >= 2 && seats <= MAXS)){ toast('Revisa el día, la ciudad y las personas (de 2 a 16).'); return; }
+  const city = $('eCity').value.trim().slice(0, 40), size = Math.round(+$('eSeats').value);
+  const seen = new Set(), dates = [...$('eDates').children].map(r => ({d: r.querySelector('.dD').value, t: r.querySelector('.dT').value || '21:00'}))
+    .filter(x => x.d && !seen.has(x.d) && seen.add(x.d)).sort((a, b) => a.d < b.d ? -1 : 1);
+  if (!city || !dates.length || !(size >= 2 && size <= MAXS)){ toast('Revisa la ciudad, las fechas y las personas por mesa (de 2 a 16).'); return; }
   const fields = {}; document.querySelectorAll('#newEv [data-f]').forEach(c => fields[c.dataset.f] = c.checked);
-  const opts = {visible: $('eVisible').checked, approval: $('eApproval').checked, fields};
+  const data = {city, size, dates, visible: $('eVisible').checked, fields};
   if (editing){
-    const ex = events.get(editing); if (!ex){ endEdit(); return; }
-    let over = 0; for (const [uid, d] of seatsAll){ const x = d && d[ex.id]; if (x && +x.seat > seats && statusOf(ex, uid) !== 'no') over++; }
-    if (over && !shrinkArmed){ shrinkArmed = true; $('evGo').textContent = `${over} ${over > 1 ? 'personas se quedan' : 'persona se queda'} sin sitio. Pulsa otra vez`; return; }
-    const patch = {date, time, city, seats, ...opts};
-    if (opts.approval && !ex.approval){ const dec = {...ex.decisions}; for (const [uid, d] of seatsAll) if (d && d[ex.id] && dec[uid] !== 'no') dec[uid] = 'ok'; patch.decisions = dec; }
-    try { await store.updateEvent(ex.id, patch, addr); toast('Cena actualizada'); endEdit(); } catch(err){ toast('No se pudo actualizar'); }
+    try { await store.updateEvent(editing, data); toast('Gula actualizada'); endEdit(); } catch(err){ toast('No se pudo actualizar'); }
     return;
   }
   const id = 'e' + Math.random().toString(36).slice(2, 9).replace(/[^a-z0-9]/g, 'x');
   try {
-    await store.createEvent(id, {id, date, time, city, seats, createdAt: Date.now(), ...opts, decisions: {}}, addr);
-    endEdit();
-    orgSel = id; route();
-    const link = inviteLink(id);
-    navigator.clipboard?.writeText(link).then(() => toast('Cena creada. Invitación copiada.'), () => toast('Cena creada. Copia la invitación en Tus cenas.'));
-  } catch(err){ toast('No se pudo crear la cena'); }
+    await store.createEvent(id, {...data, createdAt: Date.now(), tables: {}, assign: {}});
+    endEdit(); orgSel = id; route();
+    navigator.clipboard?.writeText(inviteLink(id)).then(() => toast('Gula creada. Enlace copiado.'), () => toast('Gula creada. Copia el enlace en Tus gulas.'));
+  } catch(err){ toast('No se pudo crear la gula'); }
 });
 
 /* ---------- data ---------- */
 function onEvents(map){ events = map; eventsLoaded = true; route(); autoReveal(); }
-function onSeats(map, cached){ seatsAll = map; ready = true; recompute(cached); }
+function onSeats(map){ seatsAll = map; ready = true; recompute(); }
 function onContacts(map){ contactsAll = map; paintOrg(); }
 function onSecrets(map){ secrets = map; autoReveal(); paint(); }
 function autoReveal(){
   if (!store || !store.isOwner) return;
   const today = todayStr();
-  for (const e of events.values()){ const s = secrets.get(e.id); if (s && !e.address && e.date <= today) store.reveal(e.id, s).catch(() => {}); }
+  for (const e of events.values()){ const s = secrets.get(e.id) || {}; for (const [tid, t] of Object.entries(e.tables)) if (s[tid] && !t.address && t.d <= today) store.reveal(e.id, tid, s[tid]).catch(() => {}); }
 }
-function cleanEvent(id, x){ return {id, date: String(x.date || ''), time: String(x.time || '21:00').slice(0, 5), city: String(x.city || 'Madrid').slice(0, 40), seats: Math.round(+x.seats) || 12, address: x.address ? String(x.address).slice(0, 140) : '', createdAt: +x.createdAt || 0,
-  visible: x.visible !== false, approval: !!x.approval,
-  fields: Object.fromEntries(FIELDS.map(([f]) => [f, x.fields && typeof x.fields === 'object' ? !!x.fields[f] : f === 'email' || f === 'note'])),
-  decisions: Object.fromEntries(Object.entries(x.decisions && typeof x.decisions === 'object' ? x.decisions : {}).filter(([, v]) => v === 'ok' || v === 'no'))}; }
+function cleanEvent(id, x){
+  const raw = Array.isArray(x.dates) && x.dates.length ? x.dates : x.date ? [{d: x.date, t: x.time}] : [];
+  const seen = new Set(), dates = raw.map(o => ({d: String(o && o.d || '').slice(0, 10), t: String(o && o.t || '21:00').slice(0, 5)})).filter(o => /^\d{4}-\d\d-\d\d$/.test(o.d) && !seen.has(o.d) && seen.add(o.d)).sort((a, b) => a.d < b.d ? -1 : 1);
+  const size = Math.min(MAXS, Math.max(2, Math.round(+(x.size ?? x.seats)) || 10));
+  const tables = {}; for (const [tid, t] of Object.entries(x.tables && typeof x.tables === 'object' ? x.tables : {})) if (t && typeof t === 'object')
+    tables[tid] = {name: String(t.name || 'Mesa').slice(0, 40), d: String(t.d || dates[0]?.d || '').slice(0, 10), t: String(t.t || '21:00').slice(0, 5), seats: Math.min(MAXS, Math.max(2, Math.round(+t.seats) || size)), address: t.address ? String(t.address).slice(0, 140) : ''};
+  const assign = {}; for (const [uid, a] of Object.entries(x.assign && typeof x.assign === 'object' ? x.assign : {})) if (a && tables[a.t] && +a.seat >= 1) assign[uid] = {t: String(a.t), seat: Math.round(+a.seat)};
+  return {id, city: String(x.city || 'Madrid').slice(0, 40), size, dates, tables, assign, createdAt: +x.createdAt || 0, visible: x.visible !== false,
+    fields: Object.fromEntries(FIELDS.map(([f]) => [f, x.fields && typeof x.fields === 'object' && f in x.fields ? !!x.fields[f] : DEF_F.includes(f)]))};
+}
+function cleanSecret(x){ const t = x && typeof x.tables === 'object' && x.tables ? x.tables : {}; return Object.fromEntries(Object.entries(t).map(([k, v]) => [k, String(v || '').slice(0, 140)]).filter(([, v]) => v)); }
+function freeSeat(id, tid, uid){
+  const e = events.get(id), t = e && e.tables[tid]; if (!t) return null;
+  const used = new Set([...seatsIn(e, tid, regsOf(id)).entries()].filter(([, u]) => u !== uid).map(([s]) => s));
+  for (let s = 1; s <= t.seats; s++) if (!used.has(s)) return s; return null;
+}
+function nextAssign(id, uid, tid){
+  const e = events.get(id), assign = {...e.assign};
+  if (!tid){ delete assign[uid]; return assign; }
+  if (assign[uid]?.t === tid) return assign;
+  const seat = freeSeat(id, tid, uid); if (!seat) throw new Error('full');
+  assign[uid] = {t: tid, seat}; return assign;
+}
 
 function localStore(){
-  const KEY = 'gula:v2'; let st;
+  const KEY = 'gula:v3'; let st;
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
   if (!st){
-    const d = new Date(); d.setDate(d.getDate() + 30); const date = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    const ex = [['ex-1',1,'Marta'],['ex-2',2,'Iñigo'],['ex-3',5,'Lucía'],['ex-4',8,'Pablo'],['ex-5',9,'Carmen'],['ex-6',12,'Teo']];
-    st = {events: {demo01: {date, time: '21:00', city: 'Madrid', seats: 12, createdAt: 1, visible: true, approval: false, fields: {email: true, note: true, instagram: true, x: false, linkedin: false, github: true}, decisions: {}}}, secrets: {demo01: 'Calle de Ejemplo 12, Madrid'},
-      seats: Object.fromEntries(ex.map(([id, seat, name], i) => [id, {demo01: {seat, name, at: i}}])),
-      contacts: {'ex-1': {demo01: {email: 'marta@example.com', instagram: '@marta'}}, 'ex-4': {demo01: {note: 'Vegetariano', github: 'pablo'}}}};
+    const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+    const d1 = day(30), d2 = day(37);
+    const ppl = [
+      ['ex-1', 'Marta', {email: 'marta@example.com', food: 'Japonés', diet: 'Sin gluten', interests: 'Arte, diseño', lang: 'Español, inglés', age: '26–35', instagram: '@marta', dates: [d1, d2]}],
+      ['ex-2', 'Iñigo', {food: 'De cuchara', interests: 'Montaña, vino', lang: 'Español', age: '36–45', dates: [d1]}],
+      ['ex-3', 'Lucía', {email: 'lucia@example.com', food: 'Italiano', interests: 'Cine, libros', lang: 'Español, francés', age: '26–35', with: 'Marta', dates: [d1, d2]}],
+      ['ex-4', 'Pablo', {diet: 'Vegetariano', food: 'Indio', interests: 'Tecnología', lang: 'Español, inglés', age: '26–35', github: 'pablo', dates: [d2]}],
+      ['ex-5', 'Carmen', {food: 'Mediterráneo', interests: 'Política, historia', age: '46–60', dates: [d1, d2]}],
+      ['ex-6', 'Teo', {food: 'Lo que sea', interests: 'Música', lang: 'Español, inglés', age: '18–25', avoid: 'Iñigo', dates: [d2]}],
+      ['ex-7', 'Ana', {diet: 'Sin lactosa', food: 'Japonés', interests: 'Arte, viajes', age: '26–35', dates: [d1]}],
+      ['ex-8', 'Bruno', {food: 'Brasa', interests: 'Deporte', lang: 'Español, portugués', age: '36–45', dates: [d1, d2]}],
+      ['ex-9', 'Sofía', {food: 'Vegetariano', diet: 'Vegetariana', interests: 'Cine, fotografía', age: '18–25', dates: [d2]}],
+      ['ex-10', 'Hugo', {food: 'Italiano', interests: 'Tecnología, música', lang: 'Inglés', age: '26–35', note: 'Llego un poco tarde', dates: [d1, d2]}]];
+    st = {events: {demo01: {city: 'Madrid', size: 8, dates: [{d: d1, t: '21:00'}, {d: d2, t: '21:30'}], createdAt: 1, visible: true,
+        fields: Object.fromEntries(FIELDS.map(([f]) => [f, !['x', 'linkedin'].includes(f)])),
+        tables: {t1: {name: 'Mesa 1', d: d1, t: '21:00', seats: 8}, t2: {name: 'Mesa 2', d: d2, t: '21:30', seats: 8}},
+        assign: {'ex-1': {t: 't1', seat: 1}, 'ex-3': {t: 't1', seat: 2}, 'ex-7': {t: 't1', seat: 4}, 'ex-4': {t: 't2', seat: 1}, 'ex-6': {t: 't2', seat: 3}}}},
+      secrets: {demo01: {t1: 'Calle de Ejemplo 12, Madrid', t2: 'Plaza de Muestra 3, Madrid'}},
+      seats: Object.fromEntries(ppl.map(([id, name], i) => [id, {demo01: {name, at: i + 1}}])),
+      contacts: Object.fromEntries(ppl.map(([id, , c]) => [id, {demo01: c}]))};
   }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
   const emit = () => {
-    onSecrets(new Map(Object.entries(st.secrets)));
+    onSecrets(new Map(Object.entries(st.secrets).map(([k, v]) => [k, cleanSecret({tables: v})])));
     onEvents(new Map(Object.entries(st.events).map(([id, x]) => [id, cleanEvent(id, x)])));
-    onSeats(new Map(Object.entries(st.seats)), false);
-    onContacts(new Map(Object.entries(st.contacts))); myContact = st.contacts[me] || {};
+    onSeats(new Map(Object.entries(st.seats)));
+    myContact = st.contacts[me] || {}; onContacts(new Map(Object.entries(st.contacts)));
   };
+  const up = () => { save(); emit(); };
   setTimeout(emit, 0);
   return { local: true, isOwner: true, canWrite: true,
-    claim: async (e, seat, name, c) => { st.seats[me] = {...(st.seats[me] || {}), [e]: {seat, name, at: Date.now()}}; st.contacts[me] = {...(st.contacts[me] || {}), [e]: c}; save(); emit(); },
-    release: async e => { if (st.seats[me]) delete st.seats[me][e]; save(); emit(); },
-    removeGuest: async (uid, e) => { if (st.seats[uid]) delete st.seats[uid][e]; if (st.contacts[uid]) delete st.contacts[uid][e]; save(); emit(); },
-    createEvent: async (id, data, addr) => { st.events[id] = data; if (addr) st.secrets[id] = addr; save(); emit(); },
-    deleteEvent: async id => { delete st.events[id]; delete st.secrets[id]; save(); emit(); },
-    reveal: async (id, addr) => { st.events[id] = {...st.events[id], address: addr}; save(); emit(); },
-    updateEvent: async (id, patch, addr) => { const e = {...st.events[id], ...patch}; if (addr) st.secrets[id] = addr; else delete st.secrets[id]; if (e.address) e.address = addr; st.events[id] = e; save(); emit(); },
-    decide: async (id, uid, v) => { const e = st.events[id]; e.decisions = {...(e.decisions || {}), [uid]: v}; save(); emit(); } };
+    register: async (e, name, c) => { const old = st.seats[me]?.[e]; st.seats[me] = {...(st.seats[me] || {}), [e]: {name, at: old ? old.at : Date.now()}}; st.contacts[me] = {...(st.contacts[me] || {}), [e]: c}; up(); },
+    unregister: async e => { if (st.seats[me]) delete st.seats[me][e]; if (st.contacts[me]) delete st.contacts[me][e]; if (st.events[e]?.assign) delete st.events[e].assign[me]; up(); },
+    removeGuest: async (uid, e) => { if (st.seats[uid]) delete st.seats[uid][e]; if (st.contacts[uid]) delete st.contacts[uid][e]; if (st.events[e]?.assign) delete st.events[e].assign[uid]; up(); },
+    createEvent: async (id, data) => { st.events[id] = data; up(); },
+    deleteEvent: async id => { delete st.events[id]; delete st.secrets[id]; up(); },
+    updateEvent: async (id, patch) => { st.events[id] = {...st.events[id], ...patch}; up(); },
+    saveTable: async (id, tid, t, addr) => { const e = st.events[id], old = (e.tables || {})[tid] || {};
+      e.tables = {...(e.tables || {}), [tid]: {...t, address: old.address ? addr : ''}}; st.secrets[id] = {...(st.secrets[id] || {}), [tid]: addr}; if (!addr) delete st.secrets[id][tid]; up(); },
+    deleteTable: async (id, tid) => { const e = st.events[id]; e.tables = {...e.tables}; delete e.tables[tid]; e.assign = Object.fromEntries(Object.entries(e.assign || {}).filter(([, a]) => a.t !== tid)); if (st.secrets[id]) delete st.secrets[id][tid]; up(); },
+    assign: async (id, uid, tid) => { st.events[id].assign = nextAssign(id, uid, tid); up(); },
+    reveal: async (id, tid, addr) => { const e = st.events[id]; e.tables = {...e.tables, [tid]: {...e.tables[tid], address: addr}}; up(); } };
 }
 
 async function dbStore(db, user){
@@ -903,31 +1019,45 @@ async function dbStore(db, user){
   const can = await user?.can?.('data.write');
   const without = (obj, key) => { const o = {...(obj || {})}; delete o[key]; return o; };
   const putOrDrop = (path, obj) => Object.keys(obj).length ? db.doc(path).set(obj) : db.doc(path).delete();
+  const rawTables = id => { const e = events.get(id); return Object.fromEntries(Object.entries(e ? e.tables : {}).map(([k, t]) => [k, {...t}])); };
   const s = { isOwner, canWrite: !!me && can !== false,
-    claim: async (e, seat, name, c) => {
-      await db.doc('seats/' + me).set({...(seatsAll.get(me) || {}), [e]: {seat, name, at: Date.now()}});
+    register: async (e, name, c) => {
+      const old = (seatsAll.get(me) || {})[e];
+      await db.doc('seats/' + me).set({...(seatsAll.get(me) || {}), [e]: {name, at: old && old.at ? old.at : Date.now()}});
       await db.doc('contact/' + me).set({...myContact, [e]: c}).catch(() => {});
     },
-    release: async e => { await putOrDrop('seats/' + me, without(seatsAll.get(me), e)); await putOrDrop('contact/' + me, without(myContact, e)).catch(() => {}); },
-    removeGuest: async (uid, e) => { await putOrDrop('seats/' + uid, without(seatsAll.get(uid), e)); await putOrDrop('contact/' + uid, without(contactsAll.get(uid), e)).catch(() => {}); },
-    createEvent: async (id, data, addr) => { await db.doc('events/' + id).set(data); if (addr) await db.doc('secret/' + id).set({address: addr}); },
-    deleteEvent: async id => { await db.doc('events/' + id).delete(); await db.doc('secret/' + id).delete().catch(() => {}); },
-    reveal: async (id, addr) => db.doc('events/' + id).update({address: addr}),
-    updateEvent: async (id, patch, addr) => {
-      if (events.get(id)?.address) patch = {...patch, address: addr};
-      await db.doc('events/' + id).update(patch);
-      if (addr) await db.doc('secret/' + id).set({address: addr}); else await db.doc('secret/' + id).delete().catch(() => {});
+    unregister: async e => { await putOrDrop('seats/' + me, without(seatsAll.get(me), e)); await putOrDrop('contact/' + me, without(myContact, e)).catch(() => {}); },
+    removeGuest: async (uid, e) => {
+      await db.doc('events/' + e).update({assign: without(events.get(e)?.assign, uid)});
+      await putOrDrop('seats/' + uid, without(seatsAll.get(uid), e)); await putOrDrop('contact/' + uid, without(contactsAll.get(uid), e)).catch(() => {});
     },
-    decide: async (id, uid, v) => db.doc('events/' + id).update({decisions: {...(events.get(id)?.decisions || {}), [uid]: v}}) };
+    createEvent: async (id, data) => { await db.doc('events/' + id).set(data); },
+    deleteEvent: async id => { await db.doc('events/' + id).delete(); await db.doc('secret/' + id).delete().catch(() => {}); },
+    updateEvent: async (id, patch) => db.doc('events/' + id).update(patch),
+    saveTable: async (id, tid, t, addr) => {
+      const tables = rawTables(id), old = tables[tid] || {};
+      tables[tid] = {...t, address: old.address ? addr : ''};
+      await db.doc('events/' + id).update({tables});
+      const sec = {...(secrets.get(id) || {})}; if (addr) sec[tid] = addr; else delete sec[tid];
+      await db.doc('secret/' + id).set({tables: sec});
+    },
+    deleteTable: async (id, tid) => {
+      const tables = rawTables(id); delete tables[tid];
+      const assign = Object.fromEntries(Object.entries(events.get(id)?.assign || {}).filter(([, a]) => a.t !== tid));
+      await db.doc('events/' + id).update({tables, assign});
+      const sec = {...(secrets.get(id) || {})}; delete sec[tid]; await db.doc('secret/' + id).set({tables: sec}).catch(() => {});
+    },
+    assign: async (id, uid, tid) => db.doc('events/' + id).update({assign: nextAssign(id, uid, tid)}),
+    reveal: async (id, tid, addr) => { const tables = rawTables(id); if (!tables[tid]) return; tables[tid].address = addr; await db.doc('events/' + id).update({tables}); } };
   store = s;
   const timer = setTimeout(() => { if (!eventsLoaded){ $('h1b').textContent = 'No se pudo cargar la invitación. Recarga la página.'; } }, 10000);
   db.collection('events').onSnapshot(q => { clearTimeout(timer); onEvents(new Map(q.docs.map(d => [d.id, cleanEvent(d.id, d.data())]))); },
     () => { clearTimeout(timer); $('h1b').textContent = 'No se pudo cargar la invitación.'; });
-  db.collection('seats').onSnapshot(q => onSeats(new Map(q.docs.map(d => [d.id, d.data()])), q.metadata.fromCache), () => {});
+  db.collection('seats').onSnapshot(q => onSeats(new Map(q.docs.map(d => [d.id, d.data()]))), () => {});
   if (me) db.doc('contact/' + me).onSnapshot(sn => { myContact = sn.exists ? {...sn.data()} : {}; }, () => {});
   if (isOwner){
     db.collection('contact').onSnapshot(q => onContacts(new Map(q.docs.map(d => [d.id, d.data()]))), () => {});
-    db.collection('secret').onSnapshot(q => onSecrets(new Map(q.docs.map(d => [d.id, String(d.data().address || '')]))), () => {});
+    db.collection('secret').onSnapshot(q => onSecrets(new Map(q.docs.map(d => [d.id, cleanSecret(d.data())]))), () => {});
   }
   return s;
 }
@@ -939,7 +1069,7 @@ try {
   setTimeout(() => $('loading').classList.add('done'), 250);
   document.fonts?.load('96px "Instrument Serif"').then(() => { seatObjs.forEach(o => o.name = undefined); paint(true); }).catch(() => {});
 } catch(err){
-  $('loading').textContent = 'Tu navegador no puede mostrar la mesa en 3D. Puedes elegir sitio desde la lista de abajo.';
+  $('loading').textContent = 'Tu navegador no puede mostrar la mesa en 3D.';
   console.error(err);
 }
 
