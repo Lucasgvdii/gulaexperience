@@ -157,7 +157,7 @@ body[data-view="landing"] .curtain{display:block}
 body[data-view="landing"] #cena{display:none}
 body[data-view="landing"] #hero{padding-block:0}
 .mark{position:absolute;left:0;top:0;height:0}
-.steps{list-style:none;margin:6px auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,40px);min-height:96px;text-align:center}
+.steps{list-style:none;margin:6px auto 0;padding:0;max-width:min(900px,54vw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,40px);min-height:96px;text-align:center}
 .steps li{opacity:0;transform:translateX(-18px);transition:opacity .7s,transform .7s}
 .steps li.on{opacity:1;transform:none}
 body[data-view="landing"] .top nav.l{justify-content:flex-end;padding-right:clamp(10px,1.6vw,24px)}
@@ -172,7 +172,7 @@ body.revealed .top nav a.near{opacity:1;pointer-events:auto;transform:none}
 .steps h3{font:400 28px/1.1 "Instrument Serif",serif;margin:0}
 .steps p{margin:6px 0 0;font-size:15px;color:var(--mute)}
 .steps .addr{font:italic 400 30px/1.15 "Instrument Serif",serif;filter:blur(calc(var(--rev,1)*7px))}
-@media(max-width:600px){.steps h3,.steps .addr{font-size:20px}.steps p{font-size:13px}}
+@media(max-width:600px){.steps{max-width:74vw;gap:0 10px}.steps h3,.steps .addr{font-size:17px}.steps p{font-size:12px}}
 body[data-view="landing"] .story{height:max(420svh,2700px)}
 body[data-view="landing"] .stage{position:sticky;top:92px}
 body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 104px))}
@@ -767,7 +767,7 @@ function storyP(){
   if (view !== 'landing'){ sp = 0; document.body.classList.remove('revealed'); return; }
   const r = $('story').getBoundingClientRect(), span = r.height - innerHeight;
   sp = span > 0 ? clamp01(-r.top/span) : 0;
-  const cp = Math.min(.7, clamp01(scrollY/(innerHeight*.8))), co = 0, c = $('curtain');
+  const cp = Math.min(innerWidth <= 600 ? .9 : .7, clamp01(scrollY/(innerHeight*.8))), co = 0, c = $('curtain');
   c.style.setProperty('--cp', cp.toFixed(3)); c.style.setProperty('--co', co.toFixed(3)); c.style.setProperty('--lead', (cp < .5 ? Math.sin(Math.PI*cp) : 1 - (cp - .5)*1.2).toFixed(3)); c.classList.toggle('gone', co >= 1);
   document.body.classList.toggle('revealed', sp > .9); if (sp <= .9) $('joinF').hidden = true;
   const on = sp < .2 ? -1 : sp < .45 ? 0 : sp < .76 ? 1 : 2;
