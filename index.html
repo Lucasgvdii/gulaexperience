@@ -1,4 +1,4 @@
-<title>Dine Dine</title>
+<title>Gula</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,7 +23,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight"
 .pill{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;background:var(--pill);border:1px solid var(--edge);border-radius:999px;padding:9px 14px;min-height:36px;white-space:nowrap;cursor:pointer}
 .pill:hover{border-color:var(--ink)}
 .pill.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.logo{display:block;justify-self:center}
+.logo{display:flex;align-items:center;gap:14px;justify-self:center;color:var(--ink);text-decoration:none}
+.logo span{font:400 52px/1 "Instrument Serif",serif;letter-spacing:.08em;width:2.2em;padding-top:4px}
+.logo span:first-child{text-align:right;margin-right:-.08em}
 .logo img{display:block;height:64px;width:auto}
 h1{font:600 clamp(30px,3.9vw,52px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0;max-width:24em}
 h1 span{font:400 1.08em/1 "Instrument Serif",serif;letter-spacing:-.01em}
@@ -86,19 +88,20 @@ th{font-weight:500;color:var(--mute)}
 td.x{white-space:nowrap}
 .mini{font:inherit;font-size:14px;background:none;border:1px solid var(--edge);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
 footer{color:var(--mute);font-size:13px}
-@media(max-width:600px){.top nav.l{visibility:hidden}.top nav.r .pill:not(.dark){display:none}.logo img{height:48px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
+.logo span:last-child{text-align:left}
+@media(max-width:600px){.logo{gap:8px}.logo span{font-size:36px}.top{grid-template-columns:1fr auto 1fr}.top nav.l{visibility:hidden}.top nav.r .pill:not(.dark){display:none}.logo img{height:48px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <div class="top">
   <nav class="l" aria-label="Secciones"><a class="pill" href="#cena">La cena</a><a class="pill" href="#mesa">La mesa</a><a class="pill" href="#invitados">Invitados</a></nav>
-  <a class="logo" href="#" aria-label="Dine Dine"><img src="logo.png" alt="Dine Dine" width="94" height="64"></a>
+  <a class="logo" href="#" aria-label="Gula"><span aria-hidden="true">GU</span><img src="logo.png" alt="" width="94" height="64"><span aria-hidden="true">LA</span></a>
   <nav class="r" aria-label="Reserva"><span class="pill" id="countPill">12 sillas</span><a class="pill dark" href="#mesa">Reservar</a></nav>
 </div>
 
 <div class="band">
   <div class="wrap">
-    <h1 id="cena">Dine Dine es una cena para doce en Madrid. <span>Una mesa redonda, un mantel largo y una noche sin prisa. Elige tu silla y es tuya.</span></h1>
+    <h1 id="cena">Gula es una cena para doce en Madrid. <span>Una mesa redonda, un mantel largo y una noche sin prisa. Elige tu silla y es tuya.</span></h1>
   </div>
   <div class="wrap stage" id="mesa">
     <div id="fig" aria-label="Mesa redonda con sus sillas">
@@ -146,7 +149,7 @@ footer{color:var(--mute);font-size:13px}
   <div class="scroll"><table><thead><tr><th>Silla</th><th>Nombre</th><th>Email</th><th>Notas</th><th></th></tr></thead><tbody id="orgRows"></tbody></table></div>
 </div></section>
 
-<footer class="band"><div class="wrap" id="mode">Dine Dine · Madrid</div></footer>
+<footer class="band"><div class="wrap" id="mode">Gula · Madrid</div></footer>
 
 <aside class="panel" id="panel" hidden role="dialog" aria-labelledby="pTitle">
   <button class="close" id="pClose" type="button" aria-label="Cerrar">×</button>
@@ -405,7 +408,7 @@ function paint(rebuilt){
   const free = N - assigned.size;
   $('count').textContent = !ready ? 'Poniendo la mesa…' : free ? `${free} de ${N} sillas libres` : 'Mesa completa';
   $('countPill').textContent = ready ? (free ? `${free} libres` : 'Completa') : `${N} sillas`; $('seatsTotal').textContent = N;
-  $('cena').firstChild.textContent = `Dine Dine es una cena para ${N === 12 ? 'doce' : N} en Madrid. `;
+  $('cena').firstChild.textContent = `Gula es una cena para ${N === 12 ? 'doce' : N} en Madrid. `;
   $('hint').textContent = mine && assigned.get(mine.seat)?.id === me ? `Tu sitio es la silla ${mine.seat}. Puedes cambiarte a otra libre.` : free ? 'Toca una silla libre para reservar tu sitio' : 'No quedan sillas. Escríbele al organizador.';
   const ol = $('guests'); ol.textContent = '';
   for (let k = 1; k <= N; k++){
@@ -496,7 +499,7 @@ function onSeats(list, cached){
 function onConfig(n){ n = Math.round(+n) || DEFAULT_SEATS; if (n !== N){ N = n; assigned = resolve().m; if (G) buildTable(); } }
 
 function localStore(){
-  const KEY = 'dinedine:v1'; let st;
+  const KEY = 'gula:v1'; let st;
   const ex = [['ex-1',1,'Marta'],['ex-2',2,'Iñigo'],['ex-3',5,'Lucía'],['ex-4',8,'Pablo'],['ex-5',9,'Carmen'],['ex-6',12,'Teo']];
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
   if (!st) st = {seats: DEFAULT_SEATS, docs: Object.fromEntries(ex.map(([id, seat, name], i) => [id, {seat, name, at: i}])), contacts: {}};
@@ -542,7 +545,7 @@ try {
     const user = await use('user').catch(() => null);
     me = user ? await user.id().catch(() => null) : null;
     store = await dbStore(db, user);
-    $('mode').textContent = 'Dine Dine · Madrid · las reservas se ven en directo para todos los invitados';
+    $('mode').textContent = 'Gula · Madrid · las reservas se ven en directo para todos los invitados';
   } else {
     me = 'local-me'; store = localStore();
     $('mode').textContent = 'Modo local: reservas guardadas solo en este navegador, con seis invitados de ejemplo.';
