@@ -16,7 +16,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-block:18px 0;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 transparent;transition:padding .45s,box-shadow .45s;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-block:18px 10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .top nav{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
 .top nav a{font:italic 400 20px/1 "Instrument Serif",serif;letter-spacing:.01em;color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
 .top nav a:hover,.top nav a:focus-visible{border-bottom-color:var(--ink);outline:none}
@@ -26,10 +26,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight"
 .pill:hover{border-color:var(--ink)}
 .pill.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .logo{display:flex;align-items:center;gap:14px;justify-self:center;color:var(--ink);text-decoration:none}
-.logo span{font:400 52px/1 "Instrument Serif",serif;letter-spacing:.08em;width:2.2em;padding-top:4px}
+.logo{transition:gap .45s}
+.logo span{font:400 52px/1 "Instrument Serif",serif;letter-spacing:.08em;width:2.2em;padding-top:4px;transition:font-size .45s}
 .logo span:first-child{text-align:right;margin-right:-.08em}
 .logo span:last-child{text-align:left}
-.logo img{display:block;height:64px;width:auto}
+.logo img{display:block;height:64px;width:auto;max-width:94px;transition:max-width .45s,height .45s,opacity .3s}
+.top.small{padding-block:8px;box-shadow:0 1px 0 var(--edge)}
+.top.small .logo{gap:0}
+.top.small .logo span{font-size:30px}
+.top.small .logo img{max-width:0;height:30px;opacity:0}
+body[data-view="landing"] [data-v]:not([data-v~="landing"]),body[data-view="event"] [data-v]:not([data-v~="event"]),body[data-view="org"] [data-v]:not([data-v~="org"]){display:none!important}
+body[data-view="landing"] #tags{display:none}
+h1,section{scroll-margin-top:96px}
 h1{font:600 clamp(30px,3.9vw,52px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0;max-width:24em}
 h1 .b{font:400 1.08em/1 "Instrument Serif",serif;letter-spacing:-.01em}
 .stage{margin-top:clamp(24px,3.5vw,44px)}
@@ -83,7 +91,7 @@ textarea{resize:vertical;min-height:44px}
 .guests .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .guests .empty .who{color:var(--mute)}
 .guests .you{font-size:13px;color:var(--mute);margin-left:auto}
-.org{border-top:1px solid var(--edge)}
+.org{min-height:60vh}
 .orggrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;margin-bottom:36px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ev{border-top:1px solid var(--edge);padding:14px 0;display:grid;gap:8px}
@@ -102,17 +110,21 @@ td.x{white-space:nowrap}
 .mini:hover{border-color:var(--ink)}
 footer{color:var(--mute);font-size:13px}
 @media(max-width:860px){.cards{grid-template-columns:1fr}.card{min-height:0}.orggrid{grid-template-columns:1fr}}
-@media(max-width:600px){.panel{right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top nav.l{visibility:hidden}#orgLink{display:none}.logo img{height:48px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(max-width:600px){.panel{right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top.small .logo span{font-size:24px}.top nav.l{visibility:hidden;height:0;overflow:hidden}#orgLink{display:none}.logo img{height:48px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <div class="top">
-  <nav class="l" aria-label="Secciones"><a href="#cena">La cena</a><a href="#mesa">La mesa</a><a href="#invitados">Invitados</a></nav>
-  <a class="logo" href="#cena" aria-label="Gula"><span aria-hidden="true">GU</span><img src="logo.png" alt="" width="94" height="64"><span aria-hidden="true">LA</span></a>
-  <nav class="r" aria-label="Más"><a href="#invitacion">Invitación</a><a class="quiet" id="orgLink" href="#org">Organizar</a></nav>
+  <nav class="l" aria-label="Secciones">
+    <a data-v="landing" data-go="cena" href="#cena">La idea</a><a data-v="landing" data-go="como" href="#como">Cómo funciona</a>
+    <a data-v="event" data-go="cena" href="#cena">La cena</a><a data-v="event" data-go="mesa" href="#mesa">La mesa</a><a data-v="event" data-go="invitados" href="#invitados">Invitados</a>
+    <a data-v="org" href="#">Inicio</a>
+  </nav>
+  <a class="logo" href="#" aria-label="Gula, inicio"><span aria-hidden="true">GU</span><img src="logo.png" alt="" width="94" height="64"><span aria-hidden="true">LA</span></a>
+  <nav class="r" aria-label="Más"><a data-v="event" data-go="invitacion" href="#invitacion">Invitación</a><a class="quiet" id="orgLink" href="#org">Organizar</a></nav>
 </div>
 
-<div class="band">
+<div class="band" data-v="landing event">
   <div class="wrap">
     <h1 id="cena"><span id="h1a">Gula es una cena con máscara.</span> <span class="b" id="h1b">Cargando la invitación…</span></h1>
   </div>
@@ -125,7 +137,28 @@ footer{color:var(--mute);font-size:13px}
   </div>
 </div>
 
-<section class="band" id="invitacion" style="padding-top:0"><div class="wrap cards">
+<section class="band" id="como" data-v="landing" style="padding-top:0"><div class="wrap cards">
+  <article class="card">
+    <div class="meta"><i></i>Uno</div>
+    <h3>Alguien convoca</h3>
+    <p>Elige un día, una ciudad y cuántos se sientan. El sitio exacto se lo guarda.</p>
+    <div class="rows"><div>De dos a dieciséis<span>sitios</span></div></div>
+  </article>
+  <article class="card">
+    <div class="meta"><i></i>Dos</div>
+    <h3>Te llega una invitación</h3>
+    <p>Un enlace que abre esa mesa y solo esa. Eliges silla y, con ella, tu máscara veneciana.</p>
+    <div class="rows"><div>Una máscara<span>por sitio</span></div></div>
+  </article>
+  <article class="card">
+    <div class="meta"><i></i>Tres</div>
+    <h3>El mismo día, la dirección</h3>
+    <p>Hasta entonces nadie sabe dónde. Esa mañana aparece en tu invitación.</p>
+    <div class="rows"><div>Y luego<span>sin prisa</span></div></div>
+  </article>
+</div></section>
+
+<section class="band" id="invitacion" data-v="event" style="padding-top:0"><div class="wrap cards">
   <article class="card">
     <div class="meta"><i></i>El día</div>
     <h3 id="cDate">Por convocar</h3>
@@ -147,13 +180,15 @@ footer{color:var(--mute);font-size:13px}
   </article>
 </div></section>
 
-<section class="band list" id="invitados"><div class="wrap">
+<section class="band list" id="invitados" data-v="event"><div class="wrap">
   <h2>En la mesa</h2>
   <ol class="guests" id="guests"></ol>
 </div></section>
 
-<section class="band org" id="org" hidden><div class="wrap">
+<section class="band org" id="org" data-v="org"><div class="wrap">
   <h2>Organizar</h2>
+  <p class="sample" id="orgNo">Esta parte es solo para quien monta las cenas. Si te han invitado, abre el enlace que te enviaron.</p>
+  <div id="orgBody" hidden>
   <div class="orggrid">
     <form id="newEv">
       <h3>Nueva cena</h3>
@@ -171,6 +206,7 @@ footer{color:var(--mute);font-size:13px}
   </div>
   <h3 id="gTitle">Invitados</h3>
   <div class="scroll"><table><thead><tr><th>Sitio</th><th>Máscara</th><th>Nombre</th><th>Email</th><th>Notas</th><th></th></tr></thead><tbody id="orgRows"></tbody></table></div>
+  </div>
 </div></section>
 
 <footer class="band"><div class="wrap" id="mode">Gula</div></footer>
@@ -224,7 +260,8 @@ const MASKS = [
 ];
 const maskOf = k => MASKS[(k - 1) % MASKS.length];
 
-let N = 12, eid = null, ev = null, missing = false, eventsLoaded = false;
+let N = 12, eid = null, ev = null, missing = false, eventsLoaded = false, orgSel = null;
+let view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : 'landing'; document.body.dataset.view = view;
 let events = new Map(), seatsAll = new Map(), contactsAll = new Map(), secrets = new Map(), myContact = {};
 let docs = [], assigned = new Map(), prev = new Map();
 let store = null, me = null, sel = null, hover = null, ready = false, overview = false;
@@ -471,7 +508,7 @@ const angd = (a, b) => { let d = (a - b) % (Math.PI*2); if (d > Math.PI) d -= Ma
 const v3 = new THREE.Vector3(), lookT = new THREE.Vector3(), MQ = new THREE.Matrix4(), QW = new THREE.Quaternion(), QS = new THREE.Quaternion(), QY = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), UPC = new THREE.Vector3();
 function loop(now){
   requestAnimationFrame(loop);
-  if (!G.table || !cs) return;
+  if (!G.table || !cs || !fig.clientWidth) return;
   const t = (now - G.t0)/1000, dt = Math.max(0, Math.min(.05, (now - G.last)/1000)); G.last = now;
   par += (parT - par)*.04;
   const fk = focusSeat(), fo = fk && seatObjs[fk - 1], half = L/2 + CH + .35;
@@ -525,10 +562,12 @@ function pickDefault(){
 }
 function route(){
   const m = location.hash.match(/^#e-([a-z0-9]{4,16})$/);
-  const want = m ? m[1] : (eid && events.has(eid) ? eid : null);
+  view = m ? 'event' : location.hash === '#org' ? 'org' : 'landing';
+  document.body.dataset.view = view;
   missing = false;
-  if (want){ eid = want; if (eventsLoaded && !events.has(want)) missing = true; }
-  else eid = pickDefault();
+  if (view === 'event'){ eid = m[1]; if (eventsLoaded && !events.has(eid)) missing = true; }
+  else if (view === 'org'){ if (!orgSel || !events.has(orgSel)) orgSel = pickDefault(); eid = orgSel; }
+  else eid = null;
   recompute();
 }
 function recompute(cached){
@@ -557,7 +596,8 @@ function paint(rebuilt){
   });
   prev = new Map(assigned);
   const free = N - assigned.size, city = ev ? ev.city : '';
-  if (!eventsLoaded){ $('h1a').textContent = 'Gula es una cena con máscara.'; $('h1b').textContent = 'Cargando la invitación…'; }
+  if (view === 'landing'){ $('h1a').textContent = 'Gula es una cena con máscara.'; $('h1b').textContent = 'Una mesa, una ciudad y una dirección que nadie conoce hasta el mismo día. Si te ha llegado una invitación, ábrela y elige tu sitio.'; }
+  else if (!eventsLoaded){ $('h1a').textContent = 'Gula es una cena con máscara.'; $('h1b').textContent = 'Cargando la invitación…'; }
   else if (missing){ $('h1a').textContent = 'Esta invitación ya no existe.'; $('h1b').textContent = 'Puede que la cena se haya cancelado. Pide un enlace nuevo a quien organiza.'; }
   else if (!ev){ $('h1a').textContent = 'Gula es una cena con máscara.'; $('h1b').textContent = 'Todavía no hay ninguna convocada. Cuando la haya, la mesa estará aquí.'; }
   else { $('h1a').textContent = `Gula es una cena para ${NUM[N] || N} en ${city}.`; $('h1b').textContent = bookable() ? 'Cada sitio tiene su máscara veneciana y el sitio exacto se desvela el mismo día. Elige la tuya.' : 'Esta cena ya se celebró.'; }
@@ -571,7 +611,7 @@ function paint(rebuilt){
   $('cAddr').textContent = ev && ev.address ? ev.address : ev ? fmtDay(ev.date).toLowerCase() : 'el día de la cena';
   $('count').textContent = !ev ? '—' : !ready ? 'Poniendo la mesa…' : free ? `${free} de ${N} máscaras libres` : 'Mesa completa';
   $('seatsTotal').textContent = ev ? N : '—';
-  $('hint').textContent = !ev ? (missing ? 'Invitación no encontrada' : 'Aún no hay cena convocada') : mineOk ? `Tu sitio es el ${mine.seat}: la máscara ${maskOf(mine.seat).n}.` : !bookable() ? 'Esta cena ya pasó' : free ? 'Toca una silla o una máscara para elegir tu sitio' : 'No quedan sitios libres';
+  $('hint').textContent = view === 'landing' ? 'Cada sitio, una máscara distinta. Cada cena, su propia mesa.' : !ev ? (missing ? 'Invitación no encontrada' : 'Aún no hay cena convocada') : mineOk ? `Tu sitio es el ${mine.seat}: la máscara ${maskOf(mine.seat).n}.` : !bookable() ? 'Esta cena ya pasó' : free ? 'Toca una silla o una máscara para elegir tu sitio' : 'No quedan sitios libres';
   $('viewBtn').hidden = !mineOk; $('viewBtn').textContent = overview ? 'Volver a mi sitio' : 'Ver la mesa entera';
   const ol = $('guests'); ol.textContent = '';
   for (let k = 1; k <= N; k++){
@@ -587,20 +627,21 @@ function paint(rebuilt){
 function inviteLink(id){ return (store && store.local ? location.href.split('#')[0] : ART_URL) + '#e-' + id; }
 function btn(label, fn, cls = 'mini'){ const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.onclick = fn; return b; }
 function paintOrg(){
-  if (!store || !store.isOwner) return;
-  $('org').hidden = false;
+  const own = !!(store && store.isOwner); $('orgNo').hidden = own; $('orgBody').hidden = !own; $('orgLink').hidden = store && !own;
+  if (!own) return;
   const list = $('evList'); list.textContent = '';
   const evs = [...events.values()].sort((a, b) => a.date < b.date ? 1 : -1);
   if (!evs.length){ const p = document.createElement('p'); p.className = 'sample'; p.textContent = 'Aún no has creado ninguna cena. Rellena el formulario y te daremos el enlace de invitación.'; list.append(p); }
   evs.forEach(e => {
-    const box = document.createElement('div'); box.className = 'ev' + (e.id === eid ? ' cur' : '');
+    const box = document.createElement('div'); box.className = 'ev' + (e.id === orgSel ? ' cur' : '');
     const h = document.createElement('div'); h.className = 'h'; const b = document.createElement('b'); b.textContent = `${fmtDay(e.date)} · ${e.city}`;
     const taken = [...seatsAll.values()].filter(d => d && d[e.id]).length, s = document.createElement('span'); s.textContent = `${e.time} · ${taken} de ${e.seats} sitios`;
     h.append(b, s);
     const link = document.createElement('input'); link.readOnly = true; link.value = inviteLink(e.id); link.setAttribute('aria-label', 'Enlace de invitación'); link.onfocus = () => link.select();
     const acts = document.createElement('div'); acts.className = 'acts';
     acts.append(btn('Copiar invitación', () => { navigator.clipboard?.writeText(link.value).then(() => toast('Invitación copiada'), () => { link.focus(); toast('Copia el enlace a mano'); }) ?? (link.focus(), toast('Copia el enlace a mano')); }));
-    if (e.id !== eid) acts.append(btn('Ver su mesa', () => { location.hash = 'e-' + e.id; }));
+    if (e.id !== orgSel) acts.append(btn('Ver invitados', () => { orgSel = e.id; route(); $('gTitle').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); }));
+    acts.append(btn('Abrir su mesa', () => { location.hash = 'e-' + e.id; }));
     const sec = secrets.get(e.id);
     if (sec && !e.address) acts.append(btn('Desvelar dirección ya', async () => { try { await store.reveal(e.id, sec); toast('Dirección desvelada a los invitados'); } catch(err){ toast('No se pudo desvelar'); } }));
     let armed = false;
@@ -623,6 +664,7 @@ function paintOrg(){
 let tt; function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3400); }
 
 function openPanel(k){
+  if (view !== 'event') return;
   if (!ev){ toast(missing ? 'Esta invitación ya no existe.' : 'Todavía no hay ninguna cena convocada.'); return; }
   const d = assigned.get(k), mine = myDoc();
   if (d && d.id !== me){ toast(`La máscara ${maskOf(k).n} es de ${d.name}`); return; }
@@ -646,16 +688,17 @@ tagBox.addEventListener('pointerout', () => { hover = null; });
 fig.addEventListener('pointermove', e => {
   const r = fig.getBoundingClientRect(); parT = ((e.clientX - r.left)/r.width)*2 - 1;
   if (!G || !G.table || e.target.closest('.tag')) return;
-  hover = pick(e); fig.classList.toggle('pointing', hover != null);
+  hover = pick(e); fig.classList.toggle('pointing', hover != null && view === 'event');
 });
 fig.addEventListener('pointerleave', () => { hover = null; parT = 0; fig.classList.remove('pointing'); });
 fig.addEventListener('click', e => { if (!G || !G.table || e.target.closest('.tag')) return; const k = pick(e); if (k) openPanel(k); });
 $('guests').addEventListener('click', e => { const li = e.target.closest('li'); if (li){ openPanel(+li.dataset.k); $('mesa').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'center'}); } });
 $('pClose').onclick = closePanel;
 $('viewBtn').onclick = () => { overview = !overview; paint(); };
-$('orgLink').addEventListener('click', e => { if ($('org').hidden){ e.preventDefault(); toast('Organizar es solo para quien monta la cena.'); } });
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.dataset.go).scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); }));
+const topBar = document.querySelector('.top'); const onScroll = () => topBar.classList.toggle('small', scrollY > 40); addEventListener('scroll', onScroll, {passive: true}); onScroll();
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('panel').hidden) closePanel(); });
-addEventListener('hashchange', () => { if (/^#e-/.test(location.hash)){ sel = null; overview = false; $('panel').hidden = true; route(); $('cena').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); } });
+addEventListener('hashchange', () => { sel = null; overview = false; $('panel').hidden = true; route(); scrollTo({top: 0, behavior: 'auto'}); });
 
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
@@ -680,7 +723,7 @@ $('newEv').addEventListener('submit', async e => {
   try {
     await store.createEvent(id, {id, date, time, city, seats, createdAt: Date.now()}, addr);
     $('newEv').reset(); $('eTime').value = '21:00'; $('eCity').value = city; $('eSeats').value = seats;
-    location.hash = 'e-' + id;
+    orgSel = id; route();
     const link = inviteLink(id);
     navigator.clipboard?.writeText(link).then(() => toast('Cena creada. Invitación copiada.'), () => toast('Cena creada. Copia la invitación en Tus cenas.'));
   } catch(err){ toast('No se pudo crear la cena'); }
