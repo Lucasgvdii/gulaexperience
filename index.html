@@ -3,24 +3,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, hushed: a dinner among friends, seen from above
-   IDEA the table itself, set and waiting; you take a chair to RSVP
-   PICTURE top-down table with linen runner, candles, olive sprigs, plates; chairs pull out on hover, guests sit down when they book
-   COLOUR greyscale only: stone floor, white linen table, graphite guests
-   TYPE Instrument Serif for the name and seat numbers + Inter Tight for text
-   LAYOUT laptop: title left and event facts right, table full width below, guest list under it; phone: table turns vertical */
+/* VOICE occasion, hushed: a dinner among friends in Madrid
+   IDEA a studio photograph of a white architectural scale model of the set table; you pick a chair to RSVP
+   PICTURE real-time 3D maquette (plaster chairs, plates, glasses, candlesticks, foam foliage) on a seamless backdrop, soft side light; a scale figure sits down when you book
+   COLOUR greyscale only: warm-grey studio paper, plaster white, one graphite figure for you
+   TYPE Instrument Serif for the name and numbers + Inter Tight for text
+   LAYOUT laptop: title left, event facts right, photo full width, guest list below; phone: camera looks down the length of the table */
 :root{color-scheme:light dark;
---bg:light-dark(#e8e8e6,#111111);--ink:light-dark(#141414,#ececec);--mute:light-dark(#686866,#9b9b9b);
---table:light-dark(#fbfbfa,#1f1f1f);--edge:light-dark(#d0d0ce,#363636);--grain:light-dark(#efefed,#242424);
---runner:light-dark(#f0f0ee,#292929);--chair:light-dark(#ffffff,#2c2c2c);--chairEdge:light-dark(#b9b9b7,#4d4d4d);
---taken:light-dark(#d9d9d7,#3a3a3a);--guest:light-dark(#2a2a2a,#d6d6d6);--head:light-dark(#141414,#f2f2f2);
---plate:light-dark(#ffffff,#262626);--line:light-dark(#c6c6c4,#4a4a4a);--leaf:light-dark(#9d9d9b,#5d5d5d);
---panel:light-dark(#ffffff,#1b1b1b);--soft:light-dark(#f3f3f2,#202020)}
+--bg:light-dark(#e6e5e1,#111111);--ink:light-dark(#141414,#ececec);--mute:light-dark(#686866,#9b9b9b);
+--edge:light-dark(#cfcfcd,#333);--panel:light-dark(#ffffff,#1b1b1b);--soft:light-dark(#f3f3f2,#202020)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1180px;margin:0 auto}
+.wrap{max-width:1240px;margin:0 auto}
 header.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 h1{font:400 clamp(52px,8vw,96px)/.95 "Instrument Serif",serif;letter-spacing:-.02em;margin:0}
 .lede{margin:10px 0 0;color:var(--mute);max-width:34em}
@@ -28,53 +24,23 @@ h1{font:400 clamp(52px,8vw,96px)/.95 "Instrument Serif",serif;letter-spacing:-.0
 .facts b{font-weight:500}
 .facts .count{font:400 30px/1.1 "Instrument Serif",serif;margin-top:6px;white-space:nowrap}
 .sample{font-size:13px;color:var(--mute)}
-.stage{position:relative;margin-top:clamp(16px,3vw,32px)}
-#fig svg{display:block;width:100%;height:auto;max-height:78svh;margin:0 auto;overflow:visible}
-.hint{text-align:center;color:var(--mute);font-size:15px;margin:8px 0 0}
-.seat{cursor:pointer;outline:none}
-.seat .body{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.seat .chair{fill:var(--chair);stroke:var(--chairEdge);stroke-width:1.2;transition:fill .5s,stroke .3s}
-.seat .cushion{fill:none;stroke:var(--chairEdge);stroke-width:.8;opacity:.55}
-.seat .num{font:400 15px "Instrument Serif",serif;fill:var(--mute);text-anchor:middle;dominant-baseline:central;transition:opacity .4s}
-.seat.free:hover .body,.seat.free:focus-visible .body,.seat.sel .body{transform:translateY(-14px)}
-.seat.free:hover .chair,.seat.sel .chair{stroke:var(--ink)}
-.seat:focus-visible .chair{stroke:var(--ink);stroke-width:2.4}
-.seat.sel .chair{stroke-width:2.2}
-.seat.taken .chair{fill:var(--taken)}
-.seat.taken .body{transform:translateY(6px)}
-.seat.taken .num{opacity:0}
-.guest{opacity:0;transform:translateY(-38px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.seat.taken .guest{opacity:1;transform:none}
-.guest .torso{fill:var(--guest)}.guest .headc{fill:var(--head)}
-.mine-ring{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 4;opacity:0;transition:opacity .4s}
-.seat.mine .mine-ring{opacity:1}
-.charger{fill:none;stroke:var(--line);stroke-width:1}
-.plate{fill:var(--plate);stroke:var(--line);stroke-width:.8}
-.cut{stroke:var(--line);stroke-width:2.4;stroke-linecap:round}
-.glass{fill:var(--plate);stroke:var(--line);stroke-width:1}
-.wine{fill:var(--guest);transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .9s .35s cubic-bezier(.2,.8,.2,1)}
-.seat.taken .wine{transform:scale(1)}
-.card{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .5s .5s,transform .6s .5s cubic-bezier(.3,1.4,.5,1)}
-.seat.taken .card{opacity:1;transform:none}
-.card rect{fill:var(--plate);stroke:var(--line);stroke-width:.8}
-.card text{font:400 14px "Instrument Serif",serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
-.ripple{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:0}
-.seat.arrive .ripple{animation:ripple 1.3s ease-out}
-@keyframes ripple{0%{opacity:.6;r:30}100%{opacity:0;r:80}}
-.tbl{fill:var(--table);stroke:var(--edge);stroke-width:1.2}
-.grain{stroke:var(--grain);stroke-width:1.4;fill:none}
-.runner{fill:var(--runner);stroke:var(--edge);stroke-width:.6}
-.leaf{fill:var(--leaf)}.stem{stroke:var(--leaf);stroke-width:1.2;fill:none}
-.holder{fill:var(--plate);stroke:var(--line);stroke-width:1}.wax{fill:var(--table);stroke:var(--line);stroke-width:.8}
-.flame{fill:var(--ink)}
-.glow{transform-box:fill-box;transform-origin:center;animation:flick 2.6s ease-in-out infinite alternate}
-.g0{stop-color:var(--ink);stop-opacity:.16}.g1{stop-color:var(--ink);stop-opacity:0}
-@keyframes flick{0%{opacity:.7;transform:scale(.92)}40%{opacity:1;transform:scale(1.05)}70%{opacity:.8;transform:scale(.97)}100%{opacity:.95;transform:scale(1.02)}}
-.shadow{fill:#000;opacity:.10}
-.seat .cshadow{fill:#000;opacity:.07}
-.intro .seat{animation:arrive .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes arrive{from{opacity:0}to{opacity:1}}
-.panel{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(400px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:22px 22px 20px;z-index:5;box-shadow:0 14px 40px rgba(0,0,0,.12);animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+.stage{margin-top:clamp(16px,3vw,32px)}
+#fig{position:relative;height:clamp(380px,56vw,760px);border-radius:4px;overflow:hidden;background:radial-gradient(ellipse 80% 75% at 50% 30%,#f3f2ef,#e2e1dc 60%,#d6d5cf);touch-action:manipulation}
+#fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.03);cursor:default}
+#fig.pointing canvas{cursor:pointer}
+#fig::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 80% 80% at 50% 45%,transparent 60%,rgba(0,0,0,.12))}
+#fig::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#tags{position:absolute;inset:0;z-index:2;pointer-events:none}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-50%);font:400 17px/1 "Instrument Serif",serif;color:#3a3a38;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.14);border-radius:999px;min-width:34px;height:34px;padding:0 10px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;transition:background .3s,color .3s,border-color .3s,opacity .3s}
+.tag:hover,.tag:focus-visible,.tag.sel{background:#1a1a1a;color:#f4f4f2;border-color:#1a1a1a;outline:none}
+.tag.taken{background:rgba(255,255,255,.9);color:#1a1a1a;border-color:rgba(0,0,0,.08);font-size:16px}
+.tag.mine{background:#2b2b2a;color:#f4f4f2;border-color:#2b2b2a}
+.tag.arrive{animation:pop .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.loading{position:absolute;inset:0;z-index:3;display:grid;place-items:center;color:#77756f;font:400 24px "Instrument Serif",serif;background:#e8e7e3;transition:opacity 1.2s}
+.loading.done{opacity:0;pointer-events:none}
+.hint{text-align:center;color:var(--mute);font-size:15px;margin:12px 0 0}
+.panel{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(400px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:22px 22px 20px;z-index:5;box-shadow:0 14px 40px rgba(0,0,0,.18);animation:rise .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes rise{from{opacity:0;transform:translate(-50%,16px)}}
 .panel h2{font:400 34px/1 "Instrument Serif",serif;margin:0 0 6px}
 .panel p{margin:0 0 14px;color:var(--mute);font-size:15px}
@@ -95,7 +61,7 @@ textarea{resize:vertical;min-height:44px}
 .guests .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .guests .empty .who{color:var(--mute)}
 .guests .you{font-size:13px;color:var(--mute);margin-left:auto}
-.org{border-top:1px solid var(--edge);margin-top:8px}
+.org{border-top:1px solid var(--edge)}
 .org .ctl{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
 .org .ctl input{width:110px}
 .scroll{overflow-x:auto}
@@ -105,7 +71,7 @@ th{font-weight:500;color:var(--mute)}
 td.x{white-space:nowrap}
 .mini{font:inherit;font-size:14px;background:none;border:1px solid var(--edge);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
 footer{color:var(--mute);font-size:13px}
-@media(max-width:600px){header.wrap{grid-template-columns:1fr}.facts{text-align:left}table{font-size:13px}th,td{padding:6px 4px}}
+@media(max-width:600px){header.wrap{grid-template-columns:1fr}.facts{text-align:left}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -123,7 +89,10 @@ footer{color:var(--mute);font-size:13px}
     </div>
   </header>
   <div class="wrap stage">
-    <div id="fig" class="intro" aria-label="Mesa con sillas"></div>
+    <div id="fig" aria-label="Mesa del restaurante con sus sillas">
+      <div id="tags"></div>
+      <div class="loading" id="loading">Poniendo la mesa…</div>
+    </div>
     <p class="hint" id="hint">Toca una silla libre para reservar tu sitio</p>
   </div>
 </div>
@@ -162,89 +131,234 @@ footer{color:var(--mute);font-size:13px}
 </aside>
 <div class="toast" id="toast" hidden role="status"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
 <script>
 {
-const DEFAULT_SEATS = 12;
-const S = 120, D = 260, C = 50, PAD = 120;
+const DEFAULT_SEATS = 12, SP = 0.74, TD = 1.04, TH = 0.75, CH = 0.40;
 const $ = id => document.getElementById(id);
-const fig = $('fig');
-let N = DEFAULT_SEATS, vert = null, docs = [], assigned = new Map(), prev = new Map();
-let store = null, me = null, sel = null, contacts = [], ready = false, firstPaint = true;
+const fig = $('fig'), tagBox = $('tags');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let N = DEFAULT_SEATS, docs = [], assigned = new Map(), prev = new Map();
+let store = null, me = null, sel = null, hover = null, contacts = [], ready = false;
+let G = null, seatObjs = [], portrait = null, L = 1;
 
-function rnd(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647;}
+function rnd(seed){ let s = seed; return () => (s = s*16807 % 2147483647) / 2147483647; }
+
+/* ---------- 3D scene: a white scale model photographed in a studio ---------- */
+function initScene(){
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, powerPreference: 'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x000000, 0);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+  fig.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 60);
+  const M = {
+    plaster: new THREE.MeshStandardMaterial({color: 0xf0eee9, roughness: .88, envMapIntensity: .75}),
+    figure: new THREE.MeshStandardMaterial({color: 0xf4f2ee, roughness: .8, envMapIntensity: .8}),
+    mine: new THREE.MeshStandardMaterial({color: 0x4a4a48, roughness: .7, envMapIntensity: .7}),
+    foliage: new THREE.MeshStandardMaterial({color: 0x8d8c84, roughness: 1, envMapIntensity: .5}),
+    floor: new THREE.ShadowMaterial({opacity: .2})
+  };
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), M.floor); floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb0aea7, .45));
+  const key = new THREE.DirectionalLight(0xffffff, 1.45); key.position.set(-4.5, 6, 3.2);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 14; key.shadow.blurSamples = 25; key.shadow.bias = -0.0006; key.shadow.normalBias = .02;
+  const top = new THREE.DirectionalLight(0xffffff, .5); top.position.set(.4, 8, .6);
+  top.castShadow = true; top.shadow.mapSize.set(2048, 2048); top.shadow.radius = 5; top.shadow.blurSamples = 16; top.shadow.bias = -0.0006; top.shadow.normalBias = .02;
+  scene.add(key, top);
+  const V = (a) => a.map(p => new THREE.Vector2(p[0], p[1]));
+  const geo = {
+    charger: new THREE.LatheGeometry(V([[0,0],[.15,0],[.158,.006],[.156,.012],[.14,.008],[0,.008]]), 64),
+    plate: new THREE.LatheGeometry(V([[0,0],[.08,0],[.1,.004],[.122,.013],[.128,.017],[.125,.019],[.1,.011],[.08,.008],[0,.008]]), 64),
+    glass: new THREE.LatheGeometry(V([[0,0],[.034,0],[.035,.004],[.007,.008],[.005,.02],[.005,.085],[.013,.095],[.031,.11],[.041,.135],[.043,.16],[.04,.19],[.036,.215],[.032,.215],[0,.2]]), 48),
+    stick: new THREE.LatheGeometry(V([[0,0],[.055,0],[.056,.008],[.04,.016],[.014,.03],[.011,.12],[.018,.17],[.012,.2],[.024,.215],[.024,.222],[0,.222]]), 48),
+    candle: new THREE.CylinderGeometry(.011, .012, .22, 24),
+    vase: new THREE.LatheGeometry(V([[0,0],[.05,0],[.065,.05],[.06,.1],[.035,.14],[.03,.16],[0,.16]]), 48),
+    knife: new THREE.RoundedBoxGeometry(.018, .006, .21, 2, .002),
+    fork: new THREE.RoundedBoxGeometry(.022, .006, .19, 2, .002),
+    napkin: new THREE.RoundedBoxGeometry(.11, .016, .17, 3, .006),
+    card: new THREE.PlaneGeometry(.1, .048),
+    leaf: new THREE.IcosahedronGeometry(.011, 0)
+  };
+  G = {renderer, scene, cam, M, geo, key, top, table: null, t0: performance.now(), last: performance.now()};
+}
+
+function shadowed(o){ o.traverse(m => { if (m.isMesh){ m.castShadow = true; m.receiveShadow = true; } }); return o; }
+function limb(a, b, r, mat){
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), len = A.distanceTo(B);
+  const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 6, 16), mat);
+  m.position.copy(A).add(B).multiplyScalar(.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); return m;
+}
+function makeFigure(mat){
+  const g = new THREE.Group();
+  for (const s of [-1, 1]){
+    g.add(limb([s*.08, .54, -.06], [s*.085, .55, .28], .062, mat));
+    g.add(limb([s*.085, .53, .3], [s*.085, .1, .34], .05, mat));
+    const foot = new THREE.Mesh(new THREE.CapsuleGeometry(.04, .09, 4, 12), mat); foot.rotation.x = Math.PI/2; foot.position.set(s*.085, .045, .39); g.add(foot);
+    g.add(limb([s*.18, .98, -.08], [s*.2, .74, .1], .043, mat));
+    g.add(limb([s*.2, .74, .1], [s*.14, .79, .44], .038, mat));
+  }
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.13, .3, 8, 24), mat); torso.position.set(0, .82, -.08); torso.scale.set(1.12, 1, .78); torso.rotation.x = -.06; g.add(torso);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.04, .045, .08, 16), mat); neck.position.set(0, 1.08, -.07); g.add(neck);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.088, 32, 24), mat); head.scale.set(.92, 1.08, 1); head.position.set(0, 1.19, -.06); g.add(head);
+  return shadowed(g);
+}
+function makeChair(){
+  const {M} = G, g = new THREE.Group(), sh = .46, w = .46, d = .44, P = M.plaster;
+  const seat = new THREE.Mesh(new THREE.RoundedBoxGeometry(w, .05, d, 4, .015), P); seat.position.y = sh; g.add(seat);
+  const fl = new THREE.CylinderGeometry(.016, .012, sh - .02, 12), bl = new THREE.CylinderGeometry(.017, .013, .92, 12);
+  for (const s of [-1, 1]){
+    const a = new THREE.Mesh(fl, P); a.position.set(s*(w/2 - .03), (sh - .02)/2, d/2 - .03); g.add(a);
+    const b = new THREE.Mesh(bl, P); b.position.set(s*(w/2 - .03), .46, -(d/2 - .03)); b.rotation.x = -.07; g.add(b);
+  }
+  for (const y of [.66, .78]){ const sl = new THREE.Mesh(new THREE.RoundedBoxGeometry(w - .05, .035, .022, 2, .008), P); sl.position.set(0, y, -(d/2 - .03) - .02 - (y - .46)*.07); sl.rotation.x = -.07; g.add(sl); }
+  const rail = new THREE.Mesh(new THREE.RoundedBoxGeometry(w + .01, .06, .035, 3, .012), P); rail.position.set(0, .9, -(d/2 - .03) - .032); rail.rotation.x = -.07; g.add(rail);
+  return shadowed(g);
+}
+function foliage(x, z, seed){
+  const r = rnd(seed), n = 520, inst = new THREE.InstancedMesh(G.geo.leaf, G.M.foliage, n), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3();
+  for (let i = 0; i < n; i++){
+    const u = r()*2 - 1, th = r()*Math.PI*2, rad = .085*Math.cbrt(.55 + r()*.45), k = Math.sqrt(1 - u*u);
+    e.set(r()*6, r()*6, r()*6); q.setFromEuler(e); s.setScalar(.7 + r()*.8);
+    m.compose(new THREE.Vector3(x + Math.cos(th)*k*rad*1.15, TH + .2 + .07 + u*rad*.85, z + Math.sin(th)*k*rad*1.15), q, s); inst.setMatrixAt(i, m);
+  }
+  inst.castShadow = true; inst.receiveShadow = true; return inst;
+}
+function cardTexture(name){
+  const t = tex(512, 246, (g, w, h) => { g.fillStyle = '#f7f6f2'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#2a2a2a'; g.textAlign = 'center'; g.textBaseline = 'middle'; let fs = 96; g.font = `${fs}px "Instrument Serif", serif`;
+    while (g.measureText(name).width > w - 60 && fs > 30){ fs -= 4; g.font = `${fs}px "Instrument Serif", serif`; } g.fillText(name, w/2, h/2 + 6); });
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t;
+}
+function tex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
 
 function layout(n){
   const ends = n >= 6 ? 2 : 0, rest = n - ends, top = Math.ceil(rest/2), bot = rest - top;
-  const L = Math.max(top,1)*S + (ends ? 160 : 60), out = [];
-  const row = (k, y, a) => { const xs=[]; for(let i=0;i<k;i++) xs.push(-((k-1)/2)*S + i*S); return a===180 ? xs.reverse().map(x=>({x,y,a})) : xs.map(x=>({x,y,a})); };
-  out.push(...row(top, -D/2 - C, 0));
-  if (ends) out.push({x: L/2 + C, y: 0, a: 90, end: true});
-  out.push(...row(bot, D/2 + C, 180));
-  if (ends) out.push({x: -L/2 - C, y: 0, a: -90, end: true});
-  return {L, top, seats: out.map((p,i)=>({...p, k: i+1}))};
+  const len = Math.max(top, 1)*SP + (ends ? .5 : .3), out = [];
+  const row = (k, z, rot, rev) => { const xs = []; for (let i = 0; i < k; i++) xs.push(-((k-1)/2)*SP + i*SP); (rev ? xs.reverse() : xs).forEach(x => out.push({x, z, rot})); };
+  row(top, -TD/2, 0, false);
+  if (ends) out.push({x: len/2, z: 0, rot: -Math.PI/2, end: true});
+  row(bot, TD/2, Math.PI, true);
+  if (ends) out.push({x: -len/2, z: 0, rot: Math.PI/2, end: true});
+  return {len, top, seats: out.map((p, i) => ({...p, k: i + 1}))};
 }
 
-function sprig(x, y, len, ang, r){
-  let s = `<g transform="translate(${x} ${y}) rotate(${ang})"><path class="stem" d="M0 0 Q${len/2} ${-8} ${len} 0"/>`;
-  for (let t = 10; t < len - 4; t += 13){
-    const side = Math.round(t/13)%2 ? 1 : -1, yy = -8*(1-((t-len/2)/(len/2))**2)/2;
-    s += `<ellipse class="leaf" cx="${t}" cy="${yy + side*5}" rx="${8+r()*3}" ry="3.2" transform="rotate(${side*(34+r()*16)} ${t} ${yy})"/>`;
-  }
-  return s + '</g>';
-}
-
-function build(){
-  const {L, top, seats} = layout(N), W = L + 2*PAD, H = D + 2*PAD, r = rnd(7 + N);
-  let g = `<defs><radialGradient id="glow"><stop offset="0" class="g0"/><stop offset="1" class="g1"/></radialGradient>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
-    <clipPath id="tclip"><rect x="${-L/2}" y="${-D/2}" width="${L}" height="${D}" rx="6"/></clipPath></defs>`;
-  g += `<rect class="shadow" x="${-L/2+10}" y="${-D/2+16}" width="${L}" height="${D}" rx="10" filter="url(#soft)"/>`;
-  g += `<rect class="tbl" x="${-L/2}" y="${-D/2}" width="${L}" height="${D}" rx="6"/><g clip-path="url(#tclip)">`;
-  for (let i = 0; i < 16; i++){ const y = -D/2 + 8 + r()*(D-16), w = 2 + r()*3; g += `<path class="grain" d="M${-L/2} ${y} C${-L/6} ${y-w} ${L/6} ${y+w} ${L/2} ${y}"/>`; }
-  g += `</g><rect class="runner" x="${-L/2+46}" y="-20" width="${L-92}" height="40" rx="2"/>`;
-  const nc = Math.max(1, Math.round(top/2)), span = L*0.62;
-  const cx = Array.from({length:nc}, (_,i)=> nc===1 ? 0 : -span/2 + i*span/(nc-1));
-  cx.forEach((x,i)=>{ if (i < nc-1) g += sprig(x+18, 4, (cx[i+1]-x)-36, -4 + r()*8, r); });
-  g += sprig(cx[0]-18, -2, 70, 180, r) + sprig(cx[nc-1]+18, 2, 70, 0, r);
-  cx.forEach((x,i)=>{ g += `<circle class="glow" cx="${x}" cy="0" r="38" fill="url(#glow)" style="animation-delay:${-i*0.7}s;animation-duration:${2.2+i%3*0.5}s"/>
-    <circle class="holder" cx="${x}" cy="0" r="11"/><circle class="wax" cx="${x}" cy="0" r="6"/><ellipse class="flame" cx="${x+1}" cy="-1" rx="1.6" ry="2.4"/>`; });
-  seats.forEach((p,i)=>{
-    const flip = (((p.a + (vert?90:0)) % 360) + 360) % 360, up = flip > 90 && flip <= 270 ? 180 : 0, cy = C + (p.end ? 84 : 96);
-    g += `<g class="seat free" data-k="${p.k}" tabindex="0" role="button" transform="translate(${p.x} ${p.y}) rotate(${p.a})" style="animation-delay:${0.15+i*0.06}s">
-      <circle class="charger" cx="0" cy="${C+44}" r="30"/><circle class="plate" cx="0" cy="${C+44}" r="22"/>
-      <line class="cut" x1="-42" y1="${C+22}" x2="-42" y2="${C+64}"/><line class="cut" x1="42" y1="${C+22}" x2="42" y2="${C+64}"/>
-      <circle class="glass" cx="46" cy="${C+76}" r="8"/><circle class="wine" cx="46" cy="${C+77}" r="5"/>
-      <g class="card"><rect x="-37" y="${cy-9}" width="74" height="18" rx="2"/><text x="0" y="${cy}" transform="rotate(${up} 0 ${cy})"></text></g>
-      <circle class="ripple" cx="0" cy="0" r="30"/>
-      <g class="body"><rect class="cshadow" x="-27" y="-37" width="62" height="70" rx="11"/>
-        <rect class="chair" x="-32" y="-43" width="64" height="11" rx="5"/>
-        <rect class="chair" x="-30" y="-28" width="60" height="55" rx="10"/><rect class="cushion" x="-23" y="-21" width="46" height="41" rx="7"/>
-        <text class="num" x="0" y="-1" transform="rotate(${-p.a - (vert?90:0)} 0 -1)">${p.k}</text>
-        <circle class="mine-ring" cx="0" cy="2" r="40"/>
-        <g class="guest"><rect class="torso" x="-24" y="6" width="9" height="30" rx="4.5" transform="rotate(-10 -20 6)"/><rect class="torso" x="15" y="6" width="9" height="30" rx="4.5" transform="rotate(10 20 6)"/>
-          <ellipse class="torso" cx="0" cy="2" rx="29" ry="14"/><circle class="headc" cx="0" cy="1" r="12.5"/></g></g></g>`;
+function buildTable(){
+  const {scene, M, geo} = G, P = M.plaster;
+  if (G.table) scene.remove(G.table);
+  const lay = layout(N); L = lay.len;
+  const T = new THREE.Group(); G.table = T; seatObjs = []; tagBox.textContent = '';
+  const top = new THREE.Mesh(new THREE.RoundedBoxGeometry(L, .045, TD, 3, .008), P); top.position.y = TH - .0225; T.add(top);
+  const apron = new THREE.Mesh(new THREE.BoxGeometry(L - .16, .08, TD - .16), P); apron.position.y = TH - .085; T.add(apron);
+  const lg = new THREE.CylinderGeometry(.03, .022, TH - .045, 16);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]){ const l = new THREE.Mesh(lg, P); l.position.set(sx*(L/2 - .1), (TH - .045)/2, sz*(TD/2 - .1)); T.add(l); }
+  const nc = Math.max(2, Math.round(lay.top/2) + 1), span = L - 1.1;
+  const xs = Array.from({length: nc}, (_, i) => -span/2 + i*span/(nc - 1));
+  xs.forEach((x, i) => {
+    const st = new THREE.Mesh(geo.stick, P); st.position.set(x, TH, 0);
+    const c = new THREE.Mesh(geo.candle, P); c.position.set(x, TH + .222 + .11, 0); T.add(st, c);
+    if (i < nc - 1){ const vx = (x + xs[i+1])/2, v = new THREE.Mesh(geo.vase, P); v.position.set(vx, TH, 0); T.add(v, foliage(vx, 0, 13 + i*7)); }
   });
-  const vb = vert ? `${-H/2} ${-W/2} ${H} ${W}` : `${-W/2} ${-H/2} ${W} ${H}`;
-  fig.innerHTML = `<svg viewBox="${vb}" role="group"><g transform="rotate(${vert?90:0})">${g}</g></svg>`;
-  prev = new Map(); paint(true);
+  lay.seats.forEach((p, i) => {
+    const sf = new THREE.Group(); sf.position.set(p.x, 0, p.z); sf.rotation.y = p.rot; T.add(sf);
+    const chair = makeChair(); chair.position.z = -CH; sf.add(chair);
+    const fig3 = makeFigure(M.figure); fig3.visible = false; chair.add(fig3);
+    const y = TH, set = new THREE.Group(); sf.add(set);
+    const ch = new THREE.Mesh(geo.charger, P); ch.position.set(0, y, .23);
+    const pl = new THREE.Mesh(geo.plate, P); pl.position.set(0, y + .008, .23);
+    const nap = new THREE.Mesh(geo.napkin, P); nap.position.set(0, y + .024, .23); nap.rotation.y = .05;
+    const fk = new THREE.Mesh(geo.fork, P); fk.position.set(-.2, y + .003, .23);
+    const kn = new THREE.Mesh(geo.knife, P); kn.position.set(.2, y + .003, .23);
+    const gl = new THREE.Mesh(geo.glass, P); gl.position.set(.19, y, .44);
+    set.add(ch, pl, nap, fk, kn, gl);
+    const card = new THREE.Group(); card.position.set(0, y, .43); card.scale.setScalar(.001); card.visible = false;
+    const cmat = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: .85, envMapIntensity: .7});
+    for (const side of [0, 1]){ const piv = new THREE.Group(); piv.rotation.y = side ? 0 : Math.PI; const f = new THREE.Mesh(geo.card, cmat);
+      f.position.set(0, .022, .009); f.rotation.x = -.38; piv.add(f); card.add(piv); }
+    sf.add(card);
+    chair.traverse(m => { if (m.isMesh) m.userData.k = p.k; });
+    const tag = document.createElement('button'); tag.type = 'button'; tag.className = 'tag'; tag.dataset.k = p.k; tag.textContent = p.k; tagBox.append(tag);
+    seatObjs.push({k: p.k, sf, chair, fig3, card, cmat, tag, off: RM ? 0 : .6, delay: RM ? 0 : .6 + i*.09, f: 0, c: 0, name: null});
+  });
+  scene.add(shadowed(T));
+  const ext = L/2 + 1.2;
+  for (const lt of [G.key, G.top]){ const sc = lt.shadow.camera; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.near = .5; sc.far = 20; sc.updateProjectionMatrix(); }
+  G.hits = []; seatObjs.forEach(o => o.chair.traverse(m => { if (m.isMesh) G.hits.push(m); }));
+  fit(); paint(true);
 }
 
+let camBase = {dist: 5, el: .5, az: .5}, par = 0, parT = 0;
+function fit(){
+  const w = fig.clientWidth, h = fig.clientHeight; if (!w || !h) return;
+  G.renderer.setSize(w, h, false); G.cam.aspect = w/h;
+  portrait = w/h < .95;
+  const ends = N >= 6, sx = L + (ends ? 2*(CH + .35) : .3), sz = TD + 2*(CH + .35);
+  const el = portrait ? .78 : .52, az = portrait ? 1.25 : .42;
+  const hx = Math.abs(Math.cos(az))*sx/2 + Math.abs(Math.sin(az))*sz/2, hd = Math.abs(Math.sin(az))*sx/2 + Math.abs(Math.cos(az))*sz/2;
+  const vt = Math.tan(G.cam.fov/2*Math.PI/180), ht = vt*G.cam.aspect;
+  const halfH = hd*Math.sin(el) + .6*Math.cos(el);
+  camBase = {dist: Math.max(hx/ht, halfH/vt)*1.12 + hd*Math.cos(el)*.35, el, az};
+  G.cam.updateProjectionMatrix();
+}
+const ease = p => 1 + 2.2*Math.pow(p - 1, 3) + 1.2*Math.pow(p - 1, 2);
+const v3 = new THREE.Vector3();
+function loop(now){
+  requestAnimationFrame(loop);
+  if (!G.table) return;
+  const t = (now - G.t0)/1000, dt = Math.max(0, Math.min(.05, (now - G.last)/1000)); G.last = now;
+  const intro = RM ? 1 : Math.min(1, t/3.4), e = 1 - Math.pow(1 - intro, 3);
+  par += (parT - par)*.04;
+  const d = camBase.dist*(1 + .3*(1 - e)), el = camBase.el + .12*(1 - e), az = camBase.az + par*.08 - (1 - e)*.3;
+  G.cam.position.set(Math.sin(az)*Math.cos(el)*d, TH*.5 + Math.sin(el)*d, Math.cos(az)*Math.cos(el)*d);
+  G.cam.lookAt(0, TH*.5, 0);
+  const k = RM ? 1 : .12;
+  seatObjs.forEach(o => {
+    const dd = assigned.get(o.k), taken = !!dd, started = t > o.delay;
+    const target = !started ? .6 : taken ? .03 : (hover === o.k || sel === o.k) ? .28 : 0;
+    o.off += (target - o.off)*(started ? k : 1);
+    o.chair.position.z = -CH - o.off;
+    o.f = RM ? (taken ? 1 : 0) : Math.max(0, Math.min(1, o.f + (taken ? dt/.75 : -dt/.35)));
+    o.fig3.visible = o.f > 0; o.fig3.position.y = (1 - (taken ? ease(o.f) : o.f))*.9;
+    const mat = dd && dd.id === me ? G.M.mine : G.M.figure; if (o.fig3.userData.mat !== mat){ o.fig3.userData.mat = mat; o.fig3.traverse(m => { if (m.isMesh) m.material = mat; }); }
+    o.c += ((taken ? 1 : 0) - o.c)*(RM ? 1 : .08); o.card.visible = o.c > .01; o.card.scale.setScalar(Math.max(o.c, .001));
+  });
+  G.renderer.render(G.scene, G.cam);
+  const w = fig.clientWidth, h = fig.clientHeight;
+  seatObjs.forEach(o => { o.chair.getWorldPosition(v3); v3.y = assigned.get(o.k) ? 1.45 : 1.08; v3.project(G.cam);
+    o.tag.style.transform = `translate(${(v3.x*.5 + .5)*w}px,${(-v3.y*.5 + .5)*h}px) translate(-50%,-50%)`; o.tag.style.opacity = t > o.delay + .4 ? 1 : 0; });
+}
+
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+function pick(e){ const r = fig.getBoundingClientRect(); mouse.set(((e.clientX - r.left)/r.width)*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1);
+  ray.setFromCamera(mouse, G.cam); const hit = ray.intersectObjects(G.hits, false)[0]; return hit ? hit.object.userData.k : null; }
+
+/* ---------- state + UI ---------- */
 function resolve(){
-  const sorted = docs.slice().sort((a,b)=> a.at - b.at || (a.id < b.id ? -1 : 1));
+  const sorted = docs.slice().sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
   const m = new Map(), lost = [];
   for (const d of sorted){ if (d.seat >= 1 && d.seat <= N && !m.has(d.seat)) m.set(d.seat, d); else lost.push(d); }
   return {m, lost};
 }
+function first(n){ return n.split(/\s+/)[0].slice(0, 14); }
 
 function paint(rebuilt){
   const mine = docs.find(d => d.id === me);
-  fig.querySelectorAll('.seat').forEach(el=>{
-    const k = +el.dataset.k, d = assigned.get(k), was = prev.get(k);
-    el.classList.toggle('taken', !!d); el.classList.toggle('free', !d);
-    el.classList.toggle('mine', !!d && d.id === me); el.classList.toggle('sel', sel === k && !d);
-    el.querySelector('.card text').textContent = d ? d.name.split(/\s+/)[0].slice(0,10) : '';
-    el.setAttribute('aria-label', d ? `Silla ${k}, ${d.id===me ? 'tu sitio' : 'ocupada por ' + d.name}` : `Silla ${k}, libre`);
-    if (d && !rebuilt && (!was || was.id !== d.id)){ el.classList.remove('arrive'); void el.getBBox(); el.classList.add('arrive'); setTimeout(()=>el.classList.remove('arrive'), 1400); }
+  seatObjs.forEach(o => {
+    const d = assigned.get(o.k), was = prev.get(o.k);
+    o.tag.classList.toggle('taken', !!d); o.tag.classList.toggle('mine', !!d && d.id === me); o.tag.classList.toggle('sel', sel === o.k && !d);
+    o.tag.textContent = d ? (d.id === me ? 'Tú · ' : '') + first(d.name) : o.k;
+    o.tag.setAttribute('aria-label', d ? `Silla ${o.k}, ${d.id === me ? 'tu sitio' : 'ocupada por ' + d.name}` : `Silla ${o.k}, libre`);
+    const nm = d ? first(d.name) : null;
+    if (nm !== o.name){ o.name = nm; if (o.cmat.map) o.cmat.map.dispose(); o.cmat.map = nm ? cardTexture(nm) : null; o.cmat.needsUpdate = true; }
+    if (d && !rebuilt && (!was || was.id !== d.id)){ o.tag.classList.remove('arrive'); void o.tag.offsetWidth; o.tag.classList.add('arrive'); }
   });
   prev = new Map(assigned);
   const free = N - assigned.size;
@@ -267,18 +381,18 @@ function paintOrg(){
   if (document.activeElement !== $('nseats')) $('nseats').value = N;
   const tb = $('orgRows'); tb.textContent = '';
   const byId = new Map(contacts.map(c => [c.id, c]));
-  const rows = [...assigned.values()].sort((a,b)=>a.seat-b.seat);
+  const rows = [...assigned.values()].sort((a, b) => a.seat - b.seat);
   if (!rows.length){ const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 5; td.textContent = 'Todavía no se ha sentado nadie.'; td.style.color = 'var(--mute)'; }
-  rows.forEach(d=>{
+  rows.forEach(d => {
     const c = byId.get(d.id) || {}, tr = tb.insertRow();
-    [d.seat, d.name, c.email || '—', c.note || '—'].forEach((v,i)=>{ const td = tr.insertCell(); td.textContent = v; if (!i) td.className = 'x'; });
+    [d.seat, d.name, c.email || '—', c.note || '—'].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (!i) td.className = 'x'; });
     const td = tr.insertCell(), b = document.createElement('button'); b.className = 'mini'; b.textContent = 'Quitar';
     b.onclick = async () => { b.disabled = true; try { await store.remove(d.id); toast(`Silla ${d.seat} liberada`); } catch(e){ b.disabled = false; toast('No se pudo quitar'); } };
     td.append(b);
   });
 }
 
-let tt; function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(()=> t.hidden = true, 3200); }
+let tt; function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3200); }
 
 function openPanel(k){
   const d = assigned.get(k), mine = docs.find(x => x.id === me);
@@ -292,24 +406,32 @@ function openPanel(k){
     : mine ? `Ya tienes la silla ${mine.seat}. Si reservas esta, dejarás la otra libre.` : 'Deja tu nombre y la silla queda a tu nombre para todos.';
   $('fGo').textContent = mine && !mineHere ? `Cambiarme a la silla ${k}` : 'Reservar esta silla';
   if (mine && !$('fName').value) $('fName').value = mine.name;
-  if (!mineHere) setTimeout(()=> $('fName').focus({preventScroll:true}), 50);
+  if (!mineHere) setTimeout(() => $('fName').focus({preventScroll: true}), 50);
 }
 function closePanel(){ $('panel').hidden = true; sel = null; paint(); }
 
-fig.addEventListener('click', e => { const s = e.target.closest('.seat'); if (s) openPanel(+s.dataset.k); });
-fig.addEventListener('keydown', e => { const s = e.target.closest('.seat'); if (s && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openPanel(+s.dataset.k); } });
+tagBox.addEventListener('click', e => { const b = e.target.closest('.tag'); if (b) openPanel(+b.dataset.k); });
+tagBox.addEventListener('pointerover', e => { const b = e.target.closest('.tag'); hover = b ? +b.dataset.k : null; });
+tagBox.addEventListener('pointerout', () => { hover = null; });
+fig.addEventListener('pointermove', e => {
+  const r = fig.getBoundingClientRect(); parT = ((e.clientX - r.left)/r.width)*2 - 1;
+  if (!G || !G.table || e.target.closest('.tag')) return;
+  hover = pick(e); fig.classList.toggle('pointing', hover != null);
+});
+fig.addEventListener('pointerleave', () => { hover = null; parT = 0; fig.classList.remove('pointing'); });
+fig.addEventListener('click', e => { if (!G || !G.table || e.target.closest('.tag')) return; const k = pick(e); if (k) openPanel(k); });
 $('pClose').onclick = closePanel;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('panel').hidden) closePanel(); });
 
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
-  const k = sel, name = $('fName').value.trim().slice(0,40);
+  const k = sel, name = $('fName').value.trim().slice(0, 40);
   if (!k || !name) return;
   if (assigned.get(k)){ toast('Alguien acaba de sentarse ahí. Elige otra.'); closePanel(); return; }
   $('fGo').disabled = true;
   try {
-    await store.claim(k, name, {email: $('fEmail').value.trim().slice(0,80), note: $('fNote').value.trim().slice(0,200)});
-    closePanel(); toast(`Silla ${k} reservada. Te esperamos, ${name.split(/\s+/)[0]}.`);
+    await store.claim(k, name, {email: $('fEmail').value.trim().slice(0, 80), note: $('fNote').value.trim().slice(0, 200)});
+    closePanel(); toast(`Silla ${k} reservada. Te esperamos, ${first(name)}.`);
   } catch(err){ toast(err && err.code === 'invalid_argument' ? 'Tu acceso no permite reservar.' : 'No se pudo reservar. Prueba otra vez.'); }
   $('fGo').disabled = false;
 });
@@ -321,23 +443,22 @@ $('saveN').onclick = async () => {
   try { await store.setSeats(v); $('nmsg').textContent = `Mesa para ${v}.`; } catch(e){ $('nmsg').textContent = 'No se pudo guardar.'; }
 };
 
-function clean(id, x){ const seat = Math.round(+x.seat); return {id, seat, name: String(x.name || 'Invitado').slice(0,40), at: +x.at || 0}; }
-
+function clean(id, x){ return {id, seat: Math.round(+x.seat), name: String(x.name || 'Invitado').slice(0, 40), at: +x.at || 0}; }
 function onSeats(list, cached){
   docs = list; const {m, lost} = resolve(); assigned = m; ready = true;
   const mineLost = lost.find(d => d.id === me && d.seat <= N && m.get(d.seat)?.id !== me);
-  if (mineLost && !cached){ toast(`Alguien se sentó en la silla ${mineLost.seat} un instante antes. Elige otra.`); store.remove(me).catch(()=>{}); }
+  if (mineLost && !cached){ toast(`Alguien se sentó en la silla ${mineLost.seat} un instante antes. Elige otra.`); store.remove(me).catch(() => {}); }
   paint();
 }
-function onConfig(n){ n = Math.round(+n) || DEFAULT_SEATS; if (n !== N){ N = n; const r = resolve(); assigned = r.m; build(); } }
+function onConfig(n){ n = Math.round(+n) || DEFAULT_SEATS; if (n !== N){ N = n; assigned = resolve().m; if (G) buildTable(); } }
 
 function localStore(){
   const KEY = 'dinedine:v1'; let st;
   const ex = [['ex-1',1,'Marta'],['ex-2',2,'Iñigo'],['ex-3',5,'Lucía'],['ex-4',8,'Pablo'],['ex-5',9,'Carmen'],['ex-6',12,'Teo']];
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
-  if (!st) st = {seats: DEFAULT_SEATS, docs: Object.fromEntries(ex.map(([id,seat,name],i)=>[id,{seat,name,at:i}])), contacts: {}};
+  if (!st) st = {seats: DEFAULT_SEATS, docs: Object.fromEntries(ex.map(([id, seat, name], i) => [id, {seat, name, at: i}])), contacts: {}};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
-  const emit = () => { onConfig(st.seats); onSeats(Object.entries(st.docs).map(([id,x])=>clean(id,x)), false); contacts = Object.entries(st.contacts).map(([id,c])=>({id,...c})); paint(); };
+  const emit = () => { onConfig(st.seats); onSeats(Object.entries(st.docs).map(([id, x]) => clean(id, x)), false); contacts = Object.entries(st.contacts).map(([id, c]) => ({id, ...c})); paint(); };
   setTimeout(emit, 0);
   return { isOwner: true, canWrite: true,
     claim: async (seat, name, c) => { st.docs[me] = {seat, name, at: Date.now()}; st.contacts[me] = c; save(); emit(); },
@@ -349,31 +470,34 @@ async function dbStore(db, user){
   const isOwner = (await user?.isOwner()) ?? false;
   const can = await user?.can?.('data.write');
   const s = { isOwner, canWrite: !!me && can !== false,
-    claim: async (seat, name, c) => {
-      await db.doc('seats/' + me).set({seat, name, at: Date.now()});
-      await db.doc('contact/' + me).set({...c, at: Date.now()}).catch(()=>{});
-    },
-    remove: async id => { await db.doc('seats/' + id).delete(); await db.doc('contact/' + id).delete().catch(()=>{}); },
+    claim: async (seat, name, c) => { await db.doc('seats/' + me).set({seat, name, at: Date.now()}); await db.doc('contact/' + me).set({...c, at: Date.now()}).catch(() => {}); },
+    remove: async id => { await db.doc('seats/' + id).delete(); await db.doc('contact/' + id).delete().catch(() => {}); },
     setSeats: async n => db.doc('config/event').set({seats: n}) };
-  const timer = setTimeout(()=>{ if (!ready){ $('count').textContent = 'No se pudo cargar la mesa'; } }, 10000);
-  db.doc('config/event').onSnapshot(snap => { if (snap.exists) onConfig(snap.data().seats); }, ()=>{});
+  const timer = setTimeout(() => { if (!ready) $('count').textContent = 'No se pudo cargar la mesa'; }, 10000);
+  db.doc('config/event').onSnapshot(snap => { if (snap.exists) onConfig(snap.data().seats); }, () => {});
   db.collection('seats').onSnapshot(q => { clearTimeout(timer); onSeats(q.docs.map(d => clean(d.id, d.data())), q.metadata.fromCache); },
-    e => { clearTimeout(timer); $('count').textContent = 'No se pudo cargar la mesa'; });
-  if (isOwner) db.collection('contact').onSnapshot(q => { contacts = q.docs.map(d => ({id: d.id, ...d.data()})); paintOrg(); }, ()=>{});
+    () => { clearTimeout(timer); $('count').textContent = 'No se pudo cargar la mesa'; });
+  if (isOwner) db.collection('contact').onSnapshot(q => { contacts = q.docs.map(d => ({id: d.id, ...d.data()})); paintOrg(); }, () => {});
   return s;
 }
 
-function sizeCheck(){ const v = fig.clientWidth < 600; if (v !== vert){ vert = v; build(); } }
-const ro = new ResizeObserver(sizeCheck); ro.observe(fig);
-sizeCheck();
-setTimeout(()=> fig.classList.remove('intro'), 2200);
+try {
+  initScene(); buildTable();
+  new ResizeObserver(() => fit()).observe(fig);
+  requestAnimationFrame(loop);
+  setTimeout(() => $('loading').classList.add('done'), 250);
+  document.fonts?.load('96px "Instrument Serif"').then(() => { seatObjs.forEach(o => o.name = undefined); paint(true); }).catch(() => {});
+} catch(err){
+  $('loading').textContent = 'Tu navegador no puede mostrar la mesa en 3D. Puedes reservar desde la lista de abajo.';
+  console.error(err);
+}
 
 (async () => {
   const use = window.claude?.use ? (n => window.claude.use(n)) : null;
-  const db = use ? await use('db').catch(()=>null) : null;
+  const db = use ? await use('db').catch(() => null) : null;
   if (db){
-    const user = await use('user').catch(()=>null);
-    me = user ? await user.id().catch(()=>null) : null;
+    const user = await use('user').catch(() => null);
+    me = user ? await user.id().catch(() => null) : null;
     store = await dbStore(db, user);
     $('mode').textContent = 'Dine Dine · Madrid · las reservas se ven en directo para todos los invitados';
   } else {
@@ -381,5 +505,7 @@ setTimeout(()=> fig.classList.remove('intro'), 2200);
     $('mode').textContent = 'Modo local: reservas guardadas solo en este navegador, con seis invitados de ejemplo.';
   }
 })();
+
+$('guests').addEventListener('click', e => { const li = e.target.closest('li'); if (li) openPanel(+li.querySelector('.n').textContent); });
 }
 </script>
