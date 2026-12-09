@@ -8,24 +8,41 @@
    PICTURE real-time 3D maquette (plaster chairs, plates, glasses, candlesticks, foam foliage) on a seamless backdrop, soft side light; a scale figure sits down when you book
    COLOUR greyscale only: warm-grey studio paper, plaster white, one graphite figure for you
    TYPE Instrument Serif for the name and numbers + Inter Tight for text
-   LAYOUT laptop: title left, event facts right, photo full width, guest list below; phone: camera looks down the length of the table */
+   LAYOUT anthropic.com-like: pill nav either side of the centred mask logo, two-voice headline, the table as the big media block, three cards, guest list; phone: logo centred, one pill */
 :root{color-scheme:light dark;
---bg:light-dark(#e6e5e1,#111111);--ink:light-dark(#141414,#ececec);--mute:light-dark(#686866,#9b9b9b);
---edge:light-dark(#cfcfcd,#333);--panel:light-dark(#ffffff,#1b1b1b);--soft:light-dark(#f3f3f2,#202020)}
+--bg:light-dark(#f6f6f4,#111111);--ink:light-dark(#141414,#ececec);--mute:light-dark(#686866,#9b9b9b);
+--edge:light-dark(#d9d9d6,#333);--card:light-dark(#eeeeeb,#1a1a1a);--pill:light-dark(#ffffff,#1d1d1d);--panel:light-dark(#ffffff,#1b1b1b);--soft:light-dark(#f3f3f2,#202020)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-header.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-h1{font:400 clamp(52px,8vw,96px)/.95 "Instrument Serif",serif;letter-spacing:-.02em;margin:0}
-.lede{margin:10px 0 0;color:var(--mute);max-width:34em}
-.facts{display:grid;gap:2px;text-align:right;font-size:15px}
-.facts b{font-weight:500}
-.facts .count{font:400 30px/1.1 "Instrument Serif",serif;margin-top:6px;white-space:nowrap}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-block:18px 0;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.top nav.r{justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;background:var(--pill);border:1px solid var(--edge);border-radius:999px;padding:9px 14px;min-height:36px;white-space:nowrap;cursor:pointer}
+.pill:hover{border-color:var(--ink)}
+.pill.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.logo{display:block;justify-self:center}
+.logo img{display:block;height:64px;width:auto}
+h1{font:600 clamp(30px,3.9vw,52px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0;max-width:24em}
+h1 span{font:400 1.08em/1 "Instrument Serif",serif;letter-spacing:-.01em}
+.stage{margin-top:clamp(24px,3.5vw,44px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+.meta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
+.meta i{display:inline-block;width:26px;height:14px;border-radius:999px;background:var(--edge)}
+.card h3{font:600 21px/1.25 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .rows{margin-top:auto}
+.card .rows div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);padding:10px 2px;font-size:14px}
+.card .rows span{color:var(--mute)}
+.card .go{display:block;text-align:center;background:var(--edge);color:var(--ink);border:0;border-radius:8px;padding:10px;font:500 15px "Inter Tight",sans-serif;cursor:pointer;text-decoration:none}
+.card .go:hover{background:var(--ink);color:var(--bg)}
+.count{font-weight:600}
 .sample{font-size:13px;color:var(--mute)}
-.stage{margin-top:clamp(16px,3vw,32px)}
-#fig{position:relative;height:clamp(380px,56vw,760px);border-radius:4px;overflow:hidden;background:radial-gradient(ellipse 80% 75% at 50% 30%,#f3f2ef,#e2e1dc 60%,#d6d5cf);touch-action:manipulation}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.card{min-height:0}}
+#fig{position:relative;height:clamp(380px,56vw,760px);border-radius:8px;overflow:hidden;background:radial-gradient(ellipse 80% 75% at 50% 30%,#f3f2ef,#e2e1dc 60%,#d6d5cf);touch-action:manipulation}
 #fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.03);cursor:default}
 #fig.pointing canvas{cursor:pointer}
 #fig::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 80% 80% at 50% 45%,transparent 60%,rgba(0,0,0,.12))}
@@ -71,25 +88,22 @@ th{font-weight:500;color:var(--mute)}
 td.x{white-space:nowrap}
 .mini{font:inherit;font-size:14px;background:none;border:1px solid var(--edge);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
 footer{color:var(--mute);font-size:13px}
-@media(max-width:600px){header.wrap{grid-template-columns:1fr}.facts{text-align:left}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(max-width:600px){.top nav.l{visibility:hidden}.top nav.r .pill:not(.dark){display:none}.logo img{height:48px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
+<div class="top">
+  <nav class="l" aria-label="Secciones"><a class="pill" href="#cena">La cena</a><a class="pill" href="#mesa">La mesa</a><a class="pill" href="#invitados">Invitados</a></nav>
+  <a class="logo" href="#" aria-label="Dine Dine"><img src="logo.png" alt="Dine Dine" width="94" height="64"></a>
+  <nav class="r" aria-label="Reserva"><span class="pill" id="countPill">12 sillas</span><a class="pill dark" href="#mesa">Reservar</a></nav>
+</div>
+
 <div class="band">
-  <header class="wrap">
-    <div>
-      <h1>Dine Dine</h1>
-      <p class="lede">Una cena larga en Madrid para quien quiera sentarse a la mesa. Elige tu silla y es tuya.</p>
-    </div>
-    <div class="facts">
-      <span><b>Viernes 15 de enero</b> · 21:00</span>
-      <span>Madrid · restaurante por anunciar</span>
-      <span class="count" id="count" aria-live="polite">Poniendo la mesa…</span>
-      <span class="sample">Fecha y lugar de ejemplo</span>
-    </div>
-  </header>
-  <div class="wrap stage">
-    <div id="fig" aria-label="Mesa del restaurante con sus sillas">
+  <div class="wrap">
+    <h1 id="cena">Dine Dine es una cena para doce en Madrid. <span>Una mesa redonda, un mantel largo y una noche sin prisa. Elige tu silla y es tuya.</span></h1>
+  </div>
+  <div class="wrap stage" id="mesa">
+    <div id="fig" aria-label="Mesa redonda con sus sillas">
       <div id="tags"></div>
       <div class="loading" id="loading">Poniendo la mesa…</div>
     </div>
@@ -97,7 +111,29 @@ footer{color:var(--mute);font-size:13px}
   </div>
 </div>
 
-<section class="band list"><div class="wrap">
+<section class="band" style="padding-top:0"><div class="wrap cards">
+  <article class="card">
+    <div class="meta"><i></i>La fecha<span>·</span><span class="sample">de ejemplo</span></div>
+    <h3>Viernes 15 de enero</h3>
+    <p>Cena larga, sin prisa. Llega con hambre y sin plan para después.</p>
+    <div class="rows"><div>Hora<span>21:00</span></div><div>Duración<span>hasta que cierren</span></div></div>
+  </article>
+  <article class="card">
+    <div class="meta"><i></i>El sitio<span>·</span><span class="sample">de ejemplo</span></div>
+    <h3>Madrid, restaurante por anunciar</h3>
+    <p>La dirección llega a quien tenga silla, unos días antes.</p>
+    <div class="rows"><div>Ciudad<span>Madrid</span></div><div>Mesa<span>redonda, una sola</span></div></div>
+  </article>
+  <article class="card">
+    <div class="meta"><i></i>La mesa</div>
+    <h3 class="count" id="count">Poniendo la mesa…</h3>
+    <p>Cada silla es una plaza. Elige la tuya en la mesa de arriba.</p>
+    <div class="rows"><div>Plazas<span id="seatsTotal">12</span></div></div>
+    <a class="go" href="#mesa">Elegir silla →</a>
+  </article>
+</div></section>
+
+<section class="band list" id="invitados"><div class="wrap">
   <h2>En la mesa</h2>
   <ol class="guests" id="guests"></ol>
 </div></section>
@@ -370,6 +406,8 @@ function paint(rebuilt){
   prev = new Map(assigned);
   const free = N - assigned.size;
   $('count').textContent = !ready ? 'Poniendo la mesa…' : free ? `${free} de ${N} sillas libres` : 'Mesa completa';
+  $('countPill').textContent = ready ? (free ? `${free} libres` : 'Completa') : `${N} sillas`; $('seatsTotal').textContent = N;
+  $('cena').firstChild.textContent = `Dine Dine es una cena para ${N === 12 ? 'doce' : N} en Madrid. `;
   $('hint').textContent = mine && assigned.get(mine.seat)?.id === me ? `Tu sitio es la silla ${mine.seat}. Puedes cambiarte a otra libre.` : free ? 'Toca una silla libre para reservar tu sitio' : 'No quedan sillas. Escríbele al organizador.';
   const ol = $('guests'); ol.textContent = '';
   for (let k = 1; k <= N; k++){
