@@ -160,6 +160,9 @@ body[data-view="landing"] #hero{padding-block:0}
 .steps{list-style:none;margin:6px auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,40px);min-height:96px;text-align:center}
 .steps li{opacity:0;transform:translateX(-18px);transition:opacity .7s,transform .7s}
 .steps li.on{opacity:1;transform:none}
+body[data-view="landing"] .top nav.r{justify-content:flex-start;padding-left:clamp(10px,1.6vw,24px)}
+body[data-view="landing"] #orgLink{color:#fff;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .7s,transform .7s,border-color .3s}
+body[data-view="landing"].revealed #orgLink{opacity:1;pointer-events:auto;transform:none}
 .steps h3{font:400 28px/1.1 "Instrument Serif",serif;margin:0}
 .steps p{margin:6px 0 0;font-size:15px;color:var(--mute)}
 .steps .addr{font:italic 400 30px/1.15 "Instrument Serif",serif;filter:blur(calc(var(--rev,1)*7px))}
@@ -174,14 +177,13 @@ body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 
 body[data-view="landing"] .stage{max-width:none}
 }
 @media(max-width:860px){.cards{grid-template-columns:1fr}.card,.card:first-child,.card:last-child{min-height:0;border-left:0;padding:24px 0;border-top:1px solid var(--edge)}.card:first-child{border-top:0}.orggrid{grid-template-columns:1fr}}
-@media(max-width:600px){.panel{right:16px;left:16px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top nav.l{visibility:hidden;height:0;overflow:hidden}#orgLink{display:none}.logo img{height:48px}.topspace{height:76px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(max-width:600px){.panel{right:16px;left:16px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top nav.l{visibility:hidden;height:0;overflow:hidden}#orgLink{display:none}body[data-view="landing"] #orgLink{display:inline-block}.logo img{height:48px}.topspace{height:76px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <div class="topspace" aria-hidden="true"></div>
 <div class="top">
   <nav class="l" aria-label="Secciones">
-    <a data-v="landing" data-go="cena" href="#cena">La idea</a><a data-v="landing" data-go="como" href="#como">Cómo funciona</a>
     <a data-v="event" data-go="cena" href="#cena">La cena</a><a data-v="event" data-go="mesa" href="#mesa">La mesa</a><a data-v="event" data-go="invitados" href="#invitados">Invitados</a>
     <a data-v="org" href="#">Inicio</a>
   </nav>
@@ -754,11 +756,12 @@ $('pClose').onclick = closePanel;
 $('viewBtn').onclick = () => { overview = !overview; paint(); };
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const b = RM ? 'auto' : 'smooth'; if (a.dataset.go === 'cena') scrollTo({top: 0, behavior: b}); else $(a.dataset.go).scrollIntoView({behavior: b, block: 'start'}); }));
 function storyP(){
-  if (view !== 'landing'){ sp = 0; return; }
+  if (view !== 'landing'){ sp = 0; document.body.classList.remove('revealed'); return; }
   const r = $('story').getBoundingClientRect(), span = r.height - innerHeight;
   sp = span > 0 ? clamp01(-r.top/span) : 0;
   const cp = Math.min(.7, clamp01(scrollY/(innerHeight*.8))), co = 0, c = $('curtain');
   c.style.setProperty('--cp', cp.toFixed(3)); c.style.setProperty('--co', co.toFixed(3)); c.style.setProperty('--lead', (cp < .5 ? Math.sin(Math.PI*cp) : 1 - (cp - .5)*1.2).toFixed(3)); c.classList.toggle('gone', co >= 1);
+  document.body.classList.toggle('revealed', sp > .9);
   const on = sp < .2 ? -1 : sp < .45 ? 0 : sp < .76 ? 1 : 2;
   [...$('steps').children].forEach((li, i) => li.classList.toggle('on', i <= on));
   $('steps').style.setProperty('--rev', (1 - clamp01((sp - .78)/.17)).toFixed(3));
