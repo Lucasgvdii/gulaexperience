@@ -121,7 +121,6 @@ th{font-weight:500;color:var(--mute)}
 td.x{white-space:nowrap}
 .mini{font:inherit;font-size:14px;background:none;border:1px solid var(--edge);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
 .mini:hover{border-color:var(--ink)}
-footer{color:var(--mute);font-size:13px}
 .stage{position:relative}
 .side{margin-top:clamp(28px,4vw,56px)}
 .facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
@@ -299,7 +298,6 @@ body[data-view="landing"] .stage{max-width:none}
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap" id="mode">Gula</div></footer>
 
 <div class="toast" id="toast" hidden role="status"></div>
 
@@ -947,10 +945,8 @@ try {
     const user = await use('user').catch(() => null);
     me = user ? await user.id().catch(() => null) : null;
     await dbStore(db, user);
-    $('mode').textContent = 'Gula · los sitios se ven en directo para todos los invitados';
   } else {
     me = 'local-me'; store = localStore();
-    $('mode').textContent = 'Modo local: todo se guarda solo en este navegador, con una cena y seis invitados de ejemplo.';
   }
   paint();
 })();
