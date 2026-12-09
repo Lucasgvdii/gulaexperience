@@ -146,12 +146,12 @@ body[data-view="event"] .stage{max-width:none}
 .side:has(.panel:not([hidden])) .facts{display:none}
 }
 .story{position:relative}
-.curtain{display:none;position:fixed;inset:0;z-index:15;pointer-events:none;--cp:0;--co:0;--seam:50%}
+.curtain{display:none;position:fixed;inset:0;z-index:15;pointer-events:none;--cp:0;--co:0;--lead:0;--seam:50%}
 body[data-view="landing"] .curtain{display:block}
 .curtain.gone{visibility:hidden}
 .drape{position:absolute;top:0;bottom:0;pointer-events:auto;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,0) 35%,rgba(0,0,0,.4)),repeating-linear-gradient(90deg,#141414 0,#262625 1.6%,#3b3b3a 3%,#2a2a29 4.3%,#181818 5.6%,#0f0f0f 6.6%)}
-.drape.l{left:0;width:calc(var(--seam) + 1px);transform-origin:0 50%;transform:translateX(calc(var(--co)*-100%)) scaleX(calc(1 - var(--cp)*.82));box-shadow:inset -14px 0 24px rgba(0,0,0,.5)}
-.drape.r{left:var(--seam);right:0;transform-origin:100% 50%;transform:translateX(calc(var(--co)*100%)) scaleX(calc(1 - var(--cp)*.82));box-shadow:inset 14px 0 24px rgba(0,0,0,.5)}
+.drape.l{left:0;width:calc(var(--seam) + 1px);transform-origin:0 50%;transform:translateX(calc(var(--co)*-100%)) scaleX(calc(1 - var(--cp)*.82));box-shadow:inset -14px 0 24px rgba(0,0,0,.5);clip-path:polygon(0 0,100% 0,calc(100% - var(--lead)*2%) 20%,calc(100% - var(--lead)*7%) 40%,calc(100% - var(--lead)*15%) 60%,calc(100% - var(--lead)*26%) 80%,calc(100% - var(--lead)*40%) 100%,0 100%)}
+.drape.r{left:var(--seam);right:0;transform-origin:100% 50%;transform:translateX(calc(var(--co)*100%)) scaleX(calc(1 - var(--cp)*.82));box-shadow:inset 14px 0 24px rgba(0,0,0,.5);clip-path:polygon(0 0,100% 0,100% 100%,calc(var(--lead)*40%) 100%,calc(var(--lead)*26%) 80%,calc(var(--lead)*15%) 60%,calc(var(--lead)*7%) 40%,calc(var(--lead)*2%) 20%)}
 .ctext{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:0 max(5vw,16px);text-align:center;color:#ecebe8;opacity:calc(1 - var(--cp)*2.2)}
 .ctext h1{margin:0 auto;max-width:18em}
 .cue{margin:28px 0 0;font:italic 400 20px/1 "Instrument Serif",serif;color:#a9a8a4}
@@ -770,7 +770,7 @@ function storyP(){
   const r = $('story').getBoundingClientRect(), span = r.height - innerHeight;
   sp = span > 0 ? clamp01(-r.top/span) : 0;
   const cp = clamp01(scrollY/(innerHeight*.8)), co = clamp01((sp - .26)/.12), c = $('curtain');
-  c.style.setProperty('--cp', cp.toFixed(3)); c.style.setProperty('--co', co.toFixed(3)); c.classList.toggle('gone', co >= 1);
+  c.style.setProperty('--cp', cp.toFixed(3)); c.style.setProperty('--co', co.toFixed(3)); c.style.setProperty('--lead', (cp < .5 ? Math.sin(Math.PI*cp) : 1 - (cp - .5)*1.2).toFixed(3)); c.classList.toggle('gone', co >= 1);
   const on = sp < .2 ? -1 : sp < .45 ? 0 : sp < .76 ? 1 : 2;
   [...$('steps').children].forEach((li, i) => li.classList.toggle('on', i === on));
   $('steps').classList.toggle('off', on < 0);
