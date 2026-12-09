@@ -173,15 +173,11 @@ body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 
 body[data-view="landing"] .under{display:none}
 body[data-view="landing"] .mark{top:min(60svh,500px)}
 .steps{position:static;margin-top:6px;min-height:100px;text-align:center}
-@media(max-width:1359px){body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 230px))}}
+body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 230px))}
 .steps li{border:0;padding:0}
 .steps li:not(.on){display:none}
 @media(min-width:1360px){
 body[data-view="landing"] .stage{max-width:none}
-.steps{position:absolute;margin:0;min-height:0;left:auto;right:0;bottom:auto;top:50%;transform:translateY(-50%);width:clamp(240px,18vw,320px);text-align:left}
-.steps li{border-top:1px solid var(--edge);padding:14px 0 16px}
-.steps li.on{border-top-color:var(--ink)}
-.steps li:not(.on){display:block}
 }
 @media(max-width:860px){.cards{grid-template-columns:1fr}.card,.card:first-child,.card:last-child{min-height:0;border-left:0;padding:24px 0;border-top:1px solid var(--edge)}.card:first-child{border-top:0}.orggrid{grid-template-columns:1fr}}
 @media(max-width:600px){.panel{right:16px;left:16px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top nav.l{visibility:hidden;height:0;overflow:hidden}#orgLink{display:none}.logo img{height:48px}.topspace{height:76px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
@@ -767,7 +763,7 @@ function storyP(){
   if (view !== 'landing'){ sp = 0; return; }
   const r = $('story').getBoundingClientRect(), span = r.height - innerHeight;
   sp = span > 0 ? clamp01(-r.top/span) : 0;
-  const cp = clamp01(scrollY/(innerHeight*.8)), co = clamp01((sp - .26)/.12), c = $('curtain');
+  const cp = clamp01(scrollY/(innerHeight*.8)), co = 0, c = $('curtain');
   c.style.setProperty('--cp', cp.toFixed(3)); c.style.setProperty('--co', co.toFixed(3)); c.style.setProperty('--lead', (cp < .5 ? Math.sin(Math.PI*cp) : 1 - (cp - .5)*1.2).toFixed(3)); c.classList.toggle('gone', co >= 1);
   const on = sp < .2 ? -1 : sp < .45 ? 0 : sp < .76 ? 1 : 2;
   [...$('steps').children].forEach((li, i) => li.classList.toggle('on', i === on));
