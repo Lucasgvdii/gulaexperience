@@ -1,0 +1,385 @@
+<title>Dine Dine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a dinner among friends, seen from above
+   IDEA the table itself, set and waiting; you take a chair to RSVP
+   PICTURE top-down table with linen runner, candles, olive sprigs, plates; chairs pull out on hover, guests sit down when they book
+   COLOUR greyscale only: stone floor, white linen table, graphite guests
+   TYPE Instrument Serif for the name and seat numbers + Inter Tight for text
+   LAYOUT laptop: title left and event facts right, table full width below, guest list under it; phone: table turns vertical */
+:root{color-scheme:light dark;
+--bg:light-dark(#e8e8e6,#111111);--ink:light-dark(#141414,#ececec);--mute:light-dark(#686866,#9b9b9b);
+--table:light-dark(#fbfbfa,#1f1f1f);--edge:light-dark(#d0d0ce,#363636);--grain:light-dark(#efefed,#242424);
+--runner:light-dark(#f0f0ee,#292929);--chair:light-dark(#ffffff,#2c2c2c);--chairEdge:light-dark(#b9b9b7,#4d4d4d);
+--taken:light-dark(#d9d9d7,#3a3a3a);--guest:light-dark(#2a2a2a,#d6d6d6);--head:light-dark(#141414,#f2f2f2);
+--plate:light-dark(#ffffff,#262626);--line:light-dark(#c6c6c4,#4a4a4a);--leaf:light-dark(#9d9d9b,#5d5d5d);
+--panel:light-dark(#ffffff,#1b1b1b);--soft:light-dark(#f3f3f2,#202020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+h1{font:400 clamp(52px,8vw,96px)/.95 "Instrument Serif",serif;letter-spacing:-.02em;margin:0}
+.lede{margin:10px 0 0;color:var(--mute);max-width:34em}
+.facts{display:grid;gap:2px;text-align:right;font-size:15px}
+.facts b{font-weight:500}
+.facts .count{font:400 30px/1.1 "Instrument Serif",serif;margin-top:6px;white-space:nowrap}
+.sample{font-size:13px;color:var(--mute)}
+.stage{position:relative;margin-top:clamp(16px,3vw,32px)}
+#fig svg{display:block;width:100%;height:auto;max-height:78svh;margin:0 auto;overflow:visible}
+.hint{text-align:center;color:var(--mute);font-size:15px;margin:8px 0 0}
+.seat{cursor:pointer;outline:none}
+.seat .body{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.seat .chair{fill:var(--chair);stroke:var(--chairEdge);stroke-width:1.2;transition:fill .5s,stroke .3s}
+.seat .cushion{fill:none;stroke:var(--chairEdge);stroke-width:.8;opacity:.55}
+.seat .num{font:400 15px "Instrument Serif",serif;fill:var(--mute);text-anchor:middle;dominant-baseline:central;transition:opacity .4s}
+.seat.free:hover .body,.seat.free:focus-visible .body,.seat.sel .body{transform:translateY(-14px)}
+.seat.free:hover .chair,.seat.sel .chair{stroke:var(--ink)}
+.seat:focus-visible .chair{stroke:var(--ink);stroke-width:2.4}
+.seat.sel .chair{stroke-width:2.2}
+.seat.taken .chair{fill:var(--taken)}
+.seat.taken .body{transform:translateY(6px)}
+.seat.taken .num{opacity:0}
+.guest{opacity:0;transform:translateY(-38px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.seat.taken .guest{opacity:1;transform:none}
+.guest .torso{fill:var(--guest)}.guest .headc{fill:var(--head)}
+.mine-ring{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 4;opacity:0;transition:opacity .4s}
+.seat.mine .mine-ring{opacity:1}
+.charger{fill:none;stroke:var(--line);stroke-width:1}
+.plate{fill:var(--plate);stroke:var(--line);stroke-width:.8}
+.cut{stroke:var(--line);stroke-width:2.4;stroke-linecap:round}
+.glass{fill:var(--plate);stroke:var(--line);stroke-width:1}
+.wine{fill:var(--guest);transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .9s .35s cubic-bezier(.2,.8,.2,1)}
+.seat.taken .wine{transform:scale(1)}
+.card{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .5s .5s,transform .6s .5s cubic-bezier(.3,1.4,.5,1)}
+.seat.taken .card{opacity:1;transform:none}
+.card rect{fill:var(--plate);stroke:var(--line);stroke-width:.8}
+.card text{font:400 14px "Instrument Serif",serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.ripple{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:0}
+.seat.arrive .ripple{animation:ripple 1.3s ease-out}
+@keyframes ripple{0%{opacity:.6;r:30}100%{opacity:0;r:80}}
+.tbl{fill:var(--table);stroke:var(--edge);stroke-width:1.2}
+.grain{stroke:var(--grain);stroke-width:1.4;fill:none}
+.runner{fill:var(--runner);stroke:var(--edge);stroke-width:.6}
+.leaf{fill:var(--leaf)}.stem{stroke:var(--leaf);stroke-width:1.2;fill:none}
+.holder{fill:var(--plate);stroke:var(--line);stroke-width:1}.wax{fill:var(--table);stroke:var(--line);stroke-width:.8}
+.flame{fill:var(--ink)}
+.glow{transform-box:fill-box;transform-origin:center;animation:flick 2.6s ease-in-out infinite alternate}
+.g0{stop-color:var(--ink);stop-opacity:.16}.g1{stop-color:var(--ink);stop-opacity:0}
+@keyframes flick{0%{opacity:.7;transform:scale(.92)}40%{opacity:1;transform:scale(1.05)}70%{opacity:.8;transform:scale(.97)}100%{opacity:.95;transform:scale(1.02)}}
+.shadow{fill:#000;opacity:.10}
+.seat .cshadow{fill:#000;opacity:.07}
+.intro .seat{animation:arrive .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+.panel{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(400px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:22px 22px 20px;z-index:5;box-shadow:0 14px 40px rgba(0,0,0,.12);animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translate(-50%,16px)}}
+.panel h2{font:400 34px/1 "Instrument Serif",serif;margin:0 0 6px}
+.panel p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.close{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer;border-radius:8px}
+label{display:block;font-size:14px;margin:10px 0 4px}
+input,textarea{width:100%;font:16px "Inter Tight",sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--edge);border-radius:8px;padding:10px 12px}
+input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+textarea{resize:vertical;min-height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:500 15px "Inter Tight",sans-serif;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--edge)}
+.btn:hover{opacity:.85}.btn:disabled{opacity:.4;cursor:default}
+.toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;z-index:6;max-width:calc(100vw - 32px);text-align:center}
+.list h2,.org h2{font:400 34px/1.1 "Instrument Serif",serif;margin:0 0 14px}
+.guests{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 28px}
+.guests li{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--edge);padding:10px 0}
+.guests .n{font:400 22px "Instrument Serif",serif;color:var(--mute);width:1.6em;flex:none}
+.guests .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.guests .empty .who{color:var(--mute)}
+.guests .you{font-size:13px;color:var(--mute);margin-left:auto}
+.org{border-top:1px solid var(--edge);margin-top:8px}
+.org .ctl{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+.org .ctl input{width:110px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+td.x{white-space:nowrap}
+.mini{font:inherit;font-size:14px;background:none;border:1px solid var(--edge);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:600px){header.wrap{grid-template-columns:1fr}.facts{text-align:left}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div class="band">
+  <header class="wrap">
+    <div>
+      <h1>Dine Dine</h1>
+      <p class="lede">Una cena larga en Madrid para quien quiera sentarse a la mesa. Elige tu silla y es tuya.</p>
+    </div>
+    <div class="facts">
+      <span><b>Viernes 15 de enero</b> · 21:00</span>
+      <span>Madrid · restaurante por anunciar</span>
+      <span class="count" id="count" aria-live="polite">Poniendo la mesa…</span>
+      <span class="sample">Fecha y lugar de ejemplo</span>
+    </div>
+  </header>
+  <div class="wrap stage">
+    <div id="fig" class="intro" aria-label="Mesa con sillas"></div>
+    <p class="hint" id="hint">Toca una silla libre para reservar tu sitio</p>
+  </div>
+</div>
+
+<section class="band list"><div class="wrap">
+  <h2>En la mesa</h2>
+  <ol class="guests" id="guests"></ol>
+</div></section>
+
+<section class="band org" id="org" hidden><div class="wrap">
+  <h2>Organizador</h2>
+  <div class="ctl">
+    <div><label for="nseats">Sillas</label><input id="nseats" type="number" min="2" max="30" step="1"></div>
+    <button class="btn" id="saveN" type="button">Cambiar mesa</button>
+    <span class="sample" id="nmsg"></span>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Silla</th><th>Nombre</th><th>Email</th><th>Notas</th><th></th></tr></thead><tbody id="orgRows"></tbody></table></div>
+</div></section>
+
+<footer class="band"><div class="wrap" id="mode">Dine Dine · Madrid</div></footer>
+
+<aside class="panel" id="panel" hidden role="dialog" aria-labelledby="pTitle">
+  <button class="close" id="pClose" type="button" aria-label="Cerrar">×</button>
+  <h2 id="pTitle">Silla</h2>
+  <p id="pText"></p>
+  <form id="form" autocomplete="on">
+    <label for="fName">Tu nombre</label>
+    <input id="fName" name="name" maxlength="40" required>
+    <label for="fEmail">Email (solo lo ve el organizador)</label>
+    <input id="fEmail" name="email" type="email" maxlength="80">
+    <label for="fNote">Alergias o algo que debamos saber</label>
+    <textarea id="fNote" name="note" maxlength="200" rows="2"></textarea>
+    <div class="row"><button class="btn" id="fGo" type="submit">Reservar esta silla</button></div>
+  </form>
+  <div class="row" id="mineRow" hidden><button class="btn ghost" id="release" type="button">Liberar mi silla</button></div>
+</aside>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+const DEFAULT_SEATS = 12;
+const S = 120, D = 260, C = 50, PAD = 120;
+const $ = id => document.getElementById(id);
+const fig = $('fig');
+let N = DEFAULT_SEATS, vert = null, docs = [], assigned = new Map(), prev = new Map();
+let store = null, me = null, sel = null, contacts = [], ready = false, firstPaint = true;
+
+function rnd(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647;}
+
+function layout(n){
+  const ends = n >= 6 ? 2 : 0, rest = n - ends, top = Math.ceil(rest/2), bot = rest - top;
+  const L = Math.max(top,1)*S + (ends ? 160 : 60), out = [];
+  const row = (k, y, a) => { const xs=[]; for(let i=0;i<k;i++) xs.push(-((k-1)/2)*S + i*S); return a===180 ? xs.reverse().map(x=>({x,y,a})) : xs.map(x=>({x,y,a})); };
+  out.push(...row(top, -D/2 - C, 0));
+  if (ends) out.push({x: L/2 + C, y: 0, a: 90, end: true});
+  out.push(...row(bot, D/2 + C, 180));
+  if (ends) out.push({x: -L/2 - C, y: 0, a: -90, end: true});
+  return {L, top, seats: out.map((p,i)=>({...p, k: i+1}))};
+}
+
+function sprig(x, y, len, ang, r){
+  let s = `<g transform="translate(${x} ${y}) rotate(${ang})"><path class="stem" d="M0 0 Q${len/2} ${-8} ${len} 0"/>`;
+  for (let t = 10; t < len - 4; t += 13){
+    const side = Math.round(t/13)%2 ? 1 : -1, yy = -8*(1-((t-len/2)/(len/2))**2)/2;
+    s += `<ellipse class="leaf" cx="${t}" cy="${yy + side*5}" rx="${8+r()*3}" ry="3.2" transform="rotate(${side*(34+r()*16)} ${t} ${yy})"/>`;
+  }
+  return s + '</g>';
+}
+
+function build(){
+  const {L, top, seats} = layout(N), W = L + 2*PAD, H = D + 2*PAD, r = rnd(7 + N);
+  let g = `<defs><radialGradient id="glow"><stop offset="0" class="g0"/><stop offset="1" class="g1"/></radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
+    <clipPath id="tclip"><rect x="${-L/2}" y="${-D/2}" width="${L}" height="${D}" rx="6"/></clipPath></defs>`;
+  g += `<rect class="shadow" x="${-L/2+10}" y="${-D/2+16}" width="${L}" height="${D}" rx="10" filter="url(#soft)"/>`;
+  g += `<rect class="tbl" x="${-L/2}" y="${-D/2}" width="${L}" height="${D}" rx="6"/><g clip-path="url(#tclip)">`;
+  for (let i = 0; i < 16; i++){ const y = -D/2 + 8 + r()*(D-16), w = 2 + r()*3; g += `<path class="grain" d="M${-L/2} ${y} C${-L/6} ${y-w} ${L/6} ${y+w} ${L/2} ${y}"/>`; }
+  g += `</g><rect class="runner" x="${-L/2+46}" y="-20" width="${L-92}" height="40" rx="2"/>`;
+  const nc = Math.max(1, Math.round(top/2)), span = L*0.62;
+  const cx = Array.from({length:nc}, (_,i)=> nc===1 ? 0 : -span/2 + i*span/(nc-1));
+  cx.forEach((x,i)=>{ if (i < nc-1) g += sprig(x+18, 4, (cx[i+1]-x)-36, -4 + r()*8, r); });
+  g += sprig(cx[0]-18, -2, 70, 180, r) + sprig(cx[nc-1]+18, 2, 70, 0, r);
+  cx.forEach((x,i)=>{ g += `<circle class="glow" cx="${x}" cy="0" r="38" fill="url(#glow)" style="animation-delay:${-i*0.7}s;animation-duration:${2.2+i%3*0.5}s"/>
+    <circle class="holder" cx="${x}" cy="0" r="11"/><circle class="wax" cx="${x}" cy="0" r="6"/><ellipse class="flame" cx="${x+1}" cy="-1" rx="1.6" ry="2.4"/>`; });
+  seats.forEach((p,i)=>{
+    const flip = (((p.a + (vert?90:0)) % 360) + 360) % 360, up = flip > 90 && flip <= 270 ? 180 : 0, cy = C + (p.end ? 84 : 96);
+    g += `<g class="seat free" data-k="${p.k}" tabindex="0" role="button" transform="translate(${p.x} ${p.y}) rotate(${p.a})" style="animation-delay:${0.15+i*0.06}s">
+      <circle class="charger" cx="0" cy="${C+44}" r="30"/><circle class="plate" cx="0" cy="${C+44}" r="22"/>
+      <line class="cut" x1="-42" y1="${C+22}" x2="-42" y2="${C+64}"/><line class="cut" x1="42" y1="${C+22}" x2="42" y2="${C+64}"/>
+      <circle class="glass" cx="46" cy="${C+76}" r="8"/><circle class="wine" cx="46" cy="${C+77}" r="5"/>
+      <g class="card"><rect x="-37" y="${cy-9}" width="74" height="18" rx="2"/><text x="0" y="${cy}" transform="rotate(${up} 0 ${cy})"></text></g>
+      <circle class="ripple" cx="0" cy="0" r="30"/>
+      <g class="body"><rect class="cshadow" x="-27" y="-37" width="62" height="70" rx="11"/>
+        <rect class="chair" x="-32" y="-43" width="64" height="11" rx="5"/>
+        <rect class="chair" x="-30" y="-28" width="60" height="55" rx="10"/><rect class="cushion" x="-23" y="-21" width="46" height="41" rx="7"/>
+        <text class="num" x="0" y="-1" transform="rotate(${-p.a - (vert?90:0)} 0 -1)">${p.k}</text>
+        <circle class="mine-ring" cx="0" cy="2" r="40"/>
+        <g class="guest"><rect class="torso" x="-24" y="6" width="9" height="30" rx="4.5" transform="rotate(-10 -20 6)"/><rect class="torso" x="15" y="6" width="9" height="30" rx="4.5" transform="rotate(10 20 6)"/>
+          <ellipse class="torso" cx="0" cy="2" rx="29" ry="14"/><circle class="headc" cx="0" cy="1" r="12.5"/></g></g></g>`;
+  });
+  const vb = vert ? `${-H/2} ${-W/2} ${H} ${W}` : `${-W/2} ${-H/2} ${W} ${H}`;
+  fig.innerHTML = `<svg viewBox="${vb}" role="group"><g transform="rotate(${vert?90:0})">${g}</g></svg>`;
+  prev = new Map(); paint(true);
+}
+
+function resolve(){
+  const sorted = docs.slice().sort((a,b)=> a.at - b.at || (a.id < b.id ? -1 : 1));
+  const m = new Map(), lost = [];
+  for (const d of sorted){ if (d.seat >= 1 && d.seat <= N && !m.has(d.seat)) m.set(d.seat, d); else lost.push(d); }
+  return {m, lost};
+}
+
+function paint(rebuilt){
+  const mine = docs.find(d => d.id === me);
+  fig.querySelectorAll('.seat').forEach(el=>{
+    const k = +el.dataset.k, d = assigned.get(k), was = prev.get(k);
+    el.classList.toggle('taken', !!d); el.classList.toggle('free', !d);
+    el.classList.toggle('mine', !!d && d.id === me); el.classList.toggle('sel', sel === k && !d);
+    el.querySelector('.card text').textContent = d ? d.name.split(/\s+/)[0].slice(0,10) : '';
+    el.setAttribute('aria-label', d ? `Silla ${k}, ${d.id===me ? 'tu sitio' : 'ocupada por ' + d.name}` : `Silla ${k}, libre`);
+    if (d && !rebuilt && (!was || was.id !== d.id)){ el.classList.remove('arrive'); void el.getBBox(); el.classList.add('arrive'); setTimeout(()=>el.classList.remove('arrive'), 1400); }
+  });
+  prev = new Map(assigned);
+  const free = N - assigned.size;
+  $('count').textContent = !ready ? 'Poniendo la mesa…' : free ? `${free} de ${N} sillas libres` : 'Mesa completa';
+  $('hint').textContent = mine && assigned.get(mine.seat)?.id === me ? `Tu sitio es la silla ${mine.seat}. Puedes cambiarte a otra libre.` : free ? 'Toca una silla libre para reservar tu sitio' : 'No quedan sillas. Escríbele al organizador.';
+  const ol = $('guests'); ol.textContent = '';
+  for (let k = 1; k <= N; k++){
+    const d = assigned.get(k), li = document.createElement('li'), n = document.createElement('span'), w = document.createElement('span');
+    n.className = 'n'; n.textContent = k; w.className = 'who'; w.textContent = d ? d.name : 'Libre';
+    if (!d) li.className = 'empty'; li.append(n, w);
+    if (d && d.id === me){ const y = document.createElement('span'); y.className = 'you'; y.textContent = 'tú'; li.append(y); }
+    ol.append(li);
+  }
+  paintOrg();
+}
+
+function paintOrg(){
+  if (!store || !store.isOwner) return;
+  $('org').hidden = false;
+  if (document.activeElement !== $('nseats')) $('nseats').value = N;
+  const tb = $('orgRows'); tb.textContent = '';
+  const byId = new Map(contacts.map(c => [c.id, c]));
+  const rows = [...assigned.values()].sort((a,b)=>a.seat-b.seat);
+  if (!rows.length){ const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 5; td.textContent = 'Todavía no se ha sentado nadie.'; td.style.color = 'var(--mute)'; }
+  rows.forEach(d=>{
+    const c = byId.get(d.id) || {}, tr = tb.insertRow();
+    [d.seat, d.name, c.email || '—', c.note || '—'].forEach((v,i)=>{ const td = tr.insertCell(); td.textContent = v; if (!i) td.className = 'x'; });
+    const td = tr.insertCell(), b = document.createElement('button'); b.className = 'mini'; b.textContent = 'Quitar';
+    b.onclick = async () => { b.disabled = true; try { await store.remove(d.id); toast(`Silla ${d.seat} liberada`); } catch(e){ b.disabled = false; toast('No se pudo quitar'); } };
+    td.append(b);
+  });
+}
+
+let tt; function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(()=> t.hidden = true, 3200); }
+
+function openPanel(k){
+  const d = assigned.get(k), mine = docs.find(x => x.id === me);
+  if (d && d.id !== me){ toast(`La silla ${k} es de ${d.name}`); return; }
+  sel = d ? null : k; paint();
+  $('panel').hidden = false; $('pTitle').textContent = `Silla ${k}`;
+  const mineHere = d && d.id === me;
+  $('form').hidden = !!mineHere; $('mineRow').hidden = !mine;
+  if (!store || !store.canWrite){ $('pText').textContent = 'Puedes ver la mesa, pero tu acceso no permite reservar. Pide al organizador que te invite.'; $('form').hidden = true; $('mineRow').hidden = true; return; }
+  $('pText').textContent = mineHere ? 'Este es tu sitio. Si cambias de planes, libéralo para que otra persona pueda sentarse.'
+    : mine ? `Ya tienes la silla ${mine.seat}. Si reservas esta, dejarás la otra libre.` : 'Deja tu nombre y la silla queda a tu nombre para todos.';
+  $('fGo').textContent = mine && !mineHere ? `Cambiarme a la silla ${k}` : 'Reservar esta silla';
+  if (mine && !$('fName').value) $('fName').value = mine.name;
+  if (!mineHere) setTimeout(()=> $('fName').focus({preventScroll:true}), 50);
+}
+function closePanel(){ $('panel').hidden = true; sel = null; paint(); }
+
+fig.addEventListener('click', e => { const s = e.target.closest('.seat'); if (s) openPanel(+s.dataset.k); });
+fig.addEventListener('keydown', e => { const s = e.target.closest('.seat'); if (s && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openPanel(+s.dataset.k); } });
+$('pClose').onclick = closePanel;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('panel').hidden) closePanel(); });
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const k = sel, name = $('fName').value.trim().slice(0,40);
+  if (!k || !name) return;
+  if (assigned.get(k)){ toast('Alguien acaba de sentarse ahí. Elige otra.'); closePanel(); return; }
+  $('fGo').disabled = true;
+  try {
+    await store.claim(k, name, {email: $('fEmail').value.trim().slice(0,80), note: $('fNote').value.trim().slice(0,200)});
+    closePanel(); toast(`Silla ${k} reservada. Te esperamos, ${name.split(/\s+/)[0]}.`);
+  } catch(err){ toast(err && err.code === 'invalid_argument' ? 'Tu acceso no permite reservar.' : 'No se pudo reservar. Prueba otra vez.'); }
+  $('fGo').disabled = false;
+});
+$('release').onclick = async () => { try { await store.remove(me); closePanel(); toast('Has liberado tu silla'); } catch(e){ toast('No se pudo liberar'); } };
+$('saveN').onclick = async () => {
+  const v = Math.round(+$('nseats').value), maxUsed = Math.max(0, ...docs.map(d => d.seat));
+  if (!(v >= 2 && v <= 30)) { $('nmsg').textContent = 'Entre 2 y 30 sillas.'; return; }
+  if (v < maxUsed) { $('nmsg').textContent = `La silla ${maxUsed} está ocupada: libérala antes de quitarla.`; return; }
+  try { await store.setSeats(v); $('nmsg').textContent = `Mesa para ${v}.`; } catch(e){ $('nmsg').textContent = 'No se pudo guardar.'; }
+};
+
+function clean(id, x){ const seat = Math.round(+x.seat); return {id, seat, name: String(x.name || 'Invitado').slice(0,40), at: +x.at || 0}; }
+
+function onSeats(list, cached){
+  docs = list; const {m, lost} = resolve(); assigned = m; ready = true;
+  const mineLost = lost.find(d => d.id === me && d.seat <= N && m.get(d.seat)?.id !== me);
+  if (mineLost && !cached){ toast(`Alguien se sentó en la silla ${mineLost.seat} un instante antes. Elige otra.`); store.remove(me).catch(()=>{}); }
+  paint();
+}
+function onConfig(n){ n = Math.round(+n) || DEFAULT_SEATS; if (n !== N){ N = n; const r = resolve(); assigned = r.m; build(); } }
+
+function localStore(){
+  const KEY = 'dinedine:v1'; let st;
+  const ex = [['ex-1',1,'Marta'],['ex-2',2,'Iñigo'],['ex-3',5,'Lucía'],['ex-4',8,'Pablo'],['ex-5',9,'Carmen'],['ex-6',12,'Teo']];
+  try { st = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
+  if (!st) st = {seats: DEFAULT_SEATS, docs: Object.fromEntries(ex.map(([id,seat,name],i)=>[id,{seat,name,at:i}])), contacts: {}};
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
+  const emit = () => { onConfig(st.seats); onSeats(Object.entries(st.docs).map(([id,x])=>clean(id,x)), false); contacts = Object.entries(st.contacts).map(([id,c])=>({id,...c})); paint(); };
+  setTimeout(emit, 0);
+  return { isOwner: true, canWrite: true,
+    claim: async (seat, name, c) => { st.docs[me] = {seat, name, at: Date.now()}; st.contacts[me] = c; save(); emit(); },
+    remove: async id => { delete st.docs[id]; delete st.contacts[id]; save(); emit(); },
+    setSeats: async n => { st.seats = n; save(); emit(); } };
+}
+
+async function dbStore(db, user){
+  const isOwner = (await user?.isOwner()) ?? false;
+  const can = await user?.can?.('data.write');
+  const s = { isOwner, canWrite: !!me && can !== false,
+    claim: async (seat, name, c) => {
+      await db.doc('seats/' + me).set({seat, name, at: Date.now()});
+      await db.doc('contact/' + me).set({...c, at: Date.now()}).catch(()=>{});
+    },
+    remove: async id => { await db.doc('seats/' + id).delete(); await db.doc('contact/' + id).delete().catch(()=>{}); },
+    setSeats: async n => db.doc('config/event').set({seats: n}) };
+  const timer = setTimeout(()=>{ if (!ready){ $('count').textContent = 'No se pudo cargar la mesa'; } }, 10000);
+  db.doc('config/event').onSnapshot(snap => { if (snap.exists) onConfig(snap.data().seats); }, ()=>{});
+  db.collection('seats').onSnapshot(q => { clearTimeout(timer); onSeats(q.docs.map(d => clean(d.id, d.data())), q.metadata.fromCache); },
+    e => { clearTimeout(timer); $('count').textContent = 'No se pudo cargar la mesa'; });
+  if (isOwner) db.collection('contact').onSnapshot(q => { contacts = q.docs.map(d => ({id: d.id, ...d.data()})); paintOrg(); }, ()=>{});
+  return s;
+}
+
+function sizeCheck(){ const v = fig.clientWidth < 600; if (v !== vert){ vert = v; build(); } }
+const ro = new ResizeObserver(sizeCheck); ro.observe(fig);
+sizeCheck();
+setTimeout(()=> fig.classList.remove('intro'), 2200);
+
+(async () => {
+  const use = window.claude?.use ? (n => window.claude.use(n)) : null;
+  const db = use ? await use('db').catch(()=>null) : null;
+  if (db){
+    const user = await use('user').catch(()=>null);
+    me = user ? await user.id().catch(()=>null) : null;
+    store = await dbStore(db, user);
+    $('mode').textContent = 'Dine Dine · Madrid · las reservas se ven en directo para todos los invitados';
+  } else {
+    me = 'local-me'; store = localStore();
+    $('mode').textContent = 'Modo local: reservas guardadas solo en este navegador, con seis invitados de ejemplo.';
+  }
+})();
+}
+</script>
