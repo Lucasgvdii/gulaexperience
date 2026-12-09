@@ -86,7 +86,7 @@ textarea{resize:vertical;min-height:44px}
 .btn{font:500 15px "Inter Tight",sans-serif;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
 .btn.ghost{background:none;color:var(--ink);border-color:var(--edge)}
 .btn:hover{opacity:.85}.btn:disabled{opacity:.4;cursor:default}
-.toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;z-index:6;max-width:calc(100vw - 32px);text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:calc(100vw - 32px);text-align:center}
 .list h2,.org h2{font:400 34px/1.1 "Instrument Serif",serif;margin:0 0 14px}
 .org h3{font:600 18px/1.3 "Inter Tight",sans-serif;margin:0 0 6px}
 .guests{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 28px}
@@ -124,8 +124,27 @@ td.x{white-space:nowrap}
 .mini{font:inherit;font-size:14px;background:none;border:1px solid var(--edge);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
 .mini:hover{border-color:var(--ink)}
 footer{color:var(--mute);font-size:13px}
+.stage{position:relative}
+.side{margin-top:clamp(28px,4vw,56px)}
+.side input,.side textarea{background:#fff}
+@media(min-width:1100px){
+.side .panel{position:absolute;top:clamp(0px,2vw,24px);right:0;bottom:auto;width:clamp(280px,24vw,340px);background:var(--bg);border:0;border-top:1px solid var(--ink);border-radius:0;box-shadow:none;padding:18px 0 4px}
+.side .panel .close{top:10px;right:-8px}
+.side .panel h2{font-size:40px}
+}
+@media(min-width:1360px){
+body[data-view="event"] .stage{max-width:none}
+.side.cards{position:absolute;top:clamp(0px,2vw,24px);right:0;margin:0;width:clamp(240px,18vw,320px);display:block;border-bottom:0;z-index:4}
+.side .card,.side .card:first-child,.side .card:last-child{min-height:0;border-left:0;padding:14px 0 12px;gap:6px;border-top:1px solid var(--edge)}
+.side .card:first-child{border-top:0}
+.side .card h3{font-size:28px}
+.side .card .rows{margin-top:4px}
+.side .panel{top:0}
+.side:has(.panel:not([hidden])) .card{display:none}
+.side:has(.panel:not([hidden])){border-top-color:transparent}
+}
 @media(max-width:860px){.cards{grid-template-columns:1fr}.card,.card:first-child,.card:last-child{min-height:0;border-left:0;padding:24px 0;border-top:1px solid var(--edge)}.card:first-child{border-top:0}.orggrid{grid-template-columns:1fr}}
-@media(max-width:600px){.panel{right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top.small .logo span{font-size:24px}.top nav.l{visibility:hidden;height:0;overflow:hidden}#orgLink{display:none}.logo img{height:48px}.topspace{height:76px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(max-width:600px){.panel{right:16px;left:16px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top.small .logo span{font-size:24px}.top nav.l{visibility:hidden;height:0;overflow:hidden}#orgLink{display:none}.logo img{height:48px}.topspace{height:76px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -145,11 +164,54 @@ footer{color:var(--mute);font-size:13px}
     <h1 id="cena"><span id="h1a">Una mesa, una ciudad y una dirección</span> <span class="b" id="h1b">que nadie conoce hasta el mismo día.</span></h1>
   </div>
   <div class="wrap stage" id="mesa">
+    <div class="tablecol">
     <div id="fig" aria-label="Mesa redonda">
       <div id="tags"></div>
       <div class="loading" id="loading">Poniendo la mesa…</div>
     </div>
     <div class="under"><p class="hint" id="hint">Toca una silla para elegir tu sitio</p><button class="mini" id="viewBtn" type="button" hidden>Ver la mesa entera</button></div>
+    </div>
+    <aside class="cards side" id="invitacion" data-v="event" aria-label="La cena">
+    <article class="card">
+      <div class="meta"><i>I</i>El día</div>
+      <h3 id="cDate">Por convocar</h3>
+      <p id="cDateP">Cena larga, sin prisa.</p>
+      <div class="rows"><div>Hora<span id="cTime">—</span></div><div>Falta<span id="cLeft">—</span></div></div>
+    </article>
+    <article class="card">
+      <div class="meta"><i>II</i>El sitio</div>
+      <h3 id="cCity">—</h3>
+      <p id="cPlaceP">La dirección exacta se desvela el mismo día de la cena.</p>
+      <div class="rows"><div>Dirección<span id="cAddr">el día de la cena</span></div></div>
+    </article>
+    <article class="card">
+      <div class="meta"><i>III</i>La mesa</div>
+      <h3 id="count">—</h3>
+      <p>Elige tu silla.</p>
+      <div class="rows"><div>Plazas<span id="seatsTotal">—</span></div></div>
+    </article>
+    <div class="panel" id="panel" hidden role="region" aria-labelledby="pTitle">
+      <button class="close" id="pClose" type="button" aria-label="Cerrar">×</button>
+      <h2 id="pTitle">Sitio</h2>
+      <p id="pText"></p>
+      <form id="form" autocomplete="on">
+        <label for="fName">Tu nombre</label>
+        <input id="fName" name="name" maxlength="40" required>
+        <div class="fld" data-f="email"><label for="fEmail">Email (solo lo ve quien organiza)</label>
+        <input id="fEmail" name="email" type="email" maxlength="80"></div>
+        <div class="fld" data-f="note"><label for="fNote">Alergias o algo que debamos saber</label>
+        <textarea id="fNote" name="note" maxlength="200" rows="2"></textarea></div>
+        <div class="f2 socials">
+          <div class="fld" data-f="instagram"><label for="fIg">Instagram</label><input id="fIg" maxlength="80" placeholder="@usuario"></div>
+          <div class="fld" data-f="x"><label for="fX">X / Twitter</label><input id="fX" maxlength="80" placeholder="@usuario"></div>
+          <div class="fld" data-f="linkedin"><label for="fLi">LinkedIn</label><input id="fLi" maxlength="80" placeholder="usuario o enlace"></div>
+          <div class="fld" data-f="github"><label for="fGh">GitHub</label><input id="fGh" maxlength="80" placeholder="usuario"></div>
+        </div>
+        <div class="row"><button class="btn" id="fGo" type="submit">Me siento aquí</button></div>
+      </form>
+      <div class="row" id="mineRow" hidden><button class="btn ghost" id="release" type="button">Dejar mi sitio</button></div>
+    </div>
+    </aside>
   </div>
 </div>
 
@@ -174,27 +236,6 @@ footer{color:var(--mute);font-size:13px}
   </article>
 </div></section>
 
-<section class="band" id="invitacion" data-v="event" style="padding-top:0"><div class="wrap cards">
-  <article class="card">
-    <div class="meta"><i>I</i>El día</div>
-    <h3 id="cDate">Por convocar</h3>
-    <p id="cDateP">Cena larga, sin prisa.</p>
-    <div class="rows"><div>Hora<span id="cTime">—</span></div><div>Falta<span id="cLeft">—</span></div></div>
-  </article>
-  <article class="card">
-    <div class="meta"><i>II</i>El sitio</div>
-    <h3 id="cCity">—</h3>
-    <p id="cPlaceP">La dirección exacta se desvela el mismo día de la cena.</p>
-    <div class="rows"><div>Dirección<span id="cAddr">el día de la cena</span></div></div>
-  </article>
-  <article class="card">
-    <div class="meta"><i>III</i>La mesa</div>
-    <h3 id="count">—</h3>
-    <p>Elige tu silla.</p>
-    <div class="rows"><div>Plazas<span id="seatsTotal">—</span></div></div>
-    <a class="go" href="#mesa">Elegir sitio →</a>
-  </article>
-</div></section>
 
 <section class="band list" id="invitados" data-v="event"><div class="wrap">
   <h2>En la mesa</h2>
@@ -241,27 +282,6 @@ footer{color:var(--mute);font-size:13px}
 
 <footer class="band"><div class="wrap" id="mode">Gula</div></footer>
 
-<aside class="panel" id="panel" hidden role="dialog" aria-labelledby="pTitle">
-  <button class="close" id="pClose" type="button" aria-label="Cerrar">×</button>
-  <h2 id="pTitle">Sitio</h2>
-  <p id="pText"></p>
-  <form id="form" autocomplete="on">
-    <label for="fName">Tu nombre</label>
-    <input id="fName" name="name" maxlength="40" required>
-    <div class="fld" data-f="email"><label for="fEmail">Email (solo lo ve quien organiza)</label>
-    <input id="fEmail" name="email" type="email" maxlength="80"></div>
-    <div class="fld" data-f="note"><label for="fNote">Alergias o algo que debamos saber</label>
-    <textarea id="fNote" name="note" maxlength="200" rows="2"></textarea></div>
-    <div class="f2 socials">
-      <div class="fld" data-f="instagram"><label for="fIg">Instagram</label><input id="fIg" maxlength="80" placeholder="@usuario"></div>
-      <div class="fld" data-f="x"><label for="fX">X / Twitter</label><input id="fX" maxlength="80" placeholder="@usuario"></div>
-      <div class="fld" data-f="linkedin"><label for="fLi">LinkedIn</label><input id="fLi" maxlength="80" placeholder="usuario o enlace"></div>
-      <div class="fld" data-f="github"><label for="fGh">GitHub</label><input id="fGh" maxlength="80" placeholder="usuario"></div>
-    </div>
-    <div class="row"><button class="btn" id="fGo" type="submit">Me siento aquí</button></div>
-  </form>
-  <div class="row" id="mineRow" hidden><button class="btn ghost" id="release" type="button">Dejar mi sitio</button></div>
-</aside>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
