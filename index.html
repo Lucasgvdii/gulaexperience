@@ -3,17 +3,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, hushed: a dinner among friends in Madrid
-   IDEA a studio photograph of a white architectural scale model of the set table; you pick a chair to RSVP
-   PICTURE real-time 3D maquette (plaster chairs, plates, glasses, candlesticks, foam foliage) on a seamless backdrop, soft side light; a scale figure sits down when you book
+/* VOICE occasion, hushed: a masked dinner whose address is only revealed on the day
+   IDEA a studio photograph of a white scale model of the set table; every place has its own Venetian mask
+   PICTURE real-time 3D maquette (round table, floor-length cloth, chairs, plates, a different mask on each plate); choosing a seat turns the table to a top-down view with your mask pointing at you, and booking seats a scale figure who puts the mask on
    COLOUR greyscale only, always light: the page is the studio paper, so the white model sits on white; one graphite figure for you
-   TYPE Instrument Serif for the name and numbers + Inter Tight for text
-   LAYOUT anthropic.com-like: pill nav either side of the centred mask logo, two-voice headline, the table as the big media block, three cards, guest list; phone: logo centred, one pill */
+   TYPE Instrument Serif for the name, numbers and mask names + Inter Tight for text
+   LAYOUT anthropic.com-like: pill nav either side of the centred GU-mask-LA logo, two-voice headline, the table as the big media block, three invitation cards, guest list, organiser tools; phone: logo centred, one pill */
 :root{color-scheme:light;
---bg:light-dark(#f6f6f4,#111111);--ink:light-dark(#141414,#ececec);--mute:light-dark(#686866,#9b9b9b);
---edge:light-dark(#d9d9d6,#333);--card:light-dark(#eeeeeb,#1a1a1a);--pill:light-dark(#ffffff,#1d1d1d);--panel:light-dark(#ffffff,#1b1b1b);--soft:light-dark(#f3f3f2,#202020)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+--bg:#f6f6f4;--ink:#141414;--mute:#686866;--edge:#d9d9d6;--card:#eeeeeb;--pill:#ffffff;--panel:#ffffff;--soft:#f3f3f2}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -26,25 +25,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight"
 .logo{display:flex;align-items:center;gap:14px;justify-self:center;color:var(--ink);text-decoration:none}
 .logo span{font:400 52px/1 "Instrument Serif",serif;letter-spacing:.08em;width:2.2em;padding-top:4px}
 .logo span:first-child{text-align:right;margin-right:-.08em}
+.logo span:last-child{text-align:left}
 .logo img{display:block;height:64px;width:auto}
 h1{font:600 clamp(30px,3.9vw,52px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0;max-width:24em}
-h1 span{font:400 1.08em/1 "Instrument Serif",serif;letter-spacing:-.01em}
+h1 .b{font:400 1.08em/1 "Instrument Serif",serif;letter-spacing:-.01em}
 .stage{margin-top:clamp(24px,3.5vw,44px)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-height:220px}
-.meta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
-.meta i{display:inline-block;width:26px;height:14px;border-radius:999px;background:var(--edge)}
-.card h3{font:600 21px/1.25 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0}
-.card p{margin:0;color:var(--mute);font-size:15px}
-.card .rows{margin-top:auto}
-.card .rows div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);padding:10px 2px;font-size:14px}
-.card .rows span{color:var(--mute)}
-.card .go{display:block;text-align:center;background:var(--edge);color:var(--ink);border:0;border-radius:8px;padding:10px;font:500 15px "Inter Tight",sans-serif;cursor:pointer;text-decoration:none}
-.card .go:hover{background:var(--ink);color:var(--bg)}
-.count{font-weight:600}
-.sample{font-size:13px;color:var(--mute)}
-@media(max-width:860px){.cards{grid-template-columns:1fr}.card{min-height:0}}
-#fig{position:relative;height:clamp(380px,56vw,760px);overflow:visible;background:var(--bg);touch-action:manipulation}
+#fig{position:relative;height:clamp(380px,56vw,760px);background:var(--bg);touch-action:manipulation}
 #fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.03);cursor:default}
 #fig.pointing canvas{cursor:pointer}
 #tags{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -54,12 +40,26 @@ h1 span{font:400 1.08em/1 "Instrument Serif",serif;letter-spacing:-.01em}
 .tag.mine{background:#2b2b2a;color:#f4f4f2;border-color:#2b2b2a}
 .tag.arrive{animation:pop .9s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
-.loading{position:absolute;inset:0;z-index:3;display:grid;place-items:center;color:#77756f;font:400 24px "Instrument Serif",serif;background:var(--bg);transition:opacity 1.2s}
+.loading{position:absolute;inset:0;z-index:3;display:grid;place-items:center;color:#77756f;font:400 24px "Instrument Serif",serif;background:var(--bg);transition:opacity 1.2s;text-align:center;padding:24px}
 .loading.done{opacity:0;pointer-events:none}
-.hint{text-align:center;color:var(--mute);font-size:15px;margin:12px 0 0}
-.panel{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(400px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:22px 22px 20px;z-index:5;box-shadow:0 14px 40px rgba(0,0,0,.18);animation:rise .35s cubic-bezier(.2,.8,.2,1)}
-@keyframes rise{from{opacity:0;transform:translate(-50%,16px)}}
-.panel h2{font:400 34px/1 "Instrument Serif",serif;margin:0 0 6px}
+.under{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.hint{color:var(--mute);font-size:15px;margin:0;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+.meta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
+.meta i{display:inline-block;width:26px;height:14px;border-radius:999px;background:var(--edge)}
+.card h3{font:600 21px/1.25 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .rows{margin-top:auto}
+.card .rows div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);padding:10px 2px;font-size:14px}
+.card .rows span{color:var(--mute);text-align:right}
+.card .go{display:block;text-align:center;background:var(--edge);color:var(--ink);border:0;border-radius:8px;padding:10px;font:500 15px "Inter Tight",sans-serif;cursor:pointer;text-decoration:none}
+.card .go:hover{background:var(--ink);color:var(--bg)}
+.sample{font-size:13px;color:var(--mute)}
+.panel{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:22px 22px 20px;z-index:5;box-shadow:0 14px 40px rgba(0,0,0,.18);animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.panel h2{font:400 34px/1 "Instrument Serif",serif;margin:0 0 2px}
+.panel .mask{font:400 20px/1.2 "Instrument Serif",serif;color:var(--mute);margin:0 0 10px}
 .panel p{margin:0 0 14px;color:var(--mute);font-size:15px}
 .close{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer;border-radius:8px}
 label{display:block;font-size:14px;margin:10px 0 4px}
@@ -72,65 +72,75 @@ textarea{resize:vertical;min-height:44px}
 .btn:hover{opacity:.85}.btn:disabled{opacity:.4;cursor:default}
 .toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;z-index:6;max-width:calc(100vw - 32px);text-align:center}
 .list h2,.org h2{font:400 34px/1.1 "Instrument Serif",serif;margin:0 0 14px}
-.guests{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 28px}
+.org h3{font:600 18px/1.3 "Inter Tight",sans-serif;margin:0 0 6px}
+.guests{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 28px}
 .guests li{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--edge);padding:10px 0}
 .guests .n{font:400 22px "Instrument Serif",serif;color:var(--mute);width:1.6em;flex:none}
+.guests .mk{font:400 17px "Instrument Serif",serif;color:var(--mute);width:5.4em;flex:none}
 .guests .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .guests .empty .who{color:var(--mute)}
 .guests .you{font-size:13px;color:var(--mute);margin-left:auto}
 .org{border-top:1px solid var(--edge)}
-.org .ctl{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
-.org .ctl input{width:110px}
+.orggrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;margin-bottom:36px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ev{border-top:1px solid var(--edge);padding:14px 0;display:grid;gap:8px}
+.ev.cur{border-top:2px solid var(--ink)}
+.ev .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.ev .h b{font:400 24px/1.1 "Instrument Serif",serif}
+.ev .h span{color:var(--mute);font-size:14px}
+.ev .acts{display:flex;gap:8px;flex-wrap:wrap}
+.ev input{font-size:13px;padding:7px 10px;color:var(--mute)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--edge);vertical-align:top}
 th{font-weight:500;color:var(--mute)}
 td.x{white-space:nowrap}
 .mini{font:inherit;font-size:14px;background:none;border:1px solid var(--edge);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.mini:hover{border-color:var(--ink)}
 footer{color:var(--mute);font-size:13px}
-.logo span:last-child{text-align:left}
-@media(max-width:600px){.logo{gap:8px}.logo span{font-size:36px}.top{grid-template-columns:1fr auto 1fr}.top nav.l{visibility:hidden}#orgLink{display:none}.logo img{height:48px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.card{min-height:0}.orggrid{grid-template-columns:1fr}}
+@media(max-width:600px){.panel{right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top nav.l{visibility:hidden}#orgLink{display:none}.logo img{height:48px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <div class="top">
   <nav class="l" aria-label="Secciones"><a class="pill" href="#cena">La cena</a><a class="pill" href="#mesa">La mesa</a><a class="pill" href="#invitados">Invitados</a></nav>
-  <a class="logo" href="#" aria-label="Gula"><span aria-hidden="true">GU</span><img src="logo.png" alt="" width="94" height="64"><span aria-hidden="true">LA</span></a>
+  <a class="logo" href="#cena" aria-label="Gula"><span aria-hidden="true">GU</span><img src="logo.png" alt="" width="94" height="64"><span aria-hidden="true">LA</span></a>
   <nav class="r" aria-label="Más"><a class="pill" href="#invitacion">Invitación</a><a class="pill dark" id="orgLink" href="#org">Organizar</a></nav>
 </div>
 
 <div class="band">
   <div class="wrap">
-    <h1 id="cena">Gula es una cena para doce en Madrid. <span>Una mesa redonda, un mantel largo y una noche sin prisa. Elige tu silla y es tuya.</span></h1>
+    <h1 id="cena"><span id="h1a">Gula es una cena con máscara.</span> <span class="b" id="h1b">Cargando la invitación…</span></h1>
   </div>
   <div class="wrap stage" id="mesa">
-    <div id="fig" aria-label="Mesa redonda con sus sillas">
+    <div id="fig" aria-label="Mesa redonda con una máscara en cada sitio">
       <div id="tags"></div>
       <div class="loading" id="loading">Poniendo la mesa…</div>
     </div>
-    <p class="hint" id="hint">Toca una silla libre para reservar tu sitio</p>
+    <div class="under"><p class="hint" id="hint">Toca una silla para ver su máscara</p><button class="mini" id="viewBtn" type="button" hidden>Ver la mesa entera</button></div>
   </div>
 </div>
 
 <section class="band" id="invitacion" style="padding-top:0"><div class="wrap cards">
   <article class="card">
-    <div class="meta"><i></i>La fecha<span>·</span><span class="sample">de ejemplo</span></div>
-    <h3>Viernes 15 de enero</h3>
-    <p>Cena larga, sin prisa. Llega con hambre y sin plan para después.</p>
-    <div class="rows"><div>Hora<span>21:00</span></div><div>Duración<span>hasta que cierren</span></div></div>
+    <div class="meta"><i></i>El día</div>
+    <h3 id="cDate">Por convocar</h3>
+    <p id="cDateP">Cena larga, sin prisa.</p>
+    <div class="rows"><div>Hora<span id="cTime">—</span></div><div>Falta<span id="cLeft">—</span></div></div>
   </article>
   <article class="card">
-    <div class="meta"><i></i>El sitio<span>·</span><span class="sample">de ejemplo</span></div>
-    <h3>Madrid, restaurante por anunciar</h3>
-    <p>La dirección llega a quien tenga silla, unos días antes.</p>
-    <div class="rows"><div>Ciudad<span>Madrid</span></div><div>Mesa<span>redonda, una sola</span></div></div>
+    <div class="meta"><i></i>El sitio</div>
+    <h3 id="cCity">—</h3>
+    <p id="cPlaceP">La dirección exacta se desvela el mismo día de la cena.</p>
+    <div class="rows"><div>Dirección<span id="cAddr">el día de la cena</span></div></div>
   </article>
   <article class="card">
     <div class="meta"><i></i>La mesa</div>
-    <h3 class="count" id="count">Poniendo la mesa…</h3>
-    <p>Cada silla es una plaza. Elige la tuya en la mesa de arriba.</p>
-    <div class="rows"><div>Plazas<span id="seatsTotal">12</span></div></div>
-    <a class="go" href="#mesa">Elegir silla →</a>
+    <h3 id="count">—</h3>
+    <p>Cada sitio tiene su propia máscara veneciana. Elige la tuya.</p>
+    <div class="rows"><div>Plazas<span id="seatsTotal">—</span></div></div>
+    <a class="go" href="#mesa">Elegir sitio →</a>
   </article>
 </div></section>
 
@@ -140,31 +150,43 @@ footer{color:var(--mute);font-size:13px}
 </div></section>
 
 <section class="band org" id="org" hidden><div class="wrap">
-  <h2>Organizador</h2>
-  <div class="ctl">
-    <div><label for="nseats">Sillas</label><input id="nseats" type="number" min="2" max="30" step="1"></div>
-    <button class="btn" id="saveN" type="button">Cambiar mesa</button>
-    <span class="sample" id="nmsg"></span>
+  <h2>Organizar</h2>
+  <div class="orggrid">
+    <form id="newEv">
+      <h3>Nueva cena</h3>
+      <div class="f2"><div><label for="eDate">Día</label><input id="eDate" type="date" required></div><div><label for="eTime">Hora</label><input id="eTime" type="time" value="21:00" required></div></div>
+      <div class="f2"><div><label for="eCity">Ciudad</label><input id="eCity" value="Madrid" maxlength="40" required></div><div><label for="eSeats">Personas</label><input id="eSeats" type="number" min="2" max="16" value="12" required></div></div>
+      <label for="eAddr">Dirección exacta (nadie la ve hasta ese día)</label>
+      <input id="eAddr" maxlength="140" placeholder="Restaurante, calle y número">
+      <div class="row"><button class="btn" type="submit">Crear cena e invitación</button></div>
+      <p class="sample">Máximo 16 personas: hay 16 máscaras distintas.</p>
+    </form>
+    <div>
+      <h3>Tus cenas</h3>
+      <div id="evList"></div>
+    </div>
   </div>
-  <div class="scroll"><table><thead><tr><th>Silla</th><th>Nombre</th><th>Email</th><th>Notas</th><th></th></tr></thead><tbody id="orgRows"></tbody></table></div>
+  <h3 id="gTitle">Invitados</h3>
+  <div class="scroll"><table><thead><tr><th>Sitio</th><th>Máscara</th><th>Nombre</th><th>Email</th><th>Notas</th><th></th></tr></thead><tbody id="orgRows"></tbody></table></div>
 </div></section>
 
-<footer class="band"><div class="wrap" id="mode">Gula · Madrid</div></footer>
+<footer class="band"><div class="wrap" id="mode">Gula</div></footer>
 
 <aside class="panel" id="panel" hidden role="dialog" aria-labelledby="pTitle">
   <button class="close" id="pClose" type="button" aria-label="Cerrar">×</button>
-  <h2 id="pTitle">Silla</h2>
+  <h2 id="pTitle">Sitio</h2>
+  <p class="mask" id="pMask"></p>
   <p id="pText"></p>
   <form id="form" autocomplete="on">
     <label for="fName">Tu nombre</label>
     <input id="fName" name="name" maxlength="40" required>
-    <label for="fEmail">Email (solo lo ve el organizador)</label>
+    <label for="fEmail">Email (solo lo ve quien organiza)</label>
     <input id="fEmail" name="email" type="email" maxlength="80">
     <label for="fNote">Alergias o algo que debamos saber</label>
     <textarea id="fNote" name="note" maxlength="200" rows="2"></textarea>
-    <div class="row"><button class="btn" id="fGo" type="submit">Reservar esta silla</button></div>
+    <div class="row"><button class="btn" id="fGo" type="submit">Quiero esta máscara</button></div>
   </form>
-  <div class="row" id="mineRow" hidden><button class="btn ghost" id="release" type="button">Liberar mi silla</button></div>
+  <div class="row" id="mineRow" hidden><button class="btn ghost" id="release" type="button">Dejar mi sitio</button></div>
 </aside>
 <div class="toast" id="toast" hidden role="status"></div>
 
@@ -173,17 +195,48 @@ footer{color:var(--mute);font-size:13px}
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
 <script>
 {
-const DEFAULT_SEATS = 12, SP = 0.74, TD = 1.04, TH = 0.75, CH = 0.40;
+const ART_URL = 'https://claude.ai/artifact/CYLZRCTi8DG2twxond8cMk';
+const TH = 0.75, CH = 0.40, MAXS = 16;
 const $ = id => document.getElementById(id);
 const fig = $('fig'), tagBox = $('tags');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let N = DEFAULT_SEATS, docs = [], assigned = new Map(), prev = new Map();
-let store = null, me = null, sel = null, hover = null, contacts = [], ready = false;
+const NUM = ['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis'];
+const MASKS = [
+  {n:'Colombina', p:'swirl', a:'#f2f0ea', b:'#1a1a1a', c:'fleur'},
+  {n:'Notte', p:'swirl', a:'#151515', b:'#d9d9d9', c:'fleur', metal:.25},
+  {n:'Arlecchino', p:'harlequin', a:'#1a1a1a', b:'#eeeeee', c:'none'},
+  {n:'Gatto', p:'dots', a:'#1b1b1b', b:'#cfcfcf', c:'ears'},
+  {n:'Sole', p:'rays', a:'#f0eee8', b:'#6f6f6f', c:'rays'},
+  {n:'Luna', p:'half', a:'#151515', b:'#f2f2f2', c:'none'},
+  {n:'Piuma', p:'stripes', a:'#efefef', b:'#9a9a9a', c:'feathers'},
+  {n:'Medico', p:'solid', a:'#f3f1ec', c:'beak'},
+  {n:'Dama', p:'lace', a:'#b9b9b9', b:'#fafafa', c:'fleur', metal:.7},
+  {n:'Pierrot', p:'tear', a:'#fbfbfa', b:'#111111', c:'none'},
+  {n:'Corvo', p:'solid', a:'#141414', c:'beak', metal:.15},
+  {n:'Scacchi', p:'checker', a:'#121212', b:'#f0f0f0', c:'ears'},
+  {n:'Onda', p:'waves', a:'#d6d6d6', b:'#3a3a3a', c:'none'},
+  {n:'Stella', p:'stars', a:'#1d1d1d', b:'#e8e8e8', c:'rays'},
+  {n:'Fiamma', p:'swirl', a:'#3a3a3a', b:'#f5f5f5', c:'feathers'},
+  {n:'Perla', p:'dots', a:'#f7f7f5', b:'#8a8a8a', c:'fleur', metal:.2}
+];
+const maskOf = k => MASKS[(k - 1) % MASKS.length];
+
+let N = 12, eid = null, ev = null, missing = false, eventsLoaded = false;
+let events = new Map(), seatsAll = new Map(), contactsAll = new Map(), secrets = new Map(), myContact = {};
+let docs = [], assigned = new Map(), prev = new Map();
+let store = null, me = null, sel = null, hover = null, ready = false, overview = false;
 let G = null, seatObjs = [], portrait = null, L = 1;
 
 function rnd(seed){ let s = seed; return () => (s = s*16807 % 2147483647) / 2147483647; }
+function todayStr(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function parseDay(s){ const [y,m,d] = String(s).split('-').map(Number); return new Date(y, (m||1) - 1, d||1); }
+function fmtDay(s){ const t = parseDay(s).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'}); return t.charAt(0).toUpperCase() + t.slice(1); }
+function daysLeft(s){ return Math.round((parseDay(s) - parseDay(todayStr()))/864e5); }
 
 /* ---------- 3D scene: a white scale model photographed in a studio ---------- */
+function tex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
+
 function initScene(){
   const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, powerPreference: 'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x000000, 0);
@@ -210,7 +263,7 @@ function initScene(){
   const top = new THREE.DirectionalLight(0xffffff, .5); top.position.set(.4, 8, .6);
   top.castShadow = true; top.shadow.mapSize.set(2048, 2048); top.shadow.radius = 5; top.shadow.blurSamples = 16; top.shadow.bias = -0.0006; top.shadow.normalBias = .02;
   scene.add(key, top);
-  const V = (a) => a.map(p => new THREE.Vector2(p[0], p[1]));
+  const V = a => a.map(p => new THREE.Vector2(p[0], p[1]));
   const geo = {
     charger: new THREE.LatheGeometry(V([[0,0],[.15,0],[.158,.006],[.156,.012],[.14,.008],[0,.008]]), 64),
     plate: new THREE.LatheGeometry(V([[0,0],[.08,0],[.1,.004],[.122,.013],[.128,.017],[.125,.019],[.1,.011],[.08,.008],[0,.008]]), 64),
@@ -224,7 +277,8 @@ function initScene(){
     card: new THREE.PlaneGeometry(.1, .048),
     leaf: new THREE.IcosahedronGeometry(.011, 0)
   };
-  G = {renderer, scene, cam, M, geo, key, top, table: null, t0: performance.now(), last: performance.now()};
+  const qPlate = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(-1,0,0), new THREE.Vector3(0,0,1), new THREE.Vector3(0,1,0)));
+  G = {renderer, scene, cam, M, geo, key, top, table: null, qPlate, qFace: new THREE.Quaternion(), t0: performance.now(), last: performance.now(), maskCache: new Map()};
 }
 
 function shadowed(o){ o.traverse(m => { if (m.isMesh){ m.castShadow = true; m.receiveShadow = true; } }); return o; }
@@ -275,23 +329,76 @@ function cardTexture(name){
     while (g.measureText(name).width > w - 60 && fs > 30){ fs -= 4; g.font = `${fs}px "Instrument Serif", serif`; } g.fillText(name, w/2, h/2 + 6); });
   t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t;
 }
-function tex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
-  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
+
+/* ---------- Venetian masks ---------- */
+function swirls(g, W, H, r, col, n){
+  g.strokeStyle = col; g.lineCap = 'round';
+  for (let i = 0; i < n; i++){
+    const cx = r()*W, cy = r()*H, dir = r() < .5 ? 1 : -1, a0 = r()*6; g.lineWidth = 3 + r()*4; g.beginPath();
+    for (let t = 0; t < 10; t += .15){ const rr = 3 + t*4.2, x = cx + Math.cos(a0 + dir*t)*rr, y = cy + Math.sin(a0 + dir*t)*rr; t ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.stroke();
+  }
+}
+function star(g, x, y, r){ g.beginPath(); for (let i = 0; i < 10; i++){ const a = -Math.PI/2 + i*Math.PI/5, rr = i%2 ? r*.45 : r; g.lineTo(x + Math.cos(a)*rr, y + Math.sin(a)*rr); } g.closePath(); g.fill(); }
+function drawPattern(g, W, H, m){
+  const r = rnd(m.n.length*97 + 13); g.fillStyle = m.a; g.fillRect(0, 0, W, H); g.fillStyle = g.strokeStyle = m.b || m.a;
+  const cx = W/2, cy = H*.675;
+  if (m.p === 'swirl') swirls(g, W, H, r, m.b, 22);
+  if (m.p === 'harlequin') for (let y = 0; y <= H/40 + 1; y++) for (let x = 0; x <= W/40 + 1; x++){ g.beginPath(); const X = x*40, Y = y*40; g.moveTo(X, Y - 20); g.lineTo(X + 20, Y); g.lineTo(X, Y + 20); g.lineTo(X - 20, Y); g.fill(); }
+  if (m.p === 'dots') for (let i = 0; i < 160; i++){ g.beginPath(); g.arc(r()*W, r()*H, 2.5 + r()*4, 0, 7); g.fill(); }
+  if (m.p === 'rays'){ g.lineWidth = 3; for (let i = 0; i < 40; i++){ const a = i/40*Math.PI*2; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a)*500, cy + Math.sin(a)*500); g.stroke(); } }
+  if (m.p === 'half'){ g.fillRect(W/2, 0, W/2, H); g.save(); g.beginPath(); g.rect(0, 0, W/2, H); g.clip(); swirls(g, W, H, r, m.b, 14); g.restore(); g.save(); g.beginPath(); g.rect(W/2, 0, W/2, H); g.clip(); swirls(g, W, H, r, m.a, 14); g.restore(); }
+  if (m.p === 'stripes'){ g.lineWidth = 12; for (let x = -H; x < W + H; x += 34){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x + H, H); g.stroke(); } }
+  if (m.p === 'checker') for (let y = 0; y < H; y += 32) for (let x = 0; x < W; x += 32) if ((x/32 + y/32) % 2) g.fillRect(x, y, 32, 32);
+  if (m.p === 'waves'){ g.lineWidth = 4; for (let y = -10; y < H + 20; y += 20){ g.beginPath(); for (let x = 0; x <= W; x += 6) g.lineTo(x, y + Math.sin(x*.05)*6); g.stroke(); } }
+  if (m.p === 'stars') for (let i = 0; i < 46; i++) star(g, r()*W, r()*H, 5 + r()*7);
+  if (m.p === 'lace'){ g.lineWidth = 2; for (let y = 0; y < H + 20; y += 22) for (let x = (y/22 % 2)*11; x < W + 20; x += 22){ g.beginPath(); g.arc(x, y, 8, 0, 7); g.stroke(); g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill(); } }
+  if (m.p === 'tear'){ const x = W*.73, y = H*.86; g.beginPath(); g.moveTo(x, y - 26); g.quadraticCurveTo(x + 13, y + 4, x, y + 12); g.quadraticCurveTo(x - 13, y + 4, x, y - 26); g.fill(); for (let i = 0; i < 7; i++){ g.beginPath(); g.arc(W*.3 + i*34, H*.42, 3, 0, 7); g.fill(); } }
+}
+function maskShape(){
+  const s = new THREE.Shape(); s.moveTo(0, .15);
+  s.bezierCurveTo(.12, .24, .3, .26, .5, .3); s.bezierCurveTo(.5, .12, .52, 0, .44, -.1); s.bezierCurveTo(.36, -.2, .2, -.22, .1, -.12); s.bezierCurveTo(.06, -.08, .03, -.04, 0, -.05);
+  s.bezierCurveTo(-.03, -.04, -.06, -.08, -.1, -.12); s.bezierCurveTo(-.2, -.22, -.36, -.2, -.44, -.1); s.bezierCurveTo(-.52, 0, -.5, .12, -.5, .3); s.bezierCurveTo(-.3, .26, -.12, .24, 0, .15);
+  for (const sx of [1, -1]){ const h = new THREE.Path(); h.moveTo(sx*.1, .04); h.quadraticCurveTo(sx*.22, .15, sx*.35, .05); h.quadraticCurveTo(sx*.23, -.07, sx*.1, .04); s.holes.push(h); }
+  return s;
+}
+function leafShape(len, w){ const s = new THREE.Shape(); s.moveTo(0, 0); s.bezierCurveTo(w, len*.3, w*.6, len*.8, 0, len); s.bezierCurveTo(-w*.6, len*.8, -w, len*.3, 0, 0); return s; }
+function triShape(w, h){ const s = new THREE.Shape(); s.moveTo(-w/2, 0); s.lineTo(0, h); s.lineTo(w/2, 0); s.lineTo(-w/2, 0); return s; }
+const EXT = {depth: .022, bevelEnabled: true, bevelThickness: .01, bevelSize: .007, bevelSegments: 2, curveSegments: 20};
+function piece(shape, x = 0, y = 0, rot = 0, depth){
+  const g = new THREE.ExtrudeGeometry(shape, depth ? {...EXT, depth} : EXT); g.translate(0, 0, -.011);
+  if (rot) g.rotateZ(rot); g.translate(x, y, 0);
+  const p = g.attributes.position, uv = new Float32Array(p.count*2);
+  for (let i = 0; i < p.count; i++){ const X = p.getX(i), Y = p.getY(i); p.setZ(i, p.getZ(i) - X*X*.35 - Y*Y*.08); uv[i*2] = X + .5; uv[i*2 + 1] = (Y + .25)/.77; }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.computeVertexNormals(); return g;
+}
+function maskGeos(c){
+  if (G.maskCache.has(c)) return G.maskCache.get(c);
+  const list = [piece(maskShape())];
+  if (c === 'fleur'){ list.push(piece(leafShape(.3, .07), 0, .13)); list.push(piece(leafShape(.2, .06), .03, .15, -.75)); list.push(piece(leafShape(.2, .06), -.03, .15, .75)); }
+  if (c === 'ears'){ list.push(piece(triShape(.16, .2), .38, .24, -.3)); list.push(piece(triShape(.16, .2), -.38, .24, .3)); }
+  if (c === 'rays') for (let i = 0; i < 9; i++){ const a = Math.PI*(.2 + .6*i/8); list.push(piece(triShape(.05, .15), Math.cos(a)*.13, .1 + Math.sin(a)*.13, a - Math.PI/2)); }
+  if (c === 'feathers') [-.65, -.3, .05].forEach((rt, i) => list.push(piece(leafShape(.42 - i*.05, .06), .4, .24, rt)));
+  if (c === 'beak'){ const b = new THREE.ConeGeometry(.06, .3, 28); b.rotateX(Math.PI/2); b.translate(0, -.03, .17);
+    const p = b.attributes.position, uv = new Float32Array(p.count*2); for (let i = 0; i < p.count; i++){ uv[i*2] = p.getX(i) + .5; uv[i*2 + 1] = (p.getY(i) + .25)/.77; } b.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); list.push(b); }
+  G.maskCache.set(c, list); return list;
+}
+function makeMask(m){
+  const mat = new THREE.MeshStandardMaterial({map: tex(512, 264, (g, w, h) => drawPattern(g, w, h, m)), roughness: .32, metalness: m.metal || 0, envMapIntensity: 1.05});
+  const g = new THREE.Group(); maskGeos(m.c).forEach(geo => g.add(new THREE.Mesh(geo, mat))); g.scale.setScalar(.24); return shadowed(g);
+}
 
 function layout(n){
   const R = Math.max(.62, n*.64/(2*Math.PI)), out = [];
-  for (let i = 0; i < n; i++){ const a = -Math.PI/2 + i*2*Math.PI/n; out.push({x: R*Math.cos(a), z: R*Math.sin(a), rot: Math.atan2(-Math.cos(a), -Math.sin(a)), k: i + 1}); }
+  for (let i = 0; i < n; i++){ const a = -Math.PI/2 + i*2*Math.PI/n; out.push({x: R*Math.cos(a), z: R*Math.sin(a), a, rot: Math.atan2(-Math.cos(a), -Math.sin(a)), k: i + 1}); }
   return {R, seats: out};
 }
-
 function clothSkirt(R){
   const segA = 384, segV = 36, nf = 2*Math.round(Math.PI*R/.3), pos = [], uv = [], idx = [];
   for (let j = 0; j <= segV; j++){
     const v = j/segV, y = TH - v*(TH - .004), amp = .07*Math.pow(v, 1.5), flare = .085*Math.pow(v, 1.25);
     for (let i = 0; i <= segA; i++){
-      const th = i/segA*Math.PI*2;
-      const f = Math.sin(th*nf)*.72 + Math.sin(th*nf*2 + 1.3)*.13 + Math.sin(th*nf/2 + .7)*.15;
-      const r = R + .008 + flare + f*amp;
+      const th = i/segA*Math.PI*2, f = Math.sin(th*nf)*.72 + Math.sin(th*nf*2 + 1.3)*.13 + Math.sin(th*nf/2 + .7)*.15, r = R + .008 + flare + f*amp;
       pos.push(Math.cos(th)*r, y + (v > .9 ? f*.006*(v - .9)*10 : 0), Math.sin(th)*r); uv.push(i/segA*8, v*2);
     }
   }
@@ -325,54 +432,68 @@ function buildTable(){
     const kn = new THREE.Mesh(geo.knife, P); kn.position.set(.19, y + .003, .23);
     const gl = new THREE.Mesh(geo.glass, P); gl.position.set(.16, y, .43);
     set.add(ch, pl, nap, fk, kn, gl);
+    const mask = makeMask(maskOf(p.k)); mask.quaternion.copy(G.qPlate); mask.position.set(0, TH + .058, .23); sf.add(mask);
     const card = new THREE.Group(); card.position.set(0, y, .42); card.scale.setScalar(.001); card.visible = false;
     const cmat = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: .85, envMapIntensity: .7});
     for (const side of [0, 1]){ const piv = new THREE.Group(); piv.rotation.y = side ? 0 : Math.PI; const f = new THREE.Mesh(geo.card, cmat);
       f.position.set(0, .022, .009); f.rotation.x = -.38; piv.add(f); card.add(piv); }
     sf.add(card);
-    chair.traverse(m => { if (m.isMesh) m.userData.k = p.k; });
+    chair.traverse(m => { if (m.isMesh) m.userData.k = p.k; }); mask.traverse(m => { if (m.isMesh) m.userData.k = p.k; });
     const tag = document.createElement('button'); tag.type = 'button'; tag.className = 'tag'; tag.dataset.k = p.k; tag.textContent = p.k; tagBox.append(tag);
-    seatObjs.push({k: p.k, sf, chair, fig3, card, cmat, tag, off: RM ? 0 : .6, delay: RM ? 0 : .6 + i*.09, f: 0, c: 0, name: null});
+    seatObjs.push({k: p.k, a: p.a, sf, chair, fig3, mask, card, cmat, tag, off: RM ? 0 : .6, delay: RM ? 0 : .6 + i*.09, f: 0, c: 0, mm: 0, lift: 0, name: null});
   });
   scene.add(shadowed(T));
   const ext = R + CH + 1.4;
   for (const lt of [G.key, G.top]){ const sc = lt.shadow.camera; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.near = .5; sc.far = 20; sc.updateProjectionMatrix(); }
-  G.hits = []; seatObjs.forEach(o => o.chair.traverse(m => { if (m.isMesh) G.hits.push(m); }));
+  G.hits = []; seatObjs.forEach(o => { o.chair.traverse(m => { if (m.isMesh) G.hits.push(m); }); o.mask.traverse(m => { if (m.isMesh) G.hits.push(m); }); });
   fit(); paint(true);
 }
 
-let camBase = {dist: 5, el: .5, az: .5}, par = 0, parT = 0;
+/* camera: 3/4 studio view, or top-down with the chosen seat at the bottom */
+let base = {el: .5, az: .42}, cs = null, par = 0, parT = 0;
+function distFor(el, half){
+  const vt = Math.tan(G.cam.fov/2*Math.PI/180), ht = vt*G.cam.aspect, halfH = half*Math.sin(el) + .62*Math.cos(el);
+  return Math.max(half/ht, halfH/vt)*1.2 + half*Math.cos(el)*.35;
+}
 function fit(){
   const w = fig.clientWidth, h = fig.clientHeight; if (!w || !h) return;
-  G.renderer.setSize(w, h, false); G.cam.aspect = w/h;
-  portrait = w/h < .95;
-  const half = L/2 + CH + .35, el = portrait ? .72 : .5, az = .42;
-  const vt = Math.tan(G.cam.fov/2*Math.PI/180), ht = vt*G.cam.aspect;
-  const halfH = half*Math.sin(el) + .62*Math.cos(el);
-  camBase = {dist: Math.max(half/ht, halfH/vt)*1.24 + half*Math.cos(el)*.35, el, az};
-  G.cam.updateProjectionMatrix();
+  G.renderer.setSize(w, h, false); G.cam.aspect = w/h; G.cam.updateProjectionMatrix();
+  portrait = w/h < .95; base = {el: portrait ? .72 : .5, az: .42};
+  if (!cs) cs = {az: base.az - .5, el: base.el + .15, d: distFor(base.el, L/2 + CH + .35)*1.35, look: new THREE.Vector3(0, TH*.5, 0)};
 }
+function focusSeat(){ if (sel) return sel; const mine = myDoc(); return mine && !overview && assigned.get(mine.seat)?.id === me ? mine.seat : null; }
 const ease = p => 1 + 2.2*Math.pow(p - 1, 3) + 1.2*Math.pow(p - 1, 2);
-const v3 = new THREE.Vector3();
+const smooth = p => p*p*(3 - 2*p);
+const angd = (a, b) => { let d = (a - b) % (Math.PI*2); if (d > Math.PI) d -= Math.PI*2; if (d < -Math.PI) d += Math.PI*2; return d; };
+const v3 = new THREE.Vector3(), P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), lookT = new THREE.Vector3();
 function loop(now){
   requestAnimationFrame(loop);
-  if (!G.table) return;
+  if (!G.table || !cs) return;
   const t = (now - G.t0)/1000, dt = Math.max(0, Math.min(.05, (now - G.last)/1000)); G.last = now;
-  const intro = RM ? 1 : Math.min(1, t/3.4), e = 1 - Math.pow(1 - intro, 3);
   par += (parT - par)*.04;
-  const d = camBase.dist*(1 + .3*(1 - e)), el = camBase.el + .12*(1 - e), az = camBase.az + par*.08 - (1 - e)*.3;
-  G.cam.position.set(Math.sin(az)*Math.cos(el)*d, TH*.5 + Math.sin(el)*d, Math.cos(az)*Math.cos(el)*d);
-  G.cam.lookAt(0, TH*.5, 0);
-  const k = RM ? 1 : .12;
+  const fk = focusSeat(), fo = fk && seatObjs[fk - 1], half = L/2 + CH + .35;
+  let tAz = base.az + par*.08, tEl = base.el, tD = distFor(base.el, half); lookT.set(0, TH*.5, 0);
+  if (fo){ tAz = Math.atan2(Math.cos(fo.a), Math.sin(fo.a)); tEl = 1.4; tD = distFor(1.4, half)*.98; lookT.set(Math.cos(fo.a)*L*.06, TH*.6, Math.sin(fo.a)*L*.06); }
+  const k = RM ? 1 : 1 - Math.exp(-Math.min(.25, (now - (G.lastCam || now))/1000)*2.6); G.lastCam = now;
+  cs.az += angd(tAz, cs.az)*k; cs.el += (tEl - cs.el)*k; cs.d += (tD - cs.d)*k; cs.look.lerp(lookT, k);
+  G.cam.position.set(cs.look.x + Math.sin(cs.az)*Math.cos(cs.el)*cs.d, cs.look.y + Math.sin(cs.el)*cs.d, cs.look.z + Math.cos(cs.az)*Math.cos(cs.el)*cs.d);
+  G.cam.lookAt(cs.look);
+  const kk = RM ? 1 : .12;
   seatObjs.forEach(o => {
     const dd = assigned.get(o.k), taken = !!dd, started = t > o.delay;
     const target = !started ? .6 : taken ? .03 : (hover === o.k || sel === o.k) ? .28 : 0;
-    o.off += (target - o.off)*(started ? k : 1);
+    o.off += (target - o.off)*(started ? kk : 1);
     o.chair.position.z = -CH - o.off;
     o.f = RM ? (taken ? 1 : 0) : Math.max(0, Math.min(1, o.f + (taken ? dt/.75 : -dt/.35)));
     o.fig3.visible = o.f > 0; o.fig3.position.y = (1 - (taken ? ease(o.f) : o.f))*.9;
     const mat = dd && dd.id === me ? G.M.mine : G.M.figure; if (o.fig3.userData.mat !== mat){ o.fig3.userData.mat = mat; o.fig3.traverse(m => { if (m.isMesh) m.material = mat; }); }
-    o.c += ((taken ? 1 : 0) - o.c)*(RM ? 1 : .08); o.card.visible = o.c > .01; o.card.scale.setScalar(Math.max(o.c, .001));
+    o.c += ((taken ? 1 : 0) - o.c)*kk; o.card.visible = o.c > .01; o.card.scale.setScalar(Math.max(o.c, .001));
+    o.mm = RM ? (taken ? 1 : 0) : Math.max(0, Math.min(1, o.mm + (taken && o.f >= 1 ? dt/.9 : taken ? 0 : -dt/.4)));
+    o.lift += (((hover === o.k || sel === o.k) && !taken ? 1 : 0) - o.lift)*kk;
+    const e2 = smooth(o.mm);
+    P0.set(0, TH + .058 + o.lift*.06, .23); P1.set(0, 1.19 + o.fig3.position.y, o.chair.position.z + .035);
+    o.mask.position.lerpVectors(P0, P1, e2); o.mask.position.y += Math.sin(Math.PI*e2)*.3;
+    o.mask.quaternion.slerpQuaternions(G.qPlate, G.qFace, e2); o.mask.scale.setScalar(.24*(1 - .2*e2 + o.lift*.1));
   });
   G.renderer.render(G.scene, G.cam);
   const w = fig.clientWidth, h = fig.clientHeight;
@@ -384,75 +505,134 @@ const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
 function pick(e){ const r = fig.getBoundingClientRect(); mouse.set(((e.clientX - r.left)/r.width)*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1);
   ray.setFromCamera(mouse, G.cam); const hit = ray.intersectObjects(G.hits, false)[0]; return hit ? hit.object.userData.k : null; }
 
-/* ---------- state + UI ---------- */
+/* ---------- state ---------- */
+function myDoc(){ return docs.find(d => d.id === me); }
+function first(n){ return n.split(/\s+/)[0].slice(0, 14); }
+function bookable(){ return ev && !missing && ev.date >= todayStr(); }
 function resolve(){
   const sorted = docs.slice().sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
   const m = new Map(), lost = [];
   for (const d of sorted){ if (d.seat >= 1 && d.seat <= N && !m.has(d.seat)) m.set(d.seat, d); else lost.push(d); }
   return {m, lost};
 }
-function first(n){ return n.split(/\s+/)[0].slice(0, 14); }
+function pickDefault(){
+  const list = [...events.values()].sort((a, b) => a.date < b.date ? -1 : 1), today = todayStr();
+  return (list.find(e => e.date >= today) || list[list.length - 1] || null)?.id || null;
+}
+function route(){
+  const m = location.hash.match(/^#e-([a-z0-9]{4,16})$/);
+  const want = m ? m[1] : (eid && events.has(eid) ? eid : null);
+  missing = false;
+  if (want){ eid = want; if (eventsLoaded && !events.has(want)) missing = true; }
+  else eid = pickDefault();
+  recompute();
+}
+function recompute(cached){
+  ev = eid && !missing ? events.get(eid) || null : null;
+  const n = ev ? Math.min(MAXS, Math.max(2, ev.seats|0)) : 12;
+  docs = [];
+  if (ev) for (const [uid, data] of seatsAll){ const x = data && data[eid]; if (x && typeof x === 'object') docs.push({id: uid, seat: Math.round(+x.seat), name: String(x.name || 'Invitado').slice(0, 40), at: +x.at || 0}); }
+  const r = resolve(); assigned = r.m;
+  const mineLost = r.lost.find(d => d.id === me && d.seat <= n && r.m.get(d.seat)?.id !== me);
+  if (mineLost && !cached && store){ toast(`Alguien eligió la máscara ${maskOf(mineLost.seat).n} un instante antes. Elige otra.`); store.release(eid).catch(() => {}); }
+  if (n !== N){ N = n; if (G) buildTable(); }
+  paint();
+}
 
+/* ---------- UI ---------- */
 function paint(rebuilt){
-  const mine = docs.find(d => d.id === me);
+  const mine = myDoc(), mineOk = mine && assigned.get(mine.seat)?.id === me;
   seatObjs.forEach(o => {
     const d = assigned.get(o.k), was = prev.get(o.k);
     o.tag.classList.toggle('taken', !!d); o.tag.classList.toggle('mine', !!d && d.id === me); o.tag.classList.toggle('sel', sel === o.k && !d);
     o.tag.textContent = d ? (d.id === me ? 'Tú · ' : '') + first(d.name) : o.k;
-    o.tag.setAttribute('aria-label', d ? `Silla ${o.k}, ${d.id === me ? 'tu sitio' : 'ocupada por ' + d.name}` : `Silla ${o.k}, libre`);
+    o.tag.setAttribute('aria-label', `Sitio ${o.k}, máscara ${maskOf(o.k).n}, ${d ? (d.id === me ? 'tu sitio' : 'ocupado por ' + d.name) : 'libre'}`);
     const nm = d ? first(d.name) : null;
     if (nm !== o.name){ o.name = nm; if (o.cmat.map) o.cmat.map.dispose(); o.cmat.map = nm ? cardTexture(nm) : null; o.cmat.needsUpdate = true; }
     if (d && !rebuilt && (!was || was.id !== d.id)){ o.tag.classList.remove('arrive'); void o.tag.offsetWidth; o.tag.classList.add('arrive'); }
   });
   prev = new Map(assigned);
-  const free = N - assigned.size;
-  $('count').textContent = !ready ? 'Poniendo la mesa…' : free ? `${free} de ${N} sillas libres` : 'Mesa completa';
-  $('seatsTotal').textContent = N;
-  $('cena').firstChild.textContent = `Gula es una cena para ${N === 12 ? 'doce' : N} en Madrid. `;
-  $('hint').textContent = mine && assigned.get(mine.seat)?.id === me ? `Tu sitio es la silla ${mine.seat}. Puedes cambiarte a otra libre.` : free ? 'Toca una silla libre para reservar tu sitio' : 'No quedan sillas. Escríbele al organizador.';
+  const free = N - assigned.size, city = ev ? ev.city : '';
+  if (!eventsLoaded){ $('h1a').textContent = 'Gula es una cena con máscara.'; $('h1b').textContent = 'Cargando la invitación…'; }
+  else if (missing){ $('h1a').textContent = 'Esta invitación ya no existe.'; $('h1b').textContent = 'Puede que la cena se haya cancelado. Pide un enlace nuevo a quien organiza.'; }
+  else if (!ev){ $('h1a').textContent = 'Gula es una cena con máscara.'; $('h1b').textContent = 'Todavía no hay ninguna convocada. Cuando la haya, la mesa estará aquí.'; }
+  else { $('h1a').textContent = `Gula es una cena para ${NUM[N] || N} en ${city}.`; $('h1b').textContent = bookable() ? 'Cada sitio tiene su máscara veneciana y el sitio exacto se desvela el mismo día. Elige la tuya.' : 'Esta cena ya se celebró.'; }
+  $('cDate').textContent = ev ? fmtDay(ev.date) : 'Por convocar';
+  $('cTime').textContent = ev ? ev.time : '—';
+  const dl = ev ? daysLeft(ev.date) : null;
+  $('cLeft').textContent = dl == null ? '—' : dl > 1 ? `${dl} días` : dl === 1 ? 'mañana' : dl === 0 ? 'es hoy' : 'ya pasó';
+  $('cCity').textContent = ev ? city : '—';
+  const sec = eid ? secrets.get(eid) : null;
+  $('cPlaceP').textContent = ev && ev.address ? 'Ya es el día: esta es la dirección.' : store && store.isOwner && sec ? `Solo tú la ves hasta ese día: ${sec}` : 'La dirección exacta se desvela el mismo día de la cena.';
+  $('cAddr').textContent = ev && ev.address ? ev.address : ev ? fmtDay(ev.date).toLowerCase() : 'el día de la cena';
+  $('count').textContent = !ev ? '—' : !ready ? 'Poniendo la mesa…' : free ? `${free} de ${N} máscaras libres` : 'Mesa completa';
+  $('seatsTotal').textContent = ev ? N : '—';
+  $('hint').textContent = !ev ? (missing ? 'Invitación no encontrada' : 'Aún no hay cena convocada') : mineOk ? `Tu sitio es el ${mine.seat}: la máscara ${maskOf(mine.seat).n}.` : !bookable() ? 'Esta cena ya pasó' : free ? 'Toca una silla o una máscara para elegir tu sitio' : 'No quedan sitios libres';
+  $('viewBtn').hidden = !mineOk; $('viewBtn').textContent = overview ? 'Volver a mi sitio' : 'Ver la mesa entera';
   const ol = $('guests'); ol.textContent = '';
   for (let k = 1; k <= N; k++){
-    const d = assigned.get(k), li = document.createElement('li'), n = document.createElement('span'), w = document.createElement('span');
-    n.className = 'n'; n.textContent = k; w.className = 'who'; w.textContent = d ? d.name : 'Libre';
-    if (!d) li.className = 'empty'; li.append(n, w);
+    const d = assigned.get(k), li = document.createElement('li'), n = document.createElement('span'), mk = document.createElement('span'), w = document.createElement('span');
+    n.className = 'n'; n.textContent = k; mk.className = 'mk'; mk.textContent = maskOf(k).n; w.className = 'who'; w.textContent = d ? d.name : 'Libre';
+    if (!d) li.className = 'empty'; li.append(n, mk, w);
     if (d && d.id === me){ const y = document.createElement('span'); y.className = 'you'; y.textContent = 'tú'; li.append(y); }
-    ol.append(li);
+    li.dataset.k = k; ol.append(li);
   }
   paintOrg();
 }
 
+function inviteLink(id){ return (store && store.local ? location.href.split('#')[0] : ART_URL) + '#e-' + id; }
+function btn(label, fn, cls = 'mini'){ const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.onclick = fn; return b; }
 function paintOrg(){
   if (!store || !store.isOwner) return;
   $('org').hidden = false;
-  if (document.activeElement !== $('nseats')) $('nseats').value = N;
+  const list = $('evList'); list.textContent = '';
+  const evs = [...events.values()].sort((a, b) => a.date < b.date ? 1 : -1);
+  if (!evs.length){ const p = document.createElement('p'); p.className = 'sample'; p.textContent = 'Aún no has creado ninguna cena. Rellena el formulario y te daremos el enlace de invitación.'; list.append(p); }
+  evs.forEach(e => {
+    const box = document.createElement('div'); box.className = 'ev' + (e.id === eid ? ' cur' : '');
+    const h = document.createElement('div'); h.className = 'h'; const b = document.createElement('b'); b.textContent = `${fmtDay(e.date)} · ${e.city}`;
+    const taken = [...seatsAll.values()].filter(d => d && d[e.id]).length, s = document.createElement('span'); s.textContent = `${e.time} · ${taken} de ${e.seats} sitios`;
+    h.append(b, s);
+    const link = document.createElement('input'); link.readOnly = true; link.value = inviteLink(e.id); link.setAttribute('aria-label', 'Enlace de invitación'); link.onfocus = () => link.select();
+    const acts = document.createElement('div'); acts.className = 'acts';
+    acts.append(btn('Copiar invitación', () => { navigator.clipboard?.writeText(link.value).then(() => toast('Invitación copiada'), () => { link.focus(); toast('Copia el enlace a mano'); }) ?? (link.focus(), toast('Copia el enlace a mano')); }));
+    if (e.id !== eid) acts.append(btn('Ver su mesa', () => { location.hash = 'e-' + e.id; }));
+    const sec = secrets.get(e.id);
+    if (sec && !e.address) acts.append(btn('Desvelar dirección ya', async () => { try { await store.reveal(e.id, sec); toast('Dirección desvelada a los invitados'); } catch(err){ toast('No se pudo desvelar'); } }));
+    let armed = false;
+    const del = btn('Borrar', async () => { if (!armed){ armed = true; del.textContent = '¿Seguro? Pulsa otra vez'; return; } try { await store.deleteEvent(e.id); toast('Cena borrada'); } catch(err){ toast('No se pudo borrar'); } });
+    acts.append(del);
+    box.append(h, link, acts); list.append(box);
+  });
+  $('gTitle').textContent = ev ? `Invitados · ${fmtDay(ev.date)}, ${ev.city}` : 'Invitados';
   const tb = $('orgRows'); tb.textContent = '';
-  const byId = new Map(contacts.map(c => [c.id, c]));
   const rows = [...assigned.values()].sort((a, b) => a.seat - b.seat);
-  if (!rows.length){ const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 5; td.textContent = 'Todavía no se ha sentado nadie.'; td.style.color = 'var(--mute)'; }
+  if (!rows.length){ const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 6; td.textContent = ev ? 'Todavía no se ha sentado nadie.' : 'Elige o crea una cena.'; td.style.color = 'var(--mute)'; }
   rows.forEach(d => {
-    const c = byId.get(d.id) || {}, tr = tb.insertRow();
-    [d.seat, d.name, c.email || '—', c.note || '—'].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (!i) td.className = 'x'; });
-    const td = tr.insertCell(), b = document.createElement('button'); b.className = 'mini'; b.textContent = 'Quitar';
-    b.onclick = async () => { b.disabled = true; try { await store.remove(d.id); toast(`Silla ${d.seat} liberada`); } catch(e){ b.disabled = false; toast('No se pudo quitar'); } };
+    const c = (contactsAll.get(d.id) || {})[eid] || {}, tr = tb.insertRow();
+    [d.seat, maskOf(d.seat).n, d.name, c.email || '—', c.note || '—'].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i < 2) td.className = 'x'; });
+    const td = tr.insertCell(), b = btn('Quitar', async () => { b.disabled = true; try { await store.removeGuest(d.id, eid); toast(`Sitio ${d.seat} liberado`); } catch(e){ b.disabled = false; toast('No se pudo quitar'); } });
     td.append(b);
   });
 }
 
-let tt; function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3200); }
+let tt; function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3400); }
 
 function openPanel(k){
-  const d = assigned.get(k), mine = docs.find(x => x.id === me);
-  if (d && d.id !== me){ toast(`La silla ${k} es de ${d.name}`); return; }
-  sel = d ? null : k; paint();
-  $('panel').hidden = false; $('pTitle').textContent = `Silla ${k}`;
+  if (!ev){ toast(missing ? 'Esta invitación ya no existe.' : 'Todavía no hay ninguna cena convocada.'); return; }
+  const d = assigned.get(k), mine = myDoc();
+  if (d && d.id !== me){ toast(`La máscara ${maskOf(k).n} es de ${d.name}`); return; }
+  overview = false; sel = d ? null : k; paint();
+  $('panel').hidden = false; $('pTitle').textContent = `Sitio ${k}`; $('pMask').textContent = `Máscara ${maskOf(k).n}`;
   const mineHere = d && d.id === me;
   $('form').hidden = !!mineHere; $('mineRow').hidden = !mine;
-  if (!store || !store.canWrite){ $('pText').textContent = 'Puedes ver la mesa, pero tu acceso no permite reservar. Pide al organizador que te invite.'; $('form').hidden = true; $('mineRow').hidden = true; return; }
-  $('pText').textContent = mineHere ? 'Este es tu sitio. Si cambias de planes, libéralo para que otra persona pueda sentarse.'
-    : mine ? `Ya tienes la silla ${mine.seat}. Si reservas esta, dejarás la otra libre.` : 'Deja tu nombre y la silla queda a tu nombre para todos.';
-  $('fGo').textContent = mine && !mineHere ? `Cambiarme a la silla ${k}` : 'Reservar esta silla';
-  if (mine && !$('fName').value) $('fName').value = mine.name;
-  if (!mineHere) setTimeout(() => $('fName').focus({preventScroll: true}), 50);
+  if (!bookable()){ $('pText').textContent = 'Esta cena ya pasó.'; $('form').hidden = true; $('mineRow').hidden = true; return; }
+  if (!store || !store.canWrite){ $('pText').textContent = 'Puedes ver la mesa, pero tu acceso no permite elegir sitio. Pide a quien organiza que te invite.'; $('form').hidden = true; $('mineRow').hidden = true; return; }
+  $('pText').textContent = mineHere ? 'Esta es tu máscara. Si cambias de planes, deja tu sitio para que otra persona pueda sentarse.'
+    : mine ? `Ya tienes el sitio ${mine.seat}. Si eliges este, dejarás libre la máscara ${maskOf(mine.seat).n}.` : 'Deja tu nombre y esta máscara será tuya. La mesa entera lo verá.';
+  $('fGo').textContent = mine && !mineHere ? `Cambiarme a la ${maskOf(k).n}` : 'Quiero esta máscara';
+  if (!$('fName').value && mine) $('fName').value = mine.name;
+  if (myContact[eid]){ $('fEmail').value ||= myContact[eid].email || ''; $('fNote').value ||= myContact[eid].note || ''; }
 }
 function closePanel(){ $('panel').hidden = true; sel = null; paint(); }
 
@@ -466,65 +646,105 @@ fig.addEventListener('pointermove', e => {
 });
 fig.addEventListener('pointerleave', () => { hover = null; parT = 0; fig.classList.remove('pointing'); });
 fig.addEventListener('click', e => { if (!G || !G.table || e.target.closest('.tag')) return; const k = pick(e); if (k) openPanel(k); });
+$('guests').addEventListener('click', e => { const li = e.target.closest('li'); if (li){ openPanel(+li.dataset.k); $('mesa').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'center'}); } });
 $('pClose').onclick = closePanel;
+$('viewBtn').onclick = () => { overview = !overview; paint(); };
 $('orgLink').addEventListener('click', e => { if ($('org').hidden){ e.preventDefault(); toast('Organizar es solo para quien monta la cena.'); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('panel').hidden) closePanel(); });
+addEventListener('hashchange', () => { if (/^#e-/.test(location.hash)){ sel = null; overview = false; $('panel').hidden = true; route(); $('cena').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); } });
 
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const k = sel, name = $('fName').value.trim().slice(0, 40);
-  if (!k || !name) return;
-  if (assigned.get(k)){ toast('Alguien acaba de sentarse ahí. Elige otra.'); closePanel(); return; }
+  if (!k || !name || !ev) return;
+  if (assigned.get(k)){ toast('Alguien acaba de elegir esa máscara. Prueba otra.'); closePanel(); return; }
   $('fGo').disabled = true;
   try {
-    await store.claim(k, name, {email: $('fEmail').value.trim().slice(0, 80), note: $('fNote').value.trim().slice(0, 200)});
-    closePanel(); toast(`Silla ${k} reservada. Te esperamos, ${first(name)}.`);
-  } catch(err){ toast(err && err.code === 'invalid_argument' ? 'Tu acceso no permite reservar.' : 'No se pudo reservar. Prueba otra vez.'); }
+    await store.claim(eid, k, name, {email: $('fEmail').value.trim().slice(0, 80), note: $('fNote').value.trim().slice(0, 200)});
+    $('panel').hidden = true; sel = null; overview = false; paint();
+    toast(`La máscara ${maskOf(k).n} es tuya. Te esperamos, ${first(name)}.`);
+  } catch(err){ toast(err && err.code === 'invalid_argument' ? 'Tu acceso no permite elegir sitio.' : 'No se pudo guardar. Prueba otra vez.'); }
   $('fGo').disabled = false;
 });
-$('release').onclick = async () => { try { await store.remove(me); closePanel(); toast('Has liberado tu silla'); } catch(e){ toast('No se pudo liberar'); } };
-$('saveN').onclick = async () => {
-  const v = Math.round(+$('nseats').value), maxUsed = Math.max(0, ...docs.map(d => d.seat));
-  if (!(v >= 2 && v <= 30)) { $('nmsg').textContent = 'Entre 2 y 30 sillas.'; return; }
-  if (v < maxUsed) { $('nmsg').textContent = `La silla ${maxUsed} está ocupada: libérala antes de quitarla.`; return; }
-  try { await store.setSeats(v); $('nmsg').textContent = `Mesa para ${v}.`; } catch(e){ $('nmsg').textContent = 'No se pudo guardar.'; }
-};
+$('release').onclick = async () => { try { await store.release(eid); closePanel(); toast('Has dejado tu sitio'); } catch(e){ toast('No se pudo dejar el sitio'); } };
+$('eDate').min = todayStr();
+$('newEv').addEventListener('submit', async e => {
+  e.preventDefault();
+  const date = $('eDate').value, time = $('eTime').value || '21:00', city = $('eCity').value.trim().slice(0, 40), seats = Math.round(+$('eSeats').value), addr = $('eAddr').value.trim().slice(0, 140);
+  if (!date || !city || !(seats >= 2 && seats <= MAXS)){ toast('Revisa el día, la ciudad y las personas (de 2 a 16).'); return; }
+  const id = 'e' + Math.random().toString(36).slice(2, 9).replace(/[^a-z0-9]/g, 'x');
+  try {
+    await store.createEvent(id, {id, date, time, city, seats, createdAt: Date.now()}, addr);
+    $('newEv').reset(); $('eTime').value = '21:00'; $('eCity').value = city; $('eSeats').value = seats;
+    location.hash = 'e-' + id;
+    const link = inviteLink(id);
+    navigator.clipboard?.writeText(link).then(() => toast('Cena creada. Invitación copiada.'), () => toast('Cena creada. Copia la invitación en Tus cenas.'));
+  } catch(err){ toast('No se pudo crear la cena'); }
+});
 
-function clean(id, x){ return {id, seat: Math.round(+x.seat), name: String(x.name || 'Invitado').slice(0, 40), at: +x.at || 0}; }
-function onSeats(list, cached){
-  docs = list; const {m, lost} = resolve(); assigned = m; ready = true;
-  const mineLost = lost.find(d => d.id === me && d.seat <= N && m.get(d.seat)?.id !== me);
-  if (mineLost && !cached){ toast(`Alguien se sentó en la silla ${mineLost.seat} un instante antes. Elige otra.`); store.remove(me).catch(() => {}); }
-  paint();
+/* ---------- data ---------- */
+function onEvents(map){ events = map; eventsLoaded = true; route(); autoReveal(); }
+function onSeats(map, cached){ seatsAll = map; ready = true; recompute(cached); }
+function onContacts(map){ contactsAll = map; paintOrg(); }
+function onSecrets(map){ secrets = map; autoReveal(); paint(); }
+function autoReveal(){
+  if (!store || !store.isOwner) return;
+  const today = todayStr();
+  for (const e of events.values()){ const s = secrets.get(e.id); if (s && !e.address && e.date <= today) store.reveal(e.id, s).catch(() => {}); }
 }
-function onConfig(n){ n = Math.round(+n) || DEFAULT_SEATS; if (n !== N){ N = n; assigned = resolve().m; if (G) buildTable(); } }
+function cleanEvent(id, x){ return {id, date: String(x.date || ''), time: String(x.time || '21:00').slice(0, 5), city: String(x.city || 'Madrid').slice(0, 40), seats: Math.round(+x.seats) || 12, address: x.address ? String(x.address).slice(0, 140) : '', createdAt: +x.createdAt || 0}; }
 
 function localStore(){
-  const KEY = 'gula:v1'; let st;
-  const ex = [['ex-1',1,'Marta'],['ex-2',2,'Iñigo'],['ex-3',5,'Lucía'],['ex-4',8,'Pablo'],['ex-5',9,'Carmen'],['ex-6',12,'Teo']];
+  const KEY = 'gula:v2'; let st;
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
-  if (!st) st = {seats: DEFAULT_SEATS, docs: Object.fromEntries(ex.map(([id, seat, name], i) => [id, {seat, name, at: i}])), contacts: {}};
+  if (!st){
+    const d = new Date(); d.setDate(d.getDate() + 30); const date = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const ex = [['ex-1',1,'Marta'],['ex-2',2,'Iñigo'],['ex-3',5,'Lucía'],['ex-4',8,'Pablo'],['ex-5',9,'Carmen'],['ex-6',12,'Teo']];
+    st = {events: {demo01: {date, time: '21:00', city: 'Madrid', seats: 12, createdAt: 1}}, secrets: {demo01: 'Calle de Ejemplo 12, Madrid'},
+      seats: Object.fromEntries(ex.map(([id, seat, name], i) => [id, {demo01: {seat, name, at: i}}])), contacts: {}};
+  }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
-  const emit = () => { onConfig(st.seats); onSeats(Object.entries(st.docs).map(([id, x]) => clean(id, x)), false); contacts = Object.entries(st.contacts).map(([id, c]) => ({id, ...c})); paint(); };
+  const emit = () => {
+    onSecrets(new Map(Object.entries(st.secrets)));
+    onEvents(new Map(Object.entries(st.events).map(([id, x]) => [id, cleanEvent(id, x)])));
+    onSeats(new Map(Object.entries(st.seats)), false);
+    onContacts(new Map(Object.entries(st.contacts))); myContact = st.contacts[me] || {};
+  };
   setTimeout(emit, 0);
-  return { isOwner: true, canWrite: true,
-    claim: async (seat, name, c) => { st.docs[me] = {seat, name, at: Date.now()}; st.contacts[me] = c; save(); emit(); },
-    remove: async id => { delete st.docs[id]; delete st.contacts[id]; save(); emit(); },
-    setSeats: async n => { st.seats = n; save(); emit(); } };
+  return { local: true, isOwner: true, canWrite: true,
+    claim: async (e, seat, name, c) => { st.seats[me] = {...(st.seats[me] || {}), [e]: {seat, name, at: Date.now()}}; st.contacts[me] = {...(st.contacts[me] || {}), [e]: c}; save(); emit(); },
+    release: async e => { if (st.seats[me]) delete st.seats[me][e]; save(); emit(); },
+    removeGuest: async (uid, e) => { if (st.seats[uid]) delete st.seats[uid][e]; if (st.contacts[uid]) delete st.contacts[uid][e]; save(); emit(); },
+    createEvent: async (id, data, addr) => { st.events[id] = data; if (addr) st.secrets[id] = addr; save(); emit(); },
+    deleteEvent: async id => { delete st.events[id]; delete st.secrets[id]; save(); emit(); },
+    reveal: async (id, addr) => { st.events[id] = {...st.events[id], address: addr}; save(); emit(); } };
 }
 
 async function dbStore(db, user){
   const isOwner = (await user?.isOwner()) ?? false;
   const can = await user?.can?.('data.write');
+  const without = (obj, key) => { const o = {...(obj || {})}; delete o[key]; return o; };
+  const putOrDrop = (path, obj) => Object.keys(obj).length ? db.doc(path).set(obj) : db.doc(path).delete();
   const s = { isOwner, canWrite: !!me && can !== false,
-    claim: async (seat, name, c) => { await db.doc('seats/' + me).set({seat, name, at: Date.now()}); await db.doc('contact/' + me).set({...c, at: Date.now()}).catch(() => {}); },
-    remove: async id => { await db.doc('seats/' + id).delete(); await db.doc('contact/' + id).delete().catch(() => {}); },
-    setSeats: async n => db.doc('config/event').set({seats: n}) };
-  const timer = setTimeout(() => { if (!ready) $('count').textContent = 'No se pudo cargar la mesa'; }, 10000);
-  db.doc('config/event').onSnapshot(snap => { if (snap.exists) onConfig(snap.data().seats); }, () => {});
-  db.collection('seats').onSnapshot(q => { clearTimeout(timer); onSeats(q.docs.map(d => clean(d.id, d.data())), q.metadata.fromCache); },
-    () => { clearTimeout(timer); $('count').textContent = 'No se pudo cargar la mesa'; });
-  if (isOwner) db.collection('contact').onSnapshot(q => { contacts = q.docs.map(d => ({id: d.id, ...d.data()})); paintOrg(); }, () => {});
+    claim: async (e, seat, name, c) => {
+      await db.doc('seats/' + me).set({...(seatsAll.get(me) || {}), [e]: {seat, name, at: Date.now()}});
+      await db.doc('contact/' + me).set({...myContact, [e]: c}).catch(() => {});
+    },
+    release: async e => { await putOrDrop('seats/' + me, without(seatsAll.get(me), e)); await putOrDrop('contact/' + me, without(myContact, e)).catch(() => {}); },
+    removeGuest: async (uid, e) => { await putOrDrop('seats/' + uid, without(seatsAll.get(uid), e)); await putOrDrop('contact/' + uid, without(contactsAll.get(uid), e)).catch(() => {}); },
+    createEvent: async (id, data, addr) => { await db.doc('events/' + id).set(data); if (addr) await db.doc('secret/' + id).set({address: addr}); },
+    deleteEvent: async id => { await db.doc('events/' + id).delete(); await db.doc('secret/' + id).delete().catch(() => {}); },
+    reveal: async (id, addr) => db.doc('events/' + id).update({address: addr}) };
+  store = s;
+  const timer = setTimeout(() => { if (!eventsLoaded){ $('h1b').textContent = 'No se pudo cargar la invitación. Recarga la página.'; } }, 10000);
+  db.collection('events').onSnapshot(q => { clearTimeout(timer); onEvents(new Map(q.docs.map(d => [d.id, cleanEvent(d.id, d.data())]))); },
+    () => { clearTimeout(timer); $('h1b').textContent = 'No se pudo cargar la invitación.'; });
+  db.collection('seats').onSnapshot(q => onSeats(new Map(q.docs.map(d => [d.id, d.data()])), q.metadata.fromCache), () => {});
+  if (me) db.doc('contact/' + me).onSnapshot(sn => { myContact = sn.exists ? {...sn.data()} : {}; }, () => {});
+  if (isOwner){
+    db.collection('contact').onSnapshot(q => onContacts(new Map(q.docs.map(d => [d.id, d.data()]))), () => {});
+    db.collection('secret').onSnapshot(q => onSecrets(new Map(q.docs.map(d => [d.id, String(d.data().address || '')]))), () => {});
+  }
   return s;
 }
 
@@ -535,7 +755,7 @@ try {
   setTimeout(() => $('loading').classList.add('done'), 250);
   document.fonts?.load('96px "Instrument Serif"').then(() => { seatObjs.forEach(o => o.name = undefined); paint(true); }).catch(() => {});
 } catch(err){
-  $('loading').textContent = 'Tu navegador no puede mostrar la mesa en 3D. Puedes reservar desde la lista de abajo.';
+  $('loading').textContent = 'Tu navegador no puede mostrar la mesa en 3D. Puedes elegir sitio desde la lista de abajo.';
   console.error(err);
 }
 
@@ -545,14 +765,13 @@ try {
   if (db){
     const user = await use('user').catch(() => null);
     me = user ? await user.id().catch(() => null) : null;
-    store = await dbStore(db, user);
-    $('mode').textContent = 'Gula · Madrid · las reservas se ven en directo para todos los invitados';
+    await dbStore(db, user);
+    $('mode').textContent = 'Gula · los sitios se ven en directo para todos los invitados';
   } else {
     me = 'local-me'; store = localStore();
-    $('mode').textContent = 'Modo local: reservas guardadas solo en este navegador, con seis invitados de ejemplo.';
+    $('mode').textContent = 'Modo local: todo se guarda solo en este navegador, con una cena y seis invitados de ejemplo.';
   }
+  paint();
 })();
-
-$('guests').addEventListener('click', e => { const li = e.target.closest('li'); if (li) openPanel(+li.querySelector('.n').textContent); });
 }
 </script>
