@@ -126,7 +126,13 @@ td.x{white-space:nowrap}
 footer{color:var(--mute);font-size:13px}
 .stage{position:relative}
 .side{margin-top:clamp(28px,4vw,56px)}
+.facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.facts div{border-top:1px solid var(--ink);padding:12px 0}
+.facts dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:4px 0 0;font:400 28px/1.15 "Instrument Serif",serif}
+.facts dd.sub{margin-top:4px;font:14px/1.45 "Inter Tight",sans-serif;color:var(--mute)}
 .side input,.side textarea{background:#fff}
+@media(max-width:600px){.facts{grid-template-columns:1fr}}
 @media(min-width:1100px){
 .side .panel{position:absolute;top:clamp(0px,2vw,24px);right:0;bottom:auto;width:clamp(280px,24vw,340px);background:var(--bg);border:0;border-top:1px solid var(--ink);border-radius:0;box-shadow:none;padding:18px 0 4px}
 .side .panel .close{top:10px;right:-8px}
@@ -134,14 +140,12 @@ footer{color:var(--mute);font-size:13px}
 }
 @media(min-width:1360px){
 body[data-view="event"] .stage{max-width:none}
-.side.cards{position:absolute;top:clamp(0px,2vw,24px);right:0;margin:0;width:clamp(240px,18vw,320px);display:block;border-bottom:0;z-index:4}
-.side .card,.side .card:first-child,.side .card:last-child{min-height:0;border-left:0;padding:14px 0 12px;gap:6px;border-top:1px solid var(--edge)}
-.side .card:first-child{border-top:0}
-.side .card h3{font-size:28px}
-.side .card .rows{margin-top:4px}
+.side{position:absolute;top:clamp(0px,2vw,24px);right:0;margin:0;width:clamp(240px,18vw,320px);z-index:4}
+.facts{grid-template-columns:1fr}
+.facts div{border-top-color:var(--edge);padding:14px 0 16px}
+.facts div:first-child{border-top-color:var(--ink)}
 .side .panel{top:0}
-.side:has(.panel:not([hidden])) .card{display:none}
-.side:has(.panel:not([hidden])){border-top-color:transparent}
+.side:has(.panel:not([hidden])) .facts{display:none}
 }
 @media(max-width:860px){.cards{grid-template-columns:1fr}.card,.card:first-child,.card:last-child{min-height:0;border-left:0;padding:24px 0;border-top:1px solid var(--edge)}.card:first-child{border-top:0}.orggrid{grid-template-columns:1fr}}
 @media(max-width:600px){.panel{right:16px;left:16px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top.small .logo span{font-size:24px}.top nav.l{visibility:hidden;height:0;overflow:hidden}#orgLink{display:none}.logo img{height:48px}.topspace{height:76px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
@@ -171,25 +175,12 @@ body[data-view="event"] .stage{max-width:none}
     </div>
     <div class="under"><p class="hint" id="hint">Toca una silla para elegir tu sitio</p><button class="mini" id="viewBtn" type="button" hidden>Ver la mesa entera</button></div>
     </div>
-    <aside class="cards side" id="invitacion" data-v="event" aria-label="La cena">
-    <article class="card">
-      <div class="meta"><i>I</i>El día</div>
-      <h3 id="cDate">Por convocar</h3>
-      <p id="cDateP">Cena larga, sin prisa.</p>
-      <div class="rows"><div>Hora<span id="cTime">—</span></div><div>Falta<span id="cLeft">—</span></div></div>
-    </article>
-    <article class="card">
-      <div class="meta"><i>II</i>El sitio</div>
-      <h3 id="cCity">—</h3>
-      <p id="cPlaceP">La dirección exacta se desvela el mismo día de la cena.</p>
-      <div class="rows"><div>Dirección<span id="cAddr">el día de la cena</span></div></div>
-    </article>
-    <article class="card">
-      <div class="meta"><i>III</i>La mesa</div>
-      <h3 id="count">—</h3>
-      <p>Elige tu silla.</p>
-      <div class="rows"><div>Plazas<span id="seatsTotal">—</span></div></div>
-    </article>
+    <aside class="side" id="invitacion" data-v="event" aria-label="La cena">
+    <dl class="facts">
+      <div><dt>Cuándo</dt><dd id="iWhen">—</dd></div>
+      <div><dt>Dónde</dt><dd id="iWhere">—</dd><dd class="sub" id="iWhereSub"></dd></div>
+      <div><dt>Cuántos</dt><dd id="iHow">—</dd><dd class="sub" id="iHowSub"></dd></div>
+    </dl>
     <div class="panel" id="panel" hidden role="region" aria-labelledby="pTitle">
       <button class="close" id="pClose" type="button" aria-label="Cerrar">×</button>
       <h2 id="pTitle">Sitio</h2>
@@ -328,7 +319,6 @@ function rnd(seed){ let s = seed; return () => (s = s*16807 % 2147483647) / 2147
 function todayStr(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 function parseDay(s){ const [y,m,d] = String(s).split('-').map(Number); return new Date(y, (m||1) - 1, d||1); }
 function fmtDay(s){ const t = parseDay(s).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'}); return t.charAt(0).toUpperCase() + t.slice(1); }
-function daysLeft(s){ return Math.round((parseDay(s) - parseDay(todayStr()))/864e5); }
 
 /* ---------- 3D scene: a white scale model photographed in a studio ---------- */
 function tex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
@@ -639,16 +629,12 @@ function paint(rebuilt){
   else if (missing){ $('h1a').textContent = 'Esta invitación ya no existe.'; $('h1b').textContent = 'Puede que la cena se haya cancelado. Pide un enlace nuevo a quien organiza.'; }
   else if (!ev){ $('h1a').textContent = 'Todavía no hay mesa.'; $('h1b').textContent = 'Todavía no hay ninguna convocada. Cuando la haya, la mesa estará aquí.'; }
   else { $('h1a').textContent = `Una cena para ${NUM[N] || N} en ${city}.`; $('h1b').textContent = bookable() ? 'La dirección exacta, el mismo día. Elige tu silla.' : 'Esta cena ya se celebró.'; }
-  $('cDate').textContent = ev ? fmtDay(ev.date) : 'Por convocar';
-  $('cTime').textContent = ev ? ev.time : '—';
-  const dl = ev ? daysLeft(ev.date) : null;
-  $('cLeft').textContent = dl == null ? '—' : dl > 1 ? `${dl} días` : dl === 1 ? 'mañana' : dl === 0 ? 'es hoy' : 'ya pasó';
-  $('cCity').textContent = ev ? city : '—';
   const sec = eid ? secrets.get(eid) : null;
-  $('cPlaceP').textContent = ev && ev.address ? 'Ya es el día: esta es la dirección.' : store && store.isOwner && sec ? `Solo tú la ves hasta ese día: ${sec}` : 'La dirección exacta se desvela el mismo día de la cena.';
-  $('cAddr').textContent = ev && ev.address ? ev.address : ev ? fmtDay(ev.date).toLowerCase() : 'el día de la cena';
-  $('count').textContent = !ev ? '—' : !ready ? 'Poniendo la mesa…' : free ? `${free} de ${N} sitios libres` : 'Mesa completa';
-  $('seatsTotal').textContent = ev ? N : '—';
+  $('iWhen').textContent = ev ? `${fmtDay(ev.date)}, ${ev.time}` : 'Por convocar';
+  $('iWhere').textContent = ev ? (ev.address || city) : '—';
+  $('iWhereSub').textContent = !ev ? '' : ev.address ? city : store && store.isOwner && sec ? `Dirección, solo para ti hasta ese día: ${sec}` : 'La dirección exacta, el mismo día.';
+  $('iHow').textContent = ev ? `${N} personas` : '—';
+  $('iHowSub').textContent = !ev || !ready ? '' : free ? `${free} ${free === 1 ? 'sitio libre' : 'sitios libres'}` : 'Mesa completa';
   $('hint').textContent = view === 'landing' ? '' : !ev ? (missing ? 'Invitación no encontrada' : 'Aún no hay cena convocada') : mine && mine.status === 'no' ? 'Esta vez no ha podido ser. Habla con quien organiza.' : mineOk ? (mine.status === 'wait' ? `Tu solicitud para el sitio ${mine.seat} está en espera.` : `Tu sitio es el ${mine.seat}.`) : !bookable() ? 'Esta cena ya pasó' : free ? 'Toca una silla para elegir tu sitio' : 'No quedan sitios libres';
   $('viewBtn').hidden = !mineOk; $('viewBtn').textContent = overview ? 'Volver a mi sitio' : 'Ver la mesa entera';
   const ol = $('guests'); ol.textContent = '';
