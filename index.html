@@ -178,6 +178,9 @@ body.revealed .top nav a.near{opacity:1;pointer-events:auto;transform:none}
 .ghead h3{margin:0}
 .filt{display:flex;gap:8px;align-items:center;margin:0;font-size:14px;color:var(--mute)}
 .filt select,.tbl select,td select{font:inherit;font-size:14px;border:1px solid var(--edge);border-radius:8px;padding:6px 8px;background:#fff;color:var(--ink);max-width:260px}
+.evform{max-width:640px;border-top:2px solid var(--ink);padding-top:14px;margin:18px 0 10px}
+.ev .h b{cursor:pointer}
+.twarn{margin:0;font-size:13px;color:var(--ink)}
 .tbls{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .tbl{border-top:2px solid var(--ink);padding:12px 0;display:grid;gap:8px}
 .trow{display:grid;grid-template-columns:minmax(0,1fr) auto 64px auto;gap:8px;align-items:center}
@@ -321,8 +324,9 @@ body[data-view="landing"] .stage{max-width:none}
   <h2>Organizar</h2>
   <p class="sample" id="orgNo">Esta parte es solo para quien monta las gulas. Si te han invitado, abre el enlace que te enviaron.</p>
   <div id="orgBody" hidden>
-  <div class="orggrid">
-    <form id="newEv">
+  <div class="ghead"><h3>Tus gulas</h3><button class="mini" id="newBtn" type="button">+ Nueva gula</button></div>
+  <div id="evList"></div>
+    <form id="newEv" class="evform" hidden>
       <h3 id="evFormT">Nueva gula</h3>
       <div class="f2"><div><label for="eCity">Ciudad</label><input id="eCity" value="Madrid" maxlength="40" required></div><div><label for="eLimit">Límite de personas</label><input id="eLimit" type="number" min="2" max="999" placeholder="Sin límite"></div></div>
       <fieldset class="opts"><legend>Fechas posibles</legend><div id="eDates"></div><button class="mini" type="button" id="eAddDate">+ Otra fecha</button></fieldset>
@@ -333,11 +337,6 @@ body[data-view="landing"] .stage{max-width:none}
       <div class="row"><button class="btn" type="submit" id="evGo">Crear gula</button><button class="btn ghost" type="button" id="evCancel" hidden>Cancelar</button></div>
       <p class="sample">Sin límite, se apunta todo el que quiera y tú decides dónde cortar. Con más de una fecha, cada comensal marca las que le van.</p>
     </form>
-    <div>
-      <h3>Tus gulas</h3>
-      <div id="evList"></div>
-    </div>
-  </div>
   <div id="gBox">
     <div class="ghead"><h3 id="gTitle">Mesas</h3><button class="mini" id="addTbl" type="button">+ Añadir mesa</button></div>
     <div class="tbls" id="tblList"></div>
@@ -753,11 +752,12 @@ function paintOrg(){
   if (!own) return;
   const list = $('evList'); list.textContent = '';
   const evs = [...events.values()].sort((a, b) => lastDate(a) < lastDate(b) ? 1 : -1);
-  if (!evs.length) list.append(el('p', 'sample', 'Aún no has creado ninguna gula. Rellena el formulario y te daremos el enlace para compartir.'));
+  if (!evs.length){ list.append(el('p', 'sample', 'Aún no has creado ninguna gula. Crea la primera y te daremos el enlace para compartir.')); if (!editing) $('newEv').hidden = false; }
   evs.forEach(e => {
     const rs = regsOf(e.id), ids = new Set(rs.map(r => r.id)), seated = Object.entries(e.assign).filter(([uid, a]) => ids.has(uid) && e.tables[a.t]).length, nt = Object.keys(e.tables).length;
     const box = el('div', 'ev' + (e.id === orgSel ? ' cur' : '')), h = el('div', 'h');
-    h.append(el('b', '', `${e.city} · ${e.dates.length > 1 ? e.dates.map(x => fmtShort(x.d)).join(', ') : e.dates[0] ? fmtDay(e.dates[0].d) : 'sin fecha'}`),
+    const tb = el('b', '', `${e.city} · ${e.dates.length > 1 ? e.dates.map(x => fmtShort(x.d)).join(', ') : e.dates[0] ? fmtDay(e.dates[0].d) : 'sin fecha'}`); tb.onclick = () => { if (orgSel !== e.id){ orgSel = e.id; route(); } };
+    h.append(tb,
       el('span', '', `${rs.length}${e.limit ? ' de ' + e.limit : ''} ${rs.length === 1 && !e.limit ? 'apuntado' : 'apuntados'} · ${nt} ${nt === 1 ? 'mesa' : 'mesas'} · ${seated} con mesa` + (e.visible ? '' : ' · ocultos entre sí')));
     const link = document.createElement('input'); link.readOnly = true; link.value = inviteLink(e.id); link.setAttribute('aria-label', 'Enlace para apuntarse'); link.onfocus = () => link.select();
     const acts = el('div', 'acts');
@@ -772,7 +772,7 @@ function paintOrg(){
   });
   $('gBox').hidden = !ev;
   if (!ev) return;
-  $('gTitle').textContent = `Mesas · ${ev.city}`;
+  $('gTitle').textContent = `Mesas · ${ev.city}, ${ev.dates.map(x => fmtShort(x.d)).join(' y ') || 'sin fecha'}`;
   const sec = secrets.get(eid) || {}, names = new Map(regs.map(r => [r.id, r.name])), tl = $('tblList'); tl.textContent = '';
   const tids = Object.keys(ev.tables).sort((a, b) => (ev.tables[a].d + ev.tables[a].name).localeCompare(ev.tables[b].d + ev.tables[b].name, 'es', {numeric: true}));
   if (!tids.length) tl.append(el('p', 'sample', 'Todavía no hay mesas. Añade una por cada cena que quieras montar y luego reparte a los inscritos.'));
@@ -780,8 +780,8 @@ function paintOrg(){
     const t = ev.tables[tid], occ = seatsIn(ev, tid, regs), box = el('div', 'tbl');
     const nm = document.createElement('input'); nm.value = t.name; nm.maxLength = 40; nm.setAttribute('aria-label', 'Nombre de la mesa'); nm.className = 'tname';
     const ds = document.createElement('select'); ds.setAttribute('aria-label', 'Fecha');
-    const opts = ev.dates.some(x => x.d === t.d && x.t === t.t) ? ev.dates : [{d: t.d, t: t.t}, ...ev.dates];
-    opts.forEach(x => { const o = new Option(`${fmtShort(x.d)} · ${x.t}`, `${x.d}|${x.t}`); if (x.d === t.d && x.t === t.t) o.selected = true; ds.append(o); });
+    const inG = ev.dates.some(x => x.d === t.d && x.t === t.t), opts = inG ? ev.dates : [{d: t.d, t: t.t, old: true}, ...ev.dates];
+    opts.forEach(x => { const o = new Option(`${fmtShort(x.d)} · ${x.t}${x.old ? ' (ya no es de la gula)' : ''}`, `${x.d}|${x.t}`); if (x.d === t.d && x.t === t.t) o.selected = true; ds.append(o); });
     const st = document.createElement('input'); st.type = 'number'; st.min = 2; st.max = MAXS; st.value = t.seats; st.setAttribute('aria-label', 'Plazas'); st.className = 'tseats';
     const ad = document.createElement('input'); ad.maxLength = 140; ad.value = sec[tid] || t.address || ''; ad.placeholder = 'Dirección (nadie la ve hasta ese día)'; ad.setAttribute('aria-label', 'Dirección');
     const who = [...occ.entries()].sort((a, b) => a[0] - b[0]).map(([s, uid]) => `${s}. ${names.get(uid)}`).join(' · ');
@@ -796,7 +796,7 @@ function paintOrg(){
     let armed = false;
     const del = btn('Borrar mesa', () => { if (!armed){ armed = true; del.textContent = '¿Seguro?'; return; } act(del, async () => { await store.deleteTable(eid, tid); toast('Mesa borrada'); }); });
     acts.append(save, del);
-    box.append(row, ad, el('p', 'twho', who || 'Nadie sentado todavía.'), acts); tl.append(box); fancy(ds, 'sm');
+    box.append(row, ad, el('p', 'twho', who || 'Nadie sentado todavía.'), acts); if (!inG) box.insertBefore(el('p', 'twarn', 'Su fecha ya no está entre las de la gula. Elige otra y guarda.'), ad); tl.append(box); fancy(ds, 'sm');
   });
   const f = $('rFilter'), keep = rFilter; f.textContent = '';
   f.append(new Option('Todas', ''));
@@ -983,21 +983,23 @@ function dateRow(d = '', t = '21:00'){
 $('eAddDate').onclick = () => dateRow();
 let editing = null;
 function startEdit(e){
+  if (orgSel !== e.id){ orgSel = e.id; route(); }
   editing = e.id;
   $('evFormT').textContent = `Editar · ${e.city}`;
   $('eCity').value = e.city; $('eLimit').value = e.limit || ''; $('eVisible').checked = e.visible;
   $('eDates').textContent = ''; (e.dates.length ? e.dates : [{d: '', t: '21:00'}]).forEach(x => dateRow(x.d, x.t));
   document.querySelectorAll('#newEv [data-f]').forEach(c => c.checked = !!e.fields[c.dataset.f]);
   $('evGo').textContent = 'Actualizar gula'; $('evCancel').hidden = false;
-  $('newEv').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'});
+  $('newEv').hidden = false; $('newEv').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'});
 }
 function endEdit(){
   editing = null; const city = $('eCity').value;
   $('newEv').reset(); $('eCity').value = city || 'Madrid';
   $('eDates').textContent = ''; dateRow();
   document.querySelectorAll('#newEv [data-f]').forEach(c => c.checked = DEF_F.includes(c.dataset.f));
-  $('evFormT').textContent = 'Nueva gula'; $('evGo').textContent = 'Crear gula'; $('evCancel').hidden = true;
+  $('evFormT').textContent = 'Nueva gula'; $('evGo').textContent = 'Crear gula'; $('evCancel').hidden = false; $('newEv').hidden = true;
 }
+$('newBtn').onclick = () => { endEdit(); $('newEv').hidden = false; $('eCity').focus(); };
 endEdit();
 $('evCancel').onclick = endEdit;
 $('newEv').addEventListener('submit', async e => {
