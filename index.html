@@ -160,9 +160,15 @@ body[data-view="landing"] #hero{padding-block:0}
 .steps{list-style:none;margin:6px auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,40px);min-height:96px;text-align:center}
 .steps li{opacity:0;transform:translateX(-18px);transition:opacity .7s,transform .7s}
 .steps li.on{opacity:1;transform:none}
+body[data-view="landing"] .top nav.l{justify-content:flex-end;padding-right:clamp(10px,1.6vw,24px)}
 body[data-view="landing"] .top nav.r{justify-content:flex-start;padding-left:clamp(10px,1.6vw,24px)}
-body[data-view="landing"] #orgLink{color:#fff;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .7s,transform .7s,border-color .3s}
-body[data-view="landing"].revealed #orgLink{opacity:1;pointer-events:auto;transform:none}
+body[data-view="landing"] #orgLink{display:none}
+.top nav a.near{color:#b4b4b2;font-size:19px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .7s,transform .7s,border-color .3s}
+body.revealed .top nav a.near{opacity:1;pointer-events:auto;transform:none}
+.join{position:fixed;z-index:21;top:96px;left:var(--seam,50%);transform:translateX(-50%);width:min(420px,calc(100vw - 32px));display:flex;gap:8px;background:var(--panel);border:1px solid var(--edge);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.join input{border:0;background:none;padding:8px 0;font-size:15px}
+.join input:focus{outline:none}
+.join .btn{min-height:38px;padding:8px 16px;font-size:14px}
 .steps h3{font:400 28px/1.1 "Instrument Serif",serif;margin:0}
 .steps p{margin:6px 0 0;font-size:15px;color:var(--mute)}
 .steps .addr{font:italic 400 30px/1.15 "Instrument Serif",serif;filter:blur(calc(var(--rev,1)*7px))}
@@ -177,7 +183,7 @@ body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 
 body[data-view="landing"] .stage{max-width:none}
 }
 @media(max-width:860px){.cards{grid-template-columns:1fr}.card,.card:first-child,.card:last-child{min-height:0;border-left:0;padding:24px 0;border-top:1px solid var(--edge)}.card:first-child{border-top:0}.orggrid{grid-template-columns:1fr}}
-@media(max-width:600px){.panel{right:16px;left:16px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top nav.l{visibility:hidden;height:0;overflow:hidden}#orgLink{display:none}body[data-view="landing"] #orgLink{display:inline-block}.logo img{height:48px}.topspace{height:76px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(max-width:600px){.panel{right:16px;left:16px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top nav.l{visibility:hidden;height:0;overflow:hidden}#orgLink{display:none}body[data-view="landing"] .top nav.l{visibility:visible;height:auto;overflow:visible}.top nav a.near{font-size:15px}.join{top:80px}.logo img{height:48px}.topspace{height:76px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -186,9 +192,10 @@ body[data-view="landing"] .stage{max-width:none}
   <nav class="l" aria-label="Secciones">
     <a data-v="event" data-go="cena" href="#cena">La cena</a><a data-v="event" data-go="mesa" href="#mesa">La mesa</a><a data-v="event" data-go="invitados" href="#invitados">Invitados</a>
     <a data-v="org" href="#">Inicio</a>
+    <a data-v="landing" class="near" id="orgL" href="#org">Organizar</a>
   </nav>
   <a class="logo" href="#" aria-label="Gula, inicio"><span aria-hidden="true">GU</span><img src="logo.png" alt="" width="94" height="64"><span aria-hidden="true">LA</span></a>
-  <nav class="r" aria-label="Más"><a data-v="event" data-go="invitacion" href="#invitacion">Invitación</a><a class="quiet" id="orgLink" href="#org">Organizar</a></nav>
+  <nav class="r" aria-label="Más"><a data-v="landing" class="near" id="joinL" href="#">Me han invitado</a><a data-v="event" data-go="invitacion" href="#invitacion">Invitación</a><a class="quiet" id="orgLink" href="#org">Organizar</a></nav>
 </div>
 
 <div class="curtain" id="curtain" data-v="landing" aria-hidden="false">
@@ -291,6 +298,7 @@ body[data-view="landing"] .stage{max-width:none}
 </div></section>
 
 
+<form class="join" id="joinF" data-v="landing" hidden><input id="joinI" placeholder="Pega aquí el enlace de tu invitación" aria-label="Enlace de tu invitación" autocomplete="off"><button class="btn" type="submit">Abrir</button></form>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -674,7 +682,7 @@ function paint(rebuilt){
 function inviteLink(id){ return (store && store.local ? location.href.split('#')[0] : ART_URL) + '#e-' + id; }
 function btn(label, fn, cls = 'mini'){ const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.onclick = fn; return b; }
 function paintOrg(){
-  const own = !!(store && store.isOwner); $('orgNo').hidden = own; $('orgBody').hidden = !own; $('orgLink').hidden = store && !own;
+  const own = !!(store && store.isOwner); $('orgNo').hidden = own; $('orgBody').hidden = !own; $('orgLink').hidden = store && !own; $('orgL').hidden = $('orgLink').hidden;
   if (!own) return;
   const list = $('evList'); list.textContent = '';
   const evs = [...events.values()].sort((a, b) => a.date < b.date ? 1 : -1);
@@ -761,12 +769,15 @@ function storyP(){
   sp = span > 0 ? clamp01(-r.top/span) : 0;
   const cp = Math.min(.7, clamp01(scrollY/(innerHeight*.8))), co = 0, c = $('curtain');
   c.style.setProperty('--cp', cp.toFixed(3)); c.style.setProperty('--co', co.toFixed(3)); c.style.setProperty('--lead', (cp < .5 ? Math.sin(Math.PI*cp) : 1 - (cp - .5)*1.2).toFixed(3)); c.classList.toggle('gone', co >= 1);
-  document.body.classList.toggle('revealed', sp > .9);
+  document.body.classList.toggle('revealed', sp > .9); if (sp <= .9) $('joinF').hidden = true;
   const on = sp < .2 ? -1 : sp < .45 ? 0 : sp < .76 ? 1 : 2;
   [...$('steps').children].forEach((li, i) => li.classList.toggle('on', i <= on));
   $('steps').style.setProperty('--rev', (1 - clamp01((sp - .78)/.17)).toFixed(3));
 }
-function seam(){ const r = document.querySelector('.logo img').getBoundingClientRect(); if (r.width) $('curtain').style.setProperty('--seam', `${r.left + r.width/2}px`); }
+function seam(){ const r = document.querySelector('.logo img').getBoundingClientRect(); if (r.width){ $('curtain').style.setProperty('--seam', `${r.left + r.width/2}px`); $('joinF').style.setProperty('--seam', `${r.left + r.width/2}px`); } }
+$('joinL').addEventListener('click', e => { e.preventDefault(); const f = $('joinF'); f.hidden = !f.hidden; if (!f.hidden) $('joinI').focus(); });
+$('joinF').addEventListener('submit', e => { e.preventDefault(); const m = $('joinI').value.match(/#?e-([a-z0-9]{4,16})/i);
+  if (!m){ toast('Ese enlace no parece una invitación'); return; } $('joinF').hidden = true; $('joinI').value = ''; location.hash = 'e-' + m[1].toLowerCase(); });
 addEventListener('scroll', storyP, {passive: true}); addEventListener('resize', () => { storyP(); seam(); }); storyP(); seam();
 document.querySelector('.logo img').addEventListener('load', seam); document.fonts?.ready.then(seam);
 
