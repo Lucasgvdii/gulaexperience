@@ -98,6 +98,17 @@ textarea{resize:vertical;min-height:44px}
 .org{min-height:60vh}
 .orggrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;margin-bottom:36px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset.opts{border:0;padding:0;margin:16px 0 0;min-width:0}
+fieldset.opts legend{font-size:14px;padding:0;margin-bottom:2px}
+.chk{display:flex;gap:10px;align-items:center;margin:7px 0;font-size:15px;cursor:pointer}
+.chk input{width:18px;height:18px;margin:0;padding:0;accent-color:#1a1a1a;flex:none}
+.chks{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.socials .fld:empty,.socials .fld[hidden]{display:none}
+.tag.wait{border-style:dashed;color:#5a5a58}
+.guests .wait .who{color:var(--mute);font-style:italic}
+td .mini + .mini{margin-left:6px}
+td.st{white-space:nowrap;color:var(--mute)}
+td.soc{font-size:13px;color:var(--mute);max-width:220px}
 .ev{border-top:1px solid var(--edge);padding:14px 0;display:grid;gap:8px}
 .ev.cur{border-top:2px solid var(--ink)}
 .ev .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
@@ -196,13 +207,27 @@ footer{color:var(--mute);font-size:13px}
   <div id="orgBody" hidden>
   <div class="orggrid">
     <form id="newEv">
-      <h3>Nueva cena</h3>
+      <h3 id="evFormT">Nueva cena</h3>
       <div class="f2"><div><label for="eDate">Día</label><input id="eDate" type="date" required></div><div><label for="eTime">Hora</label><input id="eTime" type="time" value="21:00" required></div></div>
       <div class="f2"><div><label for="eCity">Ciudad</label><input id="eCity" value="Madrid" maxlength="40" required></div><div><label for="eSeats">Personas</label><input id="eSeats" type="number" min="2" max="16" value="12" required></div></div>
       <label for="eAddr">Dirección exacta (nadie la ve hasta ese día)</label>
       <input id="eAddr" maxlength="140" placeholder="Restaurante, calle y número">
-      <div class="row"><button class="btn" type="submit">Crear cena e invitación</button></div>
-      <p class="sample">De 2 a 16 personas.</p>
+      <fieldset class="opts"><legend>Invitados</legend>
+        <label class="chk"><input type="checkbox" id="eVisible" checked> Se ven entre sí</label>
+        <label class="chk"><input type="checkbox" id="eApproval"> Apruebo yo a cada uno (lista de espera)</label>
+      </fieldset>
+      <fieldset class="opts"><legend>Qué les pido, además del nombre</legend>
+        <div class="chks">
+          <label class="chk"><input type="checkbox" data-f="email" checked> Email</label>
+          <label class="chk"><input type="checkbox" data-f="note" checked> Notas</label>
+          <label class="chk"><input type="checkbox" data-f="instagram"> Instagram</label>
+          <label class="chk"><input type="checkbox" data-f="x"> X / Twitter</label>
+          <label class="chk"><input type="checkbox" data-f="linkedin"> LinkedIn</label>
+          <label class="chk"><input type="checkbox" data-f="github"> GitHub</label>
+        </div>
+      </fieldset>
+      <div class="row"><button class="btn" type="submit" id="evGo">Crear cena e invitación</button><button class="btn ghost" type="button" id="evCancel" hidden>Cancelar</button></div>
+      <p class="sample">De 2 a 16 personas. Todo se puede cambiar después.</p>
     </form>
     <div>
       <h3>Tus cenas</h3>
@@ -210,7 +235,7 @@ footer{color:var(--mute);font-size:13px}
     </div>
   </div>
   <h3 id="gTitle">Invitados</h3>
-  <div class="scroll"><table><thead><tr><th>Sitio</th><th>Nombre</th><th>Email</th><th>Notas</th><th></th></tr></thead><tbody id="orgRows"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Sitio</th><th>Nombre</th><th>Estado</th><th>Email</th><th>Notas</th><th>Redes</th><th></th></tr></thead><tbody id="orgRows"></tbody></table></div>
   </div>
 </div></section>
 
@@ -223,10 +248,16 @@ footer{color:var(--mute);font-size:13px}
   <form id="form" autocomplete="on">
     <label for="fName">Tu nombre</label>
     <input id="fName" name="name" maxlength="40" required>
-    <label for="fEmail">Email (solo lo ve quien organiza)</label>
-    <input id="fEmail" name="email" type="email" maxlength="80">
-    <label for="fNote">Alergias o algo que debamos saber</label>
-    <textarea id="fNote" name="note" maxlength="200" rows="2"></textarea>
+    <div class="fld" data-f="email"><label for="fEmail">Email (solo lo ve quien organiza)</label>
+    <input id="fEmail" name="email" type="email" maxlength="80"></div>
+    <div class="fld" data-f="note"><label for="fNote">Alergias o algo que debamos saber</label>
+    <textarea id="fNote" name="note" maxlength="200" rows="2"></textarea></div>
+    <div class="f2 socials">
+      <div class="fld" data-f="instagram"><label for="fIg">Instagram</label><input id="fIg" maxlength="80" placeholder="@usuario"></div>
+      <div class="fld" data-f="x"><label for="fX">X / Twitter</label><input id="fX" maxlength="80" placeholder="@usuario"></div>
+      <div class="fld" data-f="linkedin"><label for="fLi">LinkedIn</label><input id="fLi" maxlength="80" placeholder="usuario o enlace"></div>
+      <div class="fld" data-f="github"><label for="fGh">GitHub</label><input id="fGh" maxlength="80" placeholder="usuario"></div>
+    </div>
     <div class="row"><button class="btn" id="fGo" type="submit">Me siento aquí</button></div>
   </form>
   <div class="row" id="mineRow" hidden><button class="btn ghost" id="release" type="button">Dejar mi sitio</button></div>
@@ -262,6 +293,8 @@ const MASKS = [
   {n:'Fiamma', p:'swirl', a:'#2a2a29', b:'#121212', c:'feathers'},
   {n:'Perla', p:'dots', a:'#181818', b:'#b0b0ad', c:'fleur', metal:.35}
 ];
+const FIELDS = [['email', 'fEmail', 80], ['note', 'fNote', 200], ['instagram', 'fIg', 80], ['x', 'fX', 80], ['linkedin', 'fLi', 80], ['github', 'fGh', 80]];
+const SOC = {instagram: 'IG', x: 'X', linkedin: 'in', github: 'GH'};
 const maskOf = k => MASKS[(k - 1) % MASKS.length];
 
 let N = 12, eid = null, ev = null, missing = false, eventsLoaded = false, orgSel = null;
@@ -531,10 +564,12 @@ function pick(e){ const r = fig.getBoundingClientRect(); mouse.set(((e.clientX -
 
 /* ---------- state ---------- */
 function myDoc(){ return docs.find(d => d.id === me); }
+function statusOf(e, uid){ const v = e.decisions[uid]; return v === 'no' ? 'no' : !e.approval || v === 'ok' ? 'ok' : 'wait'; }
+function seeAll(){ return !!(ev && (ev.visible || (store && store.isOwner))); }
 function first(n){ return n.split(/\s+/)[0].slice(0, 14); }
 function bookable(){ return ev && !missing && ev.date >= todayStr(); }
 function resolve(){
-  const sorted = docs.slice().sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
+  const sorted = docs.filter(d => d.status !== 'no').sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
   const m = new Map(), lost = [];
   for (const d of sorted){ if (d.seat >= 1 && d.seat <= N && !m.has(d.seat)) m.set(d.seat, d); else lost.push(d); }
   return {m, lost};
@@ -557,9 +592,9 @@ function recompute(cached){
   ev = eid && !missing ? events.get(eid) || null : null;
   const n = ev ? Math.min(MAXS, Math.max(2, ev.seats|0)) : 12;
   docs = [];
-  if (ev) for (const [uid, data] of seatsAll){ const x = data && data[eid]; if (x && typeof x === 'object') docs.push({id: uid, seat: Math.round(+x.seat), name: String(x.name || 'Invitado').slice(0, 40), at: +x.at || 0}); }
+  if (ev) for (const [uid, data] of seatsAll){ const x = data && data[eid]; if (x && typeof x === 'object') docs.push({id: uid, seat: Math.round(+x.seat), name: String(x.name || 'Invitado').slice(0, 40), at: +x.at || 0, status: statusOf(ev, uid)}); }
   const r = resolve(); assigned = r.m;
-  const mineLost = r.lost.find(d => d.id === me && d.seat <= n && r.m.get(d.seat)?.id !== me);
+  const mineLost = r.lost.find(d => d.id === me && d.status !== 'no' && d.seat <= n && r.m.get(d.seat)?.id !== me);
   if (mineLost && !cached && store){ toast(`Alguien eligió el sitio ${mineLost.seat} un instante antes. Elige otro.`); store.release(eid).catch(() => {}); }
   if (n !== N){ N = n; if (G) buildTable(); }
   paint();
@@ -567,13 +602,13 @@ function recompute(cached){
 
 /* ---------- UI ---------- */
 function paint(rebuilt){
-  const mine = myDoc(), mineOk = mine && assigned.get(mine.seat)?.id === me;
+  const mine = myDoc(), mineOk = mine && assigned.get(mine.seat)?.id === me, all = seeAll();
   seatObjs.forEach(o => {
-    const d = assigned.get(o.k), was = prev.get(o.k);
-    o.tag.classList.toggle('taken', !!d); o.tag.classList.toggle('mine', !!d && d.id === me); o.tag.classList.toggle('sel', sel === o.k && !d);
-    o.tag.textContent = d ? (d.id === me ? 'Tú · ' : '') + first(d.name) : o.k;
-    o.tag.setAttribute('aria-label', `Sitio ${o.k}, ${d ? (d.id === me ? 'tu sitio' : 'ocupado por ' + d.name) : 'libre'}`);
-    const nm = d ? first(d.name) : null;
+    const d = assigned.get(o.k), was = prev.get(o.k), wait = d && d.status === 'wait', hide = d && d.id !== me && !all;
+    o.tag.classList.toggle('taken', !!d); o.tag.classList.toggle('mine', !!d && d.id === me); o.tag.classList.toggle('sel', sel === o.k && !d); o.tag.classList.toggle('wait', !!wait);
+    o.tag.textContent = !d ? o.k : d.id === me ? (wait ? 'Tú · en espera' : 'Tú · ' + first(d.name)) : hide ? (wait ? 'En espera' : 'Ocupado') : first(d.name) + (wait ? ' · en espera' : '');
+    o.tag.setAttribute('aria-label', `Sitio ${o.k}, ${!d ? 'libre' : d.id === me ? (wait ? 'tu solicitud, en espera' : 'tu sitio') : hide ? (wait ? 'en espera' : 'ocupado') : (wait ? 'en espera: ' : 'ocupado por ') + d.name}`);
+    const nm = d && !hide && !wait ? first(d.name) : null;
     if (nm !== o.name){ o.name = nm; if (o.cmat.map) o.cmat.map.dispose(); o.cmat.map = nm ? cardTexture(nm) : null; o.cmat.needsUpdate = true; }
     if (d && !rebuilt && (!was || was.id !== d.id)){ o.tag.classList.remove('arrive'); void o.tag.offsetWidth; o.tag.classList.add('arrive'); }
   });
@@ -594,13 +629,14 @@ function paint(rebuilt){
   $('cAddr').textContent = ev && ev.address ? ev.address : ev ? fmtDay(ev.date).toLowerCase() : 'el día de la cena';
   $('count').textContent = !ev ? '—' : !ready ? 'Poniendo la mesa…' : free ? `${free} de ${N} sitios libres` : 'Mesa completa';
   $('seatsTotal').textContent = ev ? N : '—';
-  $('hint').textContent = view === 'landing' ? '' : !ev ? (missing ? 'Invitación no encontrada' : 'Aún no hay cena convocada') : mineOk ? `Tu sitio es el ${mine.seat}.` : !bookable() ? 'Esta cena ya pasó' : free ? 'Toca una silla para elegir tu sitio' : 'No quedan sitios libres';
+  $('hint').textContent = view === 'landing' ? '' : !ev ? (missing ? 'Invitación no encontrada' : 'Aún no hay cena convocada') : mine && mine.status === 'no' ? 'Esta vez no ha podido ser. Habla con quien organiza.' : mineOk ? (mine.status === 'wait' ? `Tu solicitud para el sitio ${mine.seat} está en espera.` : `Tu sitio es el ${mine.seat}.`) : !bookable() ? 'Esta cena ya pasó' : free ? 'Toca una silla para elegir tu sitio' : 'No quedan sitios libres';
   $('viewBtn').hidden = !mineOk; $('viewBtn').textContent = overview ? 'Volver a mi sitio' : 'Ver la mesa entera';
   const ol = $('guests'); ol.textContent = '';
   for (let k = 1; k <= N; k++){
     const d = assigned.get(k), li = document.createElement('li'), n = document.createElement('span'), w = document.createElement('span');
-    n.className = 'n'; n.textContent = k; w.className = 'who'; w.textContent = d ? d.name : 'Libre';
-    if (!d) li.className = 'empty'; li.append(n, w);
+    const wait = d && d.status === 'wait', hide = d && d.id !== me && !all;
+    n.className = 'n'; n.textContent = k; w.className = 'who'; w.textContent = !d ? 'Libre' : hide ? (wait ? 'En espera' : 'Ocupado') : d.name + (wait ? ' · en espera' : '');
+    if (!d) li.className = 'empty'; else if (wait) li.className = 'wait'; li.append(n, w);
     if (d && d.id === me){ const y = document.createElement('span'); y.className = 'you'; y.textContent = 'tú'; li.append(y); }
     li.dataset.k = k; ol.append(li);
   }
@@ -618,12 +654,14 @@ function paintOrg(){
   evs.forEach(e => {
     const box = document.createElement('div'); box.className = 'ev' + (e.id === orgSel ? ' cur' : '');
     const h = document.createElement('div'); h.className = 'h'; const b = document.createElement('b'); b.textContent = `${fmtDay(e.date)} · ${e.city}`;
-    const taken = [...seatsAll.values()].filter(d => d && d[e.id]).length, s = document.createElement('span'); s.textContent = `${e.time} · ${taken} de ${e.seats} sitios`;
+    let ok = 0, wt = 0; for (const [uid, d] of seatsAll) if (d && d[e.id] && +d[e.id].seat <= e.seats){ const st = statusOf(e, uid); if (st === 'ok') ok++; else if (st === 'wait') wt++; }
+    const s = document.createElement('span'); s.textContent = `${e.time} · ${ok} de ${e.seats} sitios` + (wt ? ` · ${wt} en espera` : '') + (e.visible ? '' : ' · ocultos entre sí');
     h.append(b, s);
     const link = document.createElement('input'); link.readOnly = true; link.value = inviteLink(e.id); link.setAttribute('aria-label', 'Enlace de invitación'); link.onfocus = () => link.select();
     const acts = document.createElement('div'); acts.className = 'acts';
     acts.append(btn('Copiar invitación', () => { navigator.clipboard?.writeText(link.value).then(() => toast('Invitación copiada'), () => { link.focus(); toast('Copia el enlace a mano'); }) ?? (link.focus(), toast('Copia el enlace a mano')); }));
     if (e.id !== orgSel) acts.append(btn('Ver invitados', () => { orgSel = e.id; route(); $('gTitle').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); }));
+    acts.append(btn('Editar', () => startEdit(e)));
     acts.append(btn('Abrir su mesa', () => { location.hash = 'e-' + e.id; }));
     const sec = secrets.get(e.id);
     if (sec && !e.address) acts.append(btn('Desvelar dirección ya', async () => { try { await store.reveal(e.id, sec); toast('Dirección desvelada a los invitados'); } catch(err){ toast('No se pudo desvelar'); } }));
@@ -634,13 +672,18 @@ function paintOrg(){
   });
   $('gTitle').textContent = ev ? `Invitados · ${fmtDay(ev.date)}, ${ev.city}` : 'Invitados';
   const tb = $('orgRows'); tb.textContent = '';
-  const rows = [...assigned.values()].sort((a, b) => a.seat - b.seat);
-  if (!rows.length){ const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 5; td.textContent = ev ? 'Todavía no se ha sentado nadie.' : 'Elige o crea una cena.'; td.style.color = 'var(--mute)'; }
+  const rank = {wait: 0, ok: 1, no: 2}, rows = docs.slice().sort((a, b) => rank[a.status] - rank[b.status] || a.seat - b.seat);
+  if (!rows.length){ const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 7; td.textContent = ev ? 'Todavía no se ha sentado nadie.' : 'Elige o crea una cena.'; td.style.color = 'var(--mute)'; }
   rows.forEach(d => {
     const c = (contactsAll.get(d.id) || {})[eid] || {}, tr = tb.insertRow();
-    [d.seat, d.name, c.email || '—', c.note || '—'].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i < 1) td.className = 'x'; });
-    const td = tr.insertCell(), b = btn('Quitar', async () => { b.disabled = true; try { await store.removeGuest(d.id, eid); toast(`Sitio ${d.seat} liberado`); } catch(e){ b.disabled = false; toast('No se pudo quitar'); } });
-    td.append(b);
+    const seated = assigned.get(d.seat)?.id === d.id;
+    const st = d.status === 'no' ? 'Rechazado' : !seated ? 'Sin sitio' : d.status === 'wait' ? 'En espera' : 'Confirmado';
+    const soc = Object.keys(SOC).filter(f => c[f]).map(f => `${SOC[f]} ${c[f]}`).join(' · ');
+    [d.seat, d.name, st, c.email || '—', c.note || '—', soc || '—'].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; td.className = ['x', '', 'st', '', '', 'soc'][i]; });
+    const td = tr.insertCell(), act = (label, fn) => { const b = btn(label, async () => { b.disabled = true; try { await fn(); } catch(e){ b.disabled = false; toast('No se pudo guardar'); } }); td.append(b); };
+    if (d.status !== 'ok') act('Aceptar', async () => { await store.decide(eid, d.id, 'ok'); toast(`${first(d.name)} confirmado`); });
+    if (d.status === 'wait') act('Rechazar', async () => { await store.decide(eid, d.id, 'no'); toast(`${first(d.name)} rechazado`); });
+    act('Quitar', async () => { await store.removeGuest(d.id, eid); toast(`Sitio ${d.seat} liberado`); });
   });
 }
 
@@ -649,19 +692,24 @@ let tt; function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden
 function openPanel(k){
   if (view !== 'event') return;
   if (!ev){ toast(missing ? 'Esta invitación ya no existe.' : 'Todavía no hay ninguna cena convocada.'); return; }
-  const d = assigned.get(k), mine = myDoc();
-  if (d && d.id !== me){ toast(`El sitio ${k} es de ${d.name}`); return; }
+  const d = assigned.get(k), mine0 = myDoc(), mine = mine0 && mine0.status !== 'no' ? mine0 : null;
+  if (d && d.id !== me){ toast(seeAll() ? `El sitio ${k} es de ${d.name}` : `El sitio ${k} está ocupado`); return; }
   overview = false; sel = d ? null : k; paint();
   $('panel').hidden = false; $('pTitle').textContent = `Sitio ${k}`; 
   const mineHere = d && d.id === me;
   $('form').hidden = !!mineHere; $('mineRow').hidden = !mine;
   if (!bookable()){ $('pText').textContent = 'Esta cena ya pasó.'; $('form').hidden = true; $('mineRow').hidden = true; return; }
+  if (mine0 && mine0.status === 'no'){ $('pText').textContent = 'Esta vez no ha podido ser. Si crees que es un error, habla con quien organiza.'; $('form').hidden = true; $('mineRow').hidden = true; return; }
   if (!store || !store.canWrite){ $('pText').textContent = 'Puedes ver la mesa, pero tu acceso no permite elegir sitio. Pide a quien organiza que te invite.'; $('form').hidden = true; $('mineRow').hidden = true; return; }
-  $('pText').textContent = mineHere ? 'Este es tu sitio. Si cambias de planes, deja tu sitio para que otra persona pueda sentarse.'
-    : mine ? `Ya tienes el sitio ${mine.seat}. Si eliges este, dejarás libre el ${mine.seat}.` : 'Deja tu nombre y el sitio es tuyo. El resto de la mesa lo verá.';
-  $('fGo').textContent = mine && !mineHere ? `Cambiarme al ${k}` : 'Me siento aquí';
+  const wait = mine && mine.status === 'wait', ask = ev.approval;
+  $('pText').textContent = mineHere ? (wait ? 'Tu solicitud está en espera: quien organiza la confirmará. Puedes retirarla si cambias de planes.' : 'Este es tu sitio. Si cambias de planes, déjalo para que otra persona pueda sentarse.')
+    : mine ? `Ya tienes el sitio ${mine.seat}. Si eliges este, dejarás libre el ${mine.seat}.`
+    : ask ? 'Deja tu nombre y pide el sitio. Quien organiza lo confirma.' : `Deja tu nombre y el sitio es tuyo. ${ev.visible ? 'El resto de la mesa lo verá.' : 'Solo lo verá quien organiza.'}`;
+  $('fGo').textContent = mine && !mineHere ? `Cambiarme al ${k}` : ask ? 'Pedir este sitio' : 'Me siento aquí';
+  $('release').textContent = wait ? 'Retirar solicitud' : 'Dejar mi sitio';
+  document.querySelectorAll('#form .fld').forEach(f => f.hidden = !ev.fields[f.dataset.f]);
   if (!$('fName').value && mine) $('fName').value = mine.name;
-  if (myContact[eid]){ $('fEmail').value ||= myContact[eid].email || ''; $('fNote').value ||= myContact[eid].note || ''; }
+  const mc = myContact[eid] || {}; FIELDS.forEach(([f, id]) => { $(id).value ||= mc[f] || ''; });
 }
 function closePanel(){ $('panel').hidden = true; sel = null; paint(); }
 
@@ -700,22 +748,51 @@ $('form').addEventListener('submit', async e => {
   if (assigned.get(k)){ toast('Alguien acaba de elegir ese sitio. Prueba otro.'); closePanel(); return; }
   $('fGo').disabled = true;
   try {
-    await store.claim(eid, k, name, {email: $('fEmail').value.trim().slice(0, 80), note: $('fNote').value.trim().slice(0, 200)});
+    const c = {}; FIELDS.forEach(([f, id, max]) => { const v = $(id).value.trim().slice(0, max); if (ev.fields[f] && v) c[f] = v; });
+    const ask = statusOf(ev, me || '') === 'wait';
+    await store.claim(eid, k, name, c);
     $('panel').hidden = true; sel = null; overview = false; paint();
-    toast(`El sitio ${k} es tuyo. Te esperamos, ${first(name)}.`);
+    toast(ask ? 'Solicitud enviada. Quien organiza la confirmará.' : `El sitio ${k} es tuyo. Te esperamos, ${first(name)}.`);
   } catch(err){ toast(err && err.code === 'invalid_argument' ? 'Tu acceso no permite elegir sitio.' : 'No se pudo guardar. Prueba otra vez.'); }
   $('fGo').disabled = false;
 });
 $('release').onclick = async () => { try { await store.release(eid); closePanel(); toast('Has dejado tu sitio'); } catch(e){ toast('No se pudo dejar el sitio'); } };
 $('eDate').min = todayStr();
+let editing = null, shrinkArmed = false;
+function startEdit(e){
+  editing = e.id; shrinkArmed = false;
+  $('evFormT').textContent = `Editar · ${fmtDay(e.date)}`; $('eDate').min = '';
+  $('eDate').value = e.date; $('eTime').value = e.time; $('eCity').value = e.city; $('eSeats').value = e.seats; $('eAddr').value = secrets.get(e.id) || e.address || '';
+  $('eVisible').checked = e.visible; $('eApproval').checked = e.approval;
+  document.querySelectorAll('#newEv [data-f]').forEach(c => c.checked = !!e.fields[c.dataset.f]);
+  $('evGo').textContent = 'Actualizar cena'; $('evCancel').hidden = false;
+  $('newEv').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'});
+}
+function endEdit(){
+  editing = null; shrinkArmed = false; const city = $('eCity').value, seats = $('eSeats').value;
+  $('newEv').reset(); $('eTime').value = '21:00'; $('eCity').value = city || 'Madrid'; $('eSeats').value = seats || 12; $('eDate').min = todayStr();
+  $('evFormT').textContent = 'Nueva cena'; $('evGo').textContent = 'Crear cena e invitación'; $('evCancel').hidden = true;
+}
+$('evCancel').onclick = endEdit;
 $('newEv').addEventListener('submit', async e => {
   e.preventDefault();
   const date = $('eDate').value, time = $('eTime').value || '21:00', city = $('eCity').value.trim().slice(0, 40), seats = Math.round(+$('eSeats').value), addr = $('eAddr').value.trim().slice(0, 140);
   if (!date || !city || !(seats >= 2 && seats <= MAXS)){ toast('Revisa el día, la ciudad y las personas (de 2 a 16).'); return; }
+  const fields = {}; document.querySelectorAll('#newEv [data-f]').forEach(c => fields[c.dataset.f] = c.checked);
+  const opts = {visible: $('eVisible').checked, approval: $('eApproval').checked, fields};
+  if (editing){
+    const ex = events.get(editing); if (!ex){ endEdit(); return; }
+    let over = 0; for (const [uid, d] of seatsAll){ const x = d && d[ex.id]; if (x && +x.seat > seats && statusOf(ex, uid) !== 'no') over++; }
+    if (over && !shrinkArmed){ shrinkArmed = true; $('evGo').textContent = `${over} ${over > 1 ? 'personas se quedan' : 'persona se queda'} sin sitio. Pulsa otra vez`; return; }
+    const patch = {date, time, city, seats, ...opts};
+    if (opts.approval && !ex.approval){ const dec = {...ex.decisions}; for (const [uid, d] of seatsAll) if (d && d[ex.id] && dec[uid] !== 'no') dec[uid] = 'ok'; patch.decisions = dec; }
+    try { await store.updateEvent(ex.id, patch, addr); toast('Cena actualizada'); endEdit(); } catch(err){ toast('No se pudo actualizar'); }
+    return;
+  }
   const id = 'e' + Math.random().toString(36).slice(2, 9).replace(/[^a-z0-9]/g, 'x');
   try {
-    await store.createEvent(id, {id, date, time, city, seats, createdAt: Date.now()}, addr);
-    $('newEv').reset(); $('eTime').value = '21:00'; $('eCity').value = city; $('eSeats').value = seats;
+    await store.createEvent(id, {id, date, time, city, seats, createdAt: Date.now(), ...opts, decisions: {}}, addr);
+    endEdit();
     orgSel = id; route();
     const link = inviteLink(id);
     navigator.clipboard?.writeText(link).then(() => toast('Cena creada. Invitación copiada.'), () => toast('Cena creada. Copia la invitación en Tus cenas.'));
@@ -732,7 +809,10 @@ function autoReveal(){
   const today = todayStr();
   for (const e of events.values()){ const s = secrets.get(e.id); if (s && !e.address && e.date <= today) store.reveal(e.id, s).catch(() => {}); }
 }
-function cleanEvent(id, x){ return {id, date: String(x.date || ''), time: String(x.time || '21:00').slice(0, 5), city: String(x.city || 'Madrid').slice(0, 40), seats: Math.round(+x.seats) || 12, address: x.address ? String(x.address).slice(0, 140) : '', createdAt: +x.createdAt || 0}; }
+function cleanEvent(id, x){ return {id, date: String(x.date || ''), time: String(x.time || '21:00').slice(0, 5), city: String(x.city || 'Madrid').slice(0, 40), seats: Math.round(+x.seats) || 12, address: x.address ? String(x.address).slice(0, 140) : '', createdAt: +x.createdAt || 0,
+  visible: x.visible !== false, approval: !!x.approval,
+  fields: Object.fromEntries(FIELDS.map(([f]) => [f, x.fields && typeof x.fields === 'object' ? !!x.fields[f] : f === 'email' || f === 'note'])),
+  decisions: Object.fromEntries(Object.entries(x.decisions && typeof x.decisions === 'object' ? x.decisions : {}).filter(([, v]) => v === 'ok' || v === 'no'))}; }
 
 function localStore(){
   const KEY = 'gula:v2'; let st;
@@ -740,8 +820,9 @@ function localStore(){
   if (!st){
     const d = new Date(); d.setDate(d.getDate() + 30); const date = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     const ex = [['ex-1',1,'Marta'],['ex-2',2,'Iñigo'],['ex-3',5,'Lucía'],['ex-4',8,'Pablo'],['ex-5',9,'Carmen'],['ex-6',12,'Teo']];
-    st = {events: {demo01: {date, time: '21:00', city: 'Madrid', seats: 12, createdAt: 1}}, secrets: {demo01: 'Calle de Ejemplo 12, Madrid'},
-      seats: Object.fromEntries(ex.map(([id, seat, name], i) => [id, {demo01: {seat, name, at: i}}])), contacts: {}};
+    st = {events: {demo01: {date, time: '21:00', city: 'Madrid', seats: 12, createdAt: 1, visible: true, approval: false, fields: {email: true, note: true, instagram: true, x: false, linkedin: false, github: true}, decisions: {}}}, secrets: {demo01: 'Calle de Ejemplo 12, Madrid'},
+      seats: Object.fromEntries(ex.map(([id, seat, name], i) => [id, {demo01: {seat, name, at: i}}])),
+      contacts: {'ex-1': {demo01: {email: 'marta@example.com', instagram: '@marta'}}, 'ex-4': {demo01: {note: 'Vegetariano', github: 'pablo'}}}};
   }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
   const emit = () => {
@@ -757,7 +838,9 @@ function localStore(){
     removeGuest: async (uid, e) => { if (st.seats[uid]) delete st.seats[uid][e]; if (st.contacts[uid]) delete st.contacts[uid][e]; save(); emit(); },
     createEvent: async (id, data, addr) => { st.events[id] = data; if (addr) st.secrets[id] = addr; save(); emit(); },
     deleteEvent: async id => { delete st.events[id]; delete st.secrets[id]; save(); emit(); },
-    reveal: async (id, addr) => { st.events[id] = {...st.events[id], address: addr}; save(); emit(); } };
+    reveal: async (id, addr) => { st.events[id] = {...st.events[id], address: addr}; save(); emit(); },
+    updateEvent: async (id, patch, addr) => { const e = {...st.events[id], ...patch}; if (addr) st.secrets[id] = addr; else delete st.secrets[id]; if (e.address) e.address = addr; st.events[id] = e; save(); emit(); },
+    decide: async (id, uid, v) => { const e = st.events[id]; e.decisions = {...(e.decisions || {}), [uid]: v}; save(); emit(); } };
 }
 
 async function dbStore(db, user){
@@ -774,7 +857,13 @@ async function dbStore(db, user){
     removeGuest: async (uid, e) => { await putOrDrop('seats/' + uid, without(seatsAll.get(uid), e)); await putOrDrop('contact/' + uid, without(contactsAll.get(uid), e)).catch(() => {}); },
     createEvent: async (id, data, addr) => { await db.doc('events/' + id).set(data); if (addr) await db.doc('secret/' + id).set({address: addr}); },
     deleteEvent: async id => { await db.doc('events/' + id).delete(); await db.doc('secret/' + id).delete().catch(() => {}); },
-    reveal: async (id, addr) => db.doc('events/' + id).update({address: addr}) };
+    reveal: async (id, addr) => db.doc('events/' + id).update({address: addr}),
+    updateEvent: async (id, patch, addr) => {
+      if (events.get(id)?.address) patch = {...patch, address: addr};
+      await db.doc('events/' + id).update(patch);
+      if (addr) await db.doc('secret/' + id).set({address: addr}); else await db.doc('secret/' + id).delete().catch(() => {});
+    },
+    decide: async (id, uid, v) => db.doc('events/' + id).update({decisions: {...(events.get(id)?.decisions || {}), [uid]: v}}) };
   store = s;
   const timer = setTimeout(() => { if (!eventsLoaded){ $('h1b').textContent = 'No se pudo cargar la invitación. Recarga la página.'; } }, 10000);
   db.collection('events').onSnapshot(q => { clearTimeout(timer); onEvents(new Map(q.docs.map(d => [d.id, cleanEvent(d.id, d.data())]))); },
