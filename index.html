@@ -384,7 +384,7 @@ function foliage(x, z, seed, sc = 1){
   for (let i = 0; i < n; i++){
     const u = r()*2 - 1, th = r()*Math.PI*2, rad = .085*sc*Math.cbrt(.55 + r()*.45), k = Math.sqrt(1 - u*u);
     e.set(r()*6, r()*6, r()*6); q.setFromEuler(e); s.setScalar(.7 + r()*.8);
-    m.compose(new THREE.Vector3(x + Math.cos(th)*k*rad*1.15, TH + .2*sc + .07*sc + u*rad*.85, z + Math.sin(th)*k*rad*1.15), q, s); inst.setMatrixAt(i, m);
+    m.compose(new THREE.Vector3(x + Math.cos(th)*k*rad*1.15, TH + .2 + .085*sc*.5 + u*rad*.85, z + Math.sin(th)*k*rad*1.15), q, s); inst.setMatrixAt(i, m);
   }
   inst.castShadow = true; inst.receiveShadow = true; return inst;
 }
