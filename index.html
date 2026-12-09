@@ -632,7 +632,7 @@ function paint(rebuilt){
   const sec = eid ? secrets.get(eid) : null;
   $('iWhen').textContent = ev ? `${fmtDay(ev.date)}, ${ev.time}` : 'Por convocar';
   $('iWhere').textContent = ev ? (ev.address || city) : '—';
-  $('iWhereSub').textContent = !ev ? '' : ev.address ? city : store && store.isOwner && sec ? `Dirección, solo para ti hasta ese día: ${sec}` : 'La dirección exacta, el mismo día.';
+  $('iWhereSub').textContent = !ev ? '' : ev.address ? city : store && store.isOwner && sec ? `Dirección, solo para ti hasta ese día: ${sec}` : 'El organizador indicará dónde exactamente.';
   $('iHow').textContent = ev ? `${N} personas` : '—';
   $('iHowSub').textContent = !ev || !ready ? '' : free ? `${free} ${free === 1 ? 'sitio libre' : 'sitios libres'}` : 'Mesa completa';
   $('hint').textContent = view === 'landing' ? '' : !ev ? (missing ? 'Invitación no encontrada' : 'Aún no hay cena convocada') : mine && mine.status === 'no' ? 'Esta vez no ha podido ser. Habla con quien organiza.' : mineOk ? (mine.status === 'wait' ? `Tu solicitud para el sitio ${mine.seat} está en espera.` : `Tu sitio es el ${mine.seat}.`) : !bookable() ? 'Esta cena ya pasó' : free ? 'Toca una silla para elegir tu sitio' : 'No quedan sitios libres';
