@@ -44,7 +44,7 @@ body.leaving .band{opacity:0;transform:translateY(14px)}
 body.entering .band{opacity:0;transform:translateY(-10px);transition:none}
 h1{font:600 clamp(30px,3.9vw,52px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0;max-width:24em}
 h1 .b{font:400 1.08em/1 "Instrument Serif",serif;letter-spacing:-.01em}
-.stage{margin-top:clamp(24px,3.5vw,44px)}
+.stage{margin-top:clamp(4px,1vw,12px)}
 #fig{position:relative;height:clamp(380px,56vw,760px);background:var(--bg);touch-action:manipulation}
 #fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.03);cursor:default;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 86%,transparent)}
 #fig.pointing canvas{cursor:pointer}
@@ -498,6 +498,8 @@ function loop(now){
   cs.az += angd(tAz, cs.az)*k; cs.el += (tEl - cs.el)*k; cs.d += (tD - cs.d)*k; cs.look.lerp(lookT, k);
   G.cam.position.set(cs.look.x + Math.sin(cs.az)*Math.cos(cs.el)*cs.d, cs.look.y + Math.sin(cs.el)*cs.d, cs.look.z + Math.cos(cs.az)*Math.cos(cs.el)*cs.d);
   G.cam.lookAt(cs.look);
+  G.vo = (G.vo ?? .1) + ((fo ? 0 : portrait ? .05 : .1) - (G.vo ?? .1))*k;
+  G.cam.setViewOffset(fig.clientWidth, fig.clientHeight, 0, fig.clientHeight*G.vo, fig.clientWidth, fig.clientHeight);
   const kk = RM ? 1 : .12;
   seatObjs.forEach(o => {
     const dd = assigned.get(o.k), taken = !!dd, started = t > o.delay;
