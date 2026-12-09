@@ -188,6 +188,7 @@ body[data-view="landing"] .stage{max-width:none}
 </style>
 
 <div class="topspace" aria-hidden="true"></div>
+<script>document.body.dataset.view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : 'landing';</script>
 <div class="top">
   <nav class="l" aria-label="Secciones">
     <a data-v="event" data-go="cena" href="#cena">La cena</a><a data-v="event" data-go="mesa" href="#mesa">La mesa</a><a data-v="event" data-go="invitados" href="#invitados">Invitados</a>
@@ -200,6 +201,7 @@ body[data-view="landing"] .stage{max-width:none}
 
 <div class="curtain" id="curtain" data-v="landing" aria-hidden="false">
   <div class="drape l"></div><div class="drape r"></div>
+  <script>document.currentScript.parentNode.style.setProperty('--cp', Math.min(innerWidth <= 600 ? .9 : .7, Math.max(0, scrollY/(innerHeight*.8))).toFixed(3));</script>
   <div class="ctext"><h1>Una mesa, una ciudad y una dirección <span class="b">que nadie conoce hasta el mismo día.</span></h1><p class="cue">Desliza para abrir</p></div>
 </div>
 <div class="band" id="hero" data-v="landing event">
