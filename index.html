@@ -148,6 +148,27 @@ body[data-view="event"] .stage{max-width:none}
 .side:has(.panel:not([hidden])) .facts{display:none}
 }
 .story{position:relative}
+.curtain{display:none;position:fixed;inset:0;z-index:15;pointer-events:none;--cp:0;--co:0}
+body[data-view="landing"] .curtain{display:block}
+.curtain.gone{visibility:hidden}
+.drape{position:absolute;top:0;bottom:0;width:51%;pointer-events:auto;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,0) 35%,rgba(0,0,0,.4)),
+  repeating-linear-gradient(90deg,#141414 0,#262625 1.6%,#3b3b3a 3%,#2a2a29 4.3%,#181818 5.6%,#0f0f0f 6.6%)}
+.drape.l{left:0;transform-origin:0 50%;transform:translateX(calc(var(--co)*-100%)) scaleX(calc(1 - var(--cp)*.82));box-shadow:inset -14px 0 24px rgba(0,0,0,.5)}
+.drape.r{right:0;transform-origin:100% 50%;transform:translateX(calc(var(--co)*100%)) scaleX(calc(1 - var(--cp)*.82));box-shadow:inset 14px 0 24px rgba(0,0,0,.5)}
+.ctext{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:0 max(5vw,16px);text-align:center;color:#ecebe8;opacity:calc(1 - var(--cp)*2.2)}
+.ctext h1{margin:0 auto;max-width:18em}
+.cue{margin:28px 0 0;font:italic 400 20px/1 "Instrument Serif",serif;color:#a9a8a4}
+body.dark .top{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.dark .top nav a,body.dark .logo{color:#ecebe8}
+body.dark .top nav a.quiet{color:#a9a8a4}
+body.dark .top nav a:hover{border-bottom-color:#ecebe8}
+body.dark .logo img{filter:invert(1)}
+.logo img{transition:max-width .45s,height .45s,opacity .3s,filter .45s}
+body[data-view="landing"] #cena{display:none}
+body[data-view="landing"] #hero{padding-top:0}
+.steps{transition:opacity .5s}
+.steps.off{opacity:0}
 .mark{position:absolute;left:0;top:0;height:0}
 .steps{list-style:none;margin:0;padding:0;z-index:4}
 .steps li{border-top:1px solid var(--edge);padding:14px 0 16px;color:var(--mute);transition:color .5s,border-color .5s}
@@ -156,8 +177,8 @@ body[data-view="event"] .stage{max-width:none}
 .steps li.on{color:var(--ink);border-top-color:var(--ink)}
 .steps li.on p{max-height:90px;opacity:1;margin-top:6px}
 .steps li.on p:not(.addr){color:var(--mute)}
-.steps .addr{font:italic 400 24px/1.2 "Instrument Serif",serif;color:var(--ink);filter:blur(calc(var(--rev,1)*8px));opacity:calc(1 - var(--rev,1)*.6)}
-body[data-view="landing"] .story{height:max(340svh,2200px)}
+.steps .addr{font:italic 400 30px/1.15 "Instrument Serif",serif;filter:blur(calc(var(--rev,1)*7px))}
+body[data-view="landing"] .story{height:max(420svh,2700px)}
 body[data-view="landing"] .stage{position:sticky;top:56px}
 body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 80px))}
 body[data-view="landing"] .under{display:none}
@@ -189,7 +210,11 @@ body[data-view="landing"] .stage{max-width:none}
   <nav class="r" aria-label="Más"><a data-v="event" data-go="invitacion" href="#invitacion">Invitación</a><a class="quiet" id="orgLink" href="#org">Organizar</a></nav>
 </div>
 
-<div class="band" data-v="landing event">
+<div class="curtain" id="curtain" data-v="landing" aria-hidden="false">
+  <div class="drape l"></div><div class="drape r"></div>
+  <div class="ctext"><h1>Una mesa, una ciudad y una dirección <span class="b">que nadie conoce hasta el mismo día.</span></h1><p class="cue">Desliza para abrir</p></div>
+</div>
+<div class="band" id="hero" data-v="landing event">
   <div class="wrap">
     <h1 id="cena"><span id="h1a">Una mesa, una ciudad y una dirección</span> <span class="b" id="h1b">que nadie conoce hasta el mismo día.</span></h1>
   </div>
@@ -231,9 +256,9 @@ body[data-view="landing"] .stage{max-width:none}
     </div>
     </aside>
     <ol class="steps" id="steps" data-v="landing" aria-label="Cómo funciona">
-      <li class="on"><h3>Alguien convoca</h3><p>Día, ciudad y cuántos se sientan.</p></li>
-      <li><h3>Te llega una invitación</h3><p>Un enlace a esa mesa. Cada uno elige su silla.</p></li>
-      <li><h3>El mismo día, la dirección</h3><p>Hasta entonces, nadie sabe dónde.</p><p class="addr">Calle del Pez 12, Madrid</p></li>
+      <li><h3>Alguien convoca</h3><p>Día, ciudad y cuántos se sientan.</p></li>
+      <li><h3>Se invita a los comensales</h3><p>Un enlace para cada uno. Cada cual elige su silla.</p></li>
+      <li><h3 class="addr">Calle del Pez 12, Madrid</h3></li>
     </ol>
   </div>
   </div>
@@ -544,7 +569,6 @@ function focusSeat(){ if (sel) return sel; const mine = myDoc(); return mine && 
 const smooth = p => p*p*(3 - 2*p);
 const angd = (a, b) => { let d = (a - b) % (Math.PI*2); if (d > Math.PI) d -= Math.PI*2; if (d < -Math.PI) d += Math.PI*2; return d; };
 const v3 = new THREE.Vector3(), lookT = new THREE.Vector3(), MQ = new THREE.Matrix4(), QW = new THREE.Quaternion(), QS = new THREE.Quaternion(), QY = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), UPC = new THREE.Vector3(), P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), QL = new THREE.Quaternion();
-const STORY = [3, 8, 1, 11, 6, 12, 4, 9, 2], STORY_N = ['Marta', 'Iñigo', 'Lucía', 'Pablo', 'Carmen', 'Teo', 'Ana', 'Bruno', 'Sofía'];
 function loop(now){
   requestAnimationFrame(loop);
   if (!G.table || !cs || !fig.clientWidth) return;
@@ -552,8 +576,8 @@ function loop(now){
   par += (parT - par)*.04;
   const fk = focusSeat(), fo = fk && seatObjs[fk - 1], half = L/2 + CH + .35;
   let tAz = base.az + par*.08, tEl = base.el, tD = distFor(base.el, half); lookT.set(0, TH*.5, 0);
-  const land = view === 'landing', s1 = land ? smooth(clamp01(sp/.32)) : 0;
-  if (land){ tAz += sp*.9; tEl = base.el + (1.12 - base.el)*s1; tD = distFor(base.el, half)*(1 - s1) + distFor(1.12, half)*1.04*s1; lookT.set(0, TH*(.5 + .1*s1), 0); }
+  const land = view === 'landing', s1 = land ? smooth(clamp01((sp - .22)/.25)) : 0;
+  if (land){ tAz += sp*.9; tEl = base.el + (1.45 - base.el)*s1; tD = distFor(base.el, half)*(1 - s1) + distFor(1.45, half)*1.08*s1; lookT.set(0, TH*(.5 + .1*s1), 0); }
   if (fo){ tAz = Math.atan2(Math.cos(fo.a), Math.sin(fo.a)); const sh = (L/2 + CH)*.28; tEl = 1.4; tD = distFor(1.4, half)*1.08; lookT.set(Math.cos(fo.a)*sh, TH*.6, Math.sin(fo.a)*sh); }
   const k = RM ? 1 : 1 - Math.exp(-Math.min(.25, (now - (G.lastCam || now))/1000)*2.6); G.lastCam = now;
   cs.az += angd(tAz, cs.az)*k; cs.el += (tEl - cs.el)*k; cs.d += (tD - cs.d)*k; cs.look.lerp(lookT, k);
@@ -563,8 +587,7 @@ function loop(now){
   G.cam.setViewOffset(fig.clientWidth, fig.clientHeight, 0, fig.clientHeight*G.vo, fig.clientWidth, fig.clientHeight);
   const kk = RM ? 1 : .12;
   seatObjs.forEach(o => {
-    const oi = land ? STORY.indexOf(o.k) : -1, dd = assigned.get(o.k), taken = land ? oi >= 0 && clamp01((sp - .34)/.36)*STORY.length > oi + .2 : !!dd, started = t > o.delay;
-    if (land && taken && o.name !== STORY_N[oi]){ o.name = STORY_N[oi]; if (o.cmat.map) o.cmat.map.dispose(); o.cmat.map = cardTexture(o.name); o.cmat.needsUpdate = true; }
+    const dd = assigned.get(o.k), taken = !land && !!dd, started = t > o.delay, deal = land ? smooth(clamp01((sp - .47)/.26*N - (o.k - 1))) : 1;
     const target = !started ? .6 : taken ? .03 : (hover === o.k || sel === o.k) ? .28 : 0;
     o.off += (target - o.off)*(started ? kk : 1);
     o.chair.position.z = -CH - o.off;
@@ -575,11 +598,11 @@ function loop(now){
     o.fz += ((fk === o.k && !taken ? 1 : 0) - o.fz)*(RM ? 1 : kk*.6);
     const bob = RM ? 0 : e2*Math.sin(t*1.6 + o.k*1.3)*.02;
     P0.set(0, TH + .058 + o.lift*.06 + o.fz*.34, .23 - o.fz*.05); P1.set(0, 1.19 + bob, o.chair.position.z + .035);
-    o.mask.position.lerpVectors(P0, P1, e2); o.mask.position.y += Math.sin(Math.PI*e2)*.22;
+    o.mask.position.lerpVectors(P0, P1, e2); o.mask.position.y += Math.sin(Math.PI*e2)*.22 + (1 - deal)*.6;
     QY.setFromAxisAngle(UP, RM ? 0 : e2*Math.sin(t*.9 + o.k)*.18).premultiply(G.qFace);
     QW.slerpQuaternions(G.qPlate, QY, e2);
     if (o.fz > .002){ o.mask.getWorldPosition(v3); UPC.set(0, 1, 0).applyQuaternion(G.cam.quaternion); MQ.lookAt(G.cam.position, v3, UPC); QL.setFromRotationMatrix(MQ); o.sf.getWorldQuaternion(QS); QL.premultiply(QS.invert()); QW.slerp(QL, smooth(Math.min(1, o.fz))); }
-    o.mask.quaternion.copy(QW); o.mask.scale.setScalar(.22*(1 + o.lift*.1 + o.fz*1.1));
+    o.mask.quaternion.copy(QW); o.mask.scale.setScalar(.22*(1 + o.lift*.1 + o.fz*1.1)*Math.max(deal, .001)); o.mask.visible = deal > .01;
   });
   G.renderer.render(G.scene, G.cam);
   const w = fig.clientWidth, h = fig.clientHeight;
@@ -753,14 +776,18 @@ $('pClose').onclick = closePanel;
 $('viewBtn').onclick = () => { overview = !overview; paint(); };
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const b = RM ? 'auto' : 'smooth'; if (a.dataset.go === 'cena') scrollTo({top: 0, behavior: b}); else $(a.dataset.go).scrollIntoView({behavior: b, block: 'start'}); }));
 function storyP(){
-  if (view !== 'landing'){ sp = 0; return; }
+  if (view !== 'landing'){ sp = 0; document.body.classList.remove('dark'); return; }
   const r = $('story').getBoundingClientRect(), span = r.height - innerHeight;
   sp = span > 0 ? clamp01(-r.top/span) : 0;
-  const on = sp < .3 ? 0 : sp < .72 ? 1 : 2;
+  const cp = clamp01(scrollY/(innerHeight*.8)), co = clamp01((sp - .26)/.12), c = $('curtain');
+  c.style.setProperty('--cp', cp.toFixed(3)); c.style.setProperty('--co', co.toFixed(3)); c.classList.toggle('gone', co >= 1);
+  document.body.classList.toggle('dark', cp < .5);
+  const on = sp < .2 ? -1 : sp < .45 ? 0 : sp < .76 ? 1 : 2;
   [...$('steps').children].forEach((li, i) => li.classList.toggle('on', i === on));
-  $('steps').style.setProperty('--rev', (1 - clamp01((sp - .8)/.14)).toFixed(3));
+  $('steps').classList.toggle('off', on < 0);
+  $('steps').style.setProperty('--rev', (1 - clamp01((sp - .78)/.12)).toFixed(3));
 }
-addEventListener('scroll', storyP, {passive: true}); addEventListener('resize', storyP);
+addEventListener('scroll', storyP, {passive: true}); addEventListener('resize', storyP); storyP();
 const topBar = document.querySelector('.top'); const onScroll = () => topBar.classList.toggle('small', scrollY > 1); addEventListener('scroll', onScroll, {passive: true}); onScroll();
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('panel').hidden) closePanel(); });
 let swap;
