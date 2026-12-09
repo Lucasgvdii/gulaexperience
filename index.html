@@ -55,17 +55,18 @@ h1 .b{font:400 1.08em/1 "Instrument Serif",serif;letter-spacing:-.01em}
 .loading.done{opacity:0;pointer-events:none}
 .under{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
 .hint{color:var(--mute);font-size:15px;margin:0;text-align:center}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-height:220px}
-.meta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
-.meta i{display:inline-block;width:26px;height:14px;border-radius:999px;background:var(--edge)}
-.card h3{font:600 21px/1.25 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0}
-.card p{margin:0;color:var(--mute);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--edge)}
+.card{padding:26px 30px 30px;display:flex;flex-direction:column;gap:12px;min-height:230px;border-left:1px solid var(--edge)}
+.card:first-child{border-left:0;padding-left:0}.card:last-child{padding-right:0}
+.meta{display:flex;gap:12px;align-items:baseline;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.meta i{font:italic 400 24px/1 "Instrument Serif",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.card h3{font:400 34px/1.05 "Instrument Serif",serif;letter-spacing:-.005em;margin:0}
+.card p{margin:0;color:var(--mute);font-size:15px;max-width:32ch}
 .card .rows{margin-top:auto}
-.card .rows div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);padding:10px 2px;font-size:14px}
-.card .rows span{color:var(--mute);text-align:right}
-.card .go{display:block;text-align:center;background:var(--edge);color:var(--ink);border:0;border-radius:8px;padding:10px;font:500 15px "Inter Tight",sans-serif;cursor:pointer;text-decoration:none}
-.card .go:hover{background:var(--ink);color:var(--bg)}
+.card .rows div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--edge);padding:9px 0;font-size:13px;color:var(--mute)}
+.card .rows span{font:italic 400 19px/1.2 "Instrument Serif",serif;color:var(--ink);text-align:right}
+.card .go{align-self:flex-start;font:italic 400 21px/1 "Instrument Serif",serif;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding:4px 0;margin-top:4px}
+.card .go:hover{border-bottom-color:transparent}
 .sample{font-size:13px;color:var(--mute)}
 .panel{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:22px 22px 20px;z-index:5;box-shadow:0 14px 40px rgba(0,0,0,.18);animation:rise .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
@@ -87,7 +88,6 @@ textarea{resize:vertical;min-height:44px}
 .guests{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 28px}
 .guests li{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--edge);padding:10px 0}
 .guests .n{font:400 22px "Instrument Serif",serif;color:var(--mute);width:1.6em;flex:none}
-.guests .mk{font:400 17px "Instrument Serif",serif;color:var(--mute);width:5.4em;flex:none}
 .guests .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .guests .empty .who{color:var(--mute)}
 .guests .you{font-size:13px;color:var(--mute);margin-left:auto}
@@ -109,7 +109,7 @@ td.x{white-space:nowrap}
 .mini{font:inherit;font-size:14px;background:none;border:1px solid var(--edge);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
 .mini:hover{border-color:var(--ink)}
 footer{color:var(--mute);font-size:13px}
-@media(max-width:860px){.cards{grid-template-columns:1fr}.card{min-height:0}.orggrid{grid-template-columns:1fr}}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.card,.card:first-child,.card:last-child{min-height:0;border-left:0;padding:24px 0;border-top:1px solid var(--edge)}.card:first-child{border-top:0}.orggrid{grid-template-columns:1fr}}
 @media(max-width:600px){.panel{right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top.small .logo span{font-size:24px}.top nav.l{visibility:hidden;height:0;overflow:hidden}#orgLink{display:none}.logo img{height:48px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -126,55 +126,55 @@ footer{color:var(--mute);font-size:13px}
 
 <div class="band" data-v="landing event">
   <div class="wrap">
-    <h1 id="cena"><span id="h1a">Gula es una cena con máscara.</span> <span class="b" id="h1b">Cargando la invitación…</span></h1>
+    <h1 id="cena"><span id="h1a">Una mesa, una ciudad y una dirección</span> <span class="b" id="h1b">que nadie conoce hasta el mismo día.</span></h1>
   </div>
   <div class="wrap stage" id="mesa">
-    <div id="fig" aria-label="Mesa redonda con una máscara en cada sitio">
+    <div id="fig" aria-label="Mesa redonda">
       <div id="tags"></div>
       <div class="loading" id="loading">Poniendo la mesa…</div>
     </div>
-    <div class="under"><p class="hint" id="hint">Toca una silla para ver su máscara</p><button class="mini" id="viewBtn" type="button" hidden>Ver la mesa entera</button></div>
+    <div class="under"><p class="hint" id="hint">Toca una silla para elegir tu sitio</p><button class="mini" id="viewBtn" type="button" hidden>Ver la mesa entera</button></div>
   </div>
 </div>
 
 <section class="band" id="como" data-v="landing" style="padding-top:0"><div class="wrap cards">
   <article class="card">
-    <div class="meta"><i></i>Uno</div>
+    <div class="meta"><i>I</i>Convocar</div>
     <h3>Alguien convoca</h3>
-    <p>Elige un día, una ciudad y cuántos se sientan. El sitio exacto se lo guarda.</p>
-    <div class="rows"><div>De dos a dieciséis<span>sitios</span></div></div>
+    <p>Día, ciudad y cuántos se sientan.</p>
+    <div class="rows"><div>Sitios<span>de 2 a 16</span></div></div>
   </article>
   <article class="card">
-    <div class="meta"><i></i>Dos</div>
+    <div class="meta"><i>II</i>Invitar</div>
     <h3>Te llega una invitación</h3>
-    <p>Un enlace que abre esa mesa y solo esa. Eliges silla y, con ella, tu máscara veneciana.</p>
-    <div class="rows"><div>Una máscara<span>por sitio</span></div></div>
+    <p>Un enlace a esa mesa. Cada uno elige su silla.</p>
+    <div class="rows"><div>Enlace<span>uno por cena</span></div></div>
   </article>
   <article class="card">
-    <div class="meta"><i></i>Tres</div>
+    <div class="meta"><i>III</i>Desvelar</div>
     <h3>El mismo día, la dirección</h3>
-    <p>Hasta entonces nadie sabe dónde. Esa mañana aparece en tu invitación.</p>
-    <div class="rows"><div>Y luego<span>sin prisa</span></div></div>
+    <p>Hasta entonces, nadie sabe dónde.</p>
+    <div class="rows"><div>Dirección<span>ese mismo día</span></div></div>
   </article>
 </div></section>
 
 <section class="band" id="invitacion" data-v="event" style="padding-top:0"><div class="wrap cards">
   <article class="card">
-    <div class="meta"><i></i>El día</div>
+    <div class="meta"><i>I</i>El día</div>
     <h3 id="cDate">Por convocar</h3>
     <p id="cDateP">Cena larga, sin prisa.</p>
     <div class="rows"><div>Hora<span id="cTime">—</span></div><div>Falta<span id="cLeft">—</span></div></div>
   </article>
   <article class="card">
-    <div class="meta"><i></i>El sitio</div>
+    <div class="meta"><i>II</i>El sitio</div>
     <h3 id="cCity">—</h3>
     <p id="cPlaceP">La dirección exacta se desvela el mismo día de la cena.</p>
     <div class="rows"><div>Dirección<span id="cAddr">el día de la cena</span></div></div>
   </article>
   <article class="card">
-    <div class="meta"><i></i>La mesa</div>
+    <div class="meta"><i>III</i>La mesa</div>
     <h3 id="count">—</h3>
-    <p>Cada sitio tiene su propia máscara veneciana. Elige la tuya.</p>
+    <p>Elige tu silla.</p>
     <div class="rows"><div>Plazas<span id="seatsTotal">—</span></div></div>
     <a class="go" href="#mesa">Elegir sitio →</a>
   </article>
@@ -197,7 +197,7 @@ footer{color:var(--mute);font-size:13px}
       <label for="eAddr">Dirección exacta (nadie la ve hasta ese día)</label>
       <input id="eAddr" maxlength="140" placeholder="Restaurante, calle y número">
       <div class="row"><button class="btn" type="submit">Crear cena e invitación</button></div>
-      <p class="sample">Máximo 16 personas: hay 16 máscaras distintas.</p>
+      <p class="sample">De 2 a 16 personas.</p>
     </form>
     <div>
       <h3>Tus cenas</h3>
@@ -205,7 +205,7 @@ footer{color:var(--mute);font-size:13px}
     </div>
   </div>
   <h3 id="gTitle">Invitados</h3>
-  <div class="scroll"><table><thead><tr><th>Sitio</th><th>Máscara</th><th>Nombre</th><th>Email</th><th>Notas</th><th></th></tr></thead><tbody id="orgRows"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Sitio</th><th>Nombre</th><th>Email</th><th>Notas</th><th></th></tr></thead><tbody id="orgRows"></tbody></table></div>
   </div>
 </div></section>
 
@@ -214,7 +214,6 @@ footer{color:var(--mute);font-size:13px}
 <aside class="panel" id="panel" hidden role="dialog" aria-labelledby="pTitle">
   <button class="close" id="pClose" type="button" aria-label="Cerrar">×</button>
   <h2 id="pTitle">Sitio</h2>
-  <p class="mask" id="pMask"></p>
   <p id="pText"></p>
   <form id="form" autocomplete="on">
     <label for="fName">Tu nombre</label>
@@ -223,7 +222,7 @@ footer{color:var(--mute);font-size:13px}
     <input id="fEmail" name="email" type="email" maxlength="80">
     <label for="fNote">Alergias o algo que debamos saber</label>
     <textarea id="fNote" name="note" maxlength="200" rows="2"></textarea>
-    <div class="row"><button class="btn" id="fGo" type="submit">Quiero esta máscara</button></div>
+    <div class="row"><button class="btn" id="fGo" type="submit">Me siento aquí</button></div>
   </form>
   <div class="row" id="mineRow" hidden><button class="btn ghost" id="release" type="button">Dejar mi sitio</button></div>
 </aside>
@@ -241,22 +240,22 @@ const fig = $('fig'), tagBox = $('tags');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUM = ['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis'];
 const MASKS = [
-  {n:'Colombina', p:'swirl', a:'#f2f0ea', b:'#1a1a1a', c:'fleur'},
-  {n:'Notte', p:'swirl', a:'#151515', b:'#d9d9d9', c:'fleur', metal:.25},
-  {n:'Arlecchino', p:'harlequin', a:'#1a1a1a', b:'#eeeeee', c:'none'},
-  {n:'Gatto', p:'dots', a:'#1b1b1b', b:'#cfcfcf', c:'ears'},
-  {n:'Sole', p:'rays', a:'#f0eee8', b:'#6f6f6f', c:'rays'},
-  {n:'Luna', p:'half', a:'#151515', b:'#f2f2f2', c:'none'},
-  {n:'Piuma', p:'stripes', a:'#efefef', b:'#9a9a9a', c:'feathers'},
-  {n:'Medico', p:'solid', a:'#f3f1ec', c:'beak'},
-  {n:'Dama', p:'lace', a:'#b9b9b9', b:'#fafafa', c:'fleur', metal:.7},
-  {n:'Pierrot', p:'tear', a:'#fbfbfa', b:'#111111', c:'none'},
-  {n:'Corvo', p:'solid', a:'#141414', c:'beak', metal:.15},
-  {n:'Scacchi', p:'checker', a:'#121212', b:'#f0f0f0', c:'ears'},
-  {n:'Onda', p:'waves', a:'#d6d6d6', b:'#3a3a3a', c:'none'},
-  {n:'Stella', p:'stars', a:'#1d1d1d', b:'#e8e8e8', c:'rays'},
-  {n:'Fiamma', p:'swirl', a:'#3a3a3a', b:'#f5f5f5', c:'feathers'},
-  {n:'Perla', p:'dots', a:'#f7f7f5', b:'#8a8a8a', c:'fleur', metal:.2}
+  {n:'Colombina', p:'swirl', a:'#1c1c1b', b:'#8f8f8c', c:'fleur', metal:.2},
+  {n:'Notte', p:'swirl', a:'#101010', b:'#5a5a58', c:'fleur', metal:.25},
+  {n:'Arlecchino', p:'harlequin', a:'#141414', b:'#6e6e6c', c:'none'},
+  {n:'Gatto', p:'dots', a:'#1b1b1b', b:'#7c7c7a', c:'ears'},
+  {n:'Sole', p:'rays', a:'#222221', b:'#8a8a87', c:'rays', metal:.3},
+  {n:'Luna', p:'half', a:'#121212', b:'#4a4a48', c:'none'},
+  {n:'Piuma', p:'stripes', a:'#1e1e1d', b:'#5f5f5d', c:'feathers'},
+  {n:'Medico', p:'solid', a:'#262625', c:'beak'},
+  {n:'Dama', p:'lace', a:'#1a1a1a', b:'#9a9a97', c:'fleur', metal:.6},
+  {n:'Pierrot', p:'tear', a:'#202020', b:'#a5a5a2', c:'none'},
+  {n:'Corvo', p:'solid', a:'#0f0f0f', c:'beak', metal:.15},
+  {n:'Scacchi', p:'checker', a:'#121212', b:'#555553', c:'ears'},
+  {n:'Onda', p:'waves', a:'#1f1f1e', b:'#727270', c:'none'},
+  {n:'Stella', p:'stars', a:'#161616', b:'#9c9c99', c:'rays', metal:.2},
+  {n:'Fiamma', p:'swirl', a:'#2a2a29', b:'#121212', c:'feathers'},
+  {n:'Perla', p:'dots', a:'#181818', b:'#b0b0ad', c:'fleur', metal:.35}
 ];
 const maskOf = k => MASKS[(k - 1) % MASKS.length];
 
@@ -291,8 +290,6 @@ function initScene(){
   const M = {
     plaster: new THREE.MeshStandardMaterial({color: 0xf0eee9, roughness: .88, envMapIntensity: .75}),
     cloth: new THREE.MeshPhysicalMaterial({color: 0xf7f7f5, roughness: .5, sheen: 1, sheenRoughness: .35, sheenColor: 0xffffff, envMapIntensity: .9, side: THREE.DoubleSide}),
-    figure: new THREE.MeshStandardMaterial({color: 0xf4f2ee, roughness: .8, envMapIntensity: .8}),
-    mine: new THREE.MeshStandardMaterial({color: 0x4a4a48, roughness: .7, envMapIntensity: .7}),
     foliage: new THREE.MeshStandardMaterial({color: 0x8d8c84, roughness: 1, envMapIntensity: .5}),
     floor: new THREE.ShadowMaterial({opacity: .2})
   };
@@ -322,26 +319,6 @@ function initScene(){
 }
 
 function shadowed(o){ o.traverse(m => { if (m.isMesh){ m.castShadow = true; m.receiveShadow = true; } }); return o; }
-function limb(a, b, r, mat){
-  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), len = A.distanceTo(B);
-  const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 6, 16), mat);
-  m.position.copy(A).add(B).multiplyScalar(.5);
-  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); return m;
-}
-function makeFigure(mat){
-  const g = new THREE.Group();
-  for (const s of [-1, 1]){
-    g.add(limb([s*.08, .54, -.06], [s*.085, .55, .28], .062, mat));
-    g.add(limb([s*.085, .53, .3], [s*.085, .1, .34], .05, mat));
-    const foot = new THREE.Mesh(new THREE.CapsuleGeometry(.04, .09, 4, 12), mat); foot.rotation.x = Math.PI/2; foot.position.set(s*.085, .045, .39); g.add(foot);
-    g.add(limb([s*.18, .98, -.08], [s*.2, .74, .1], .043, mat));
-    g.add(limb([s*.2, .74, .1], [s*.14, .79, .44], .038, mat));
-  }
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.13, .3, 8, 24), mat); torso.position.set(0, .82, -.08); torso.scale.set(1.12, 1, .78); torso.rotation.x = -.06; g.add(torso);
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.04, .045, .08, 16), mat); neck.position.set(0, 1.08, -.07); g.add(neck);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(.088, 32, 24), mat); head.scale.set(.92, 1.08, 1); head.position.set(0, 1.19, -.06); g.add(head);
-  return shadowed(g);
-}
 function makeChair(){
   const {M} = G, g = new THREE.Group(), sh = .46, w = .46, d = .44, P = M.plaster;
   const seat = new THREE.Mesh(new THREE.RoundedBoxGeometry(w, .05, d, 4, .015), P); seat.position.y = sh; g.add(seat);
@@ -463,7 +440,6 @@ function buildTable(){
   lay.seats.forEach((p, i) => {
     const sf = new THREE.Group(); sf.position.set(p.x, 0, p.z); sf.rotation.y = p.rot; T.add(sf);
     const chair = makeChair(); chair.position.z = -CH; sf.add(chair);
-    const fig3 = makeFigure(M.figure); fig3.visible = false; chair.add(fig3);
     const y = TH, set = new THREE.Group(); sf.add(set);
     const ch = new THREE.Mesh(geo.charger, P); ch.position.set(0, y, .23);
     const pl = new THREE.Mesh(geo.plate, P); pl.position.set(0, y + .008, .23);
@@ -472,7 +448,7 @@ function buildTable(){
     const kn = new THREE.Mesh(geo.knife, P); kn.position.set(.19, y + .003, .23);
     const gl = new THREE.Mesh(geo.glass, P); gl.position.set(.16, y, .43);
     set.add(ch, pl, nap, fk, kn, gl);
-    const mask = makeMask(maskOf(p.k)); mask.position.set(0, 1.19, -CH + .035); sf.add(mask);
+    const mask = makeMask(maskOf(p.k)); mask.quaternion.copy(G.qPlate); mask.position.set(0, TH + .058, .23); sf.add(mask);
     const card = new THREE.Group(); card.position.set(0, y, .42); card.scale.setScalar(.001); card.visible = false;
     const cmat = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: .85, envMapIntensity: .7});
     for (const side of [0, 1]){ const piv = new THREE.Group(); piv.rotation.y = side ? 0 : Math.PI; const f = new THREE.Mesh(geo.card, cmat);
@@ -480,7 +456,7 @@ function buildTable(){
     sf.add(card);
     chair.traverse(m => { if (m.isMesh) m.userData.k = p.k; }); mask.traverse(m => { if (m.isMesh) m.userData.k = p.k; });
     const tag = document.createElement('button'); tag.type = 'button'; tag.className = 'tag'; tag.dataset.k = p.k; tag.textContent = p.k; tagBox.append(tag);
-    seatObjs.push({k: p.k, a: p.a, sf, chair, fig3, mask, card, cmat, tag, off: RM ? 0 : .6, delay: RM ? 0 : .6 + i*.09, f: 0, c: 0, mm: 0, lift: 0, fz: 0, name: null});
+    seatObjs.push({k: p.k, a: p.a, sf, chair, mask, card, cmat, tag, off: RM ? 0 : .6, delay: RM ? 0 : .6 + i*.09, f: 0, c: 0, lift: 0, fz: 0, name: null});
   });
   scene.add(shadowed(T));
   const ext = R + CH + 1.4;
@@ -502,10 +478,9 @@ function fit(){
   if (!cs) cs = {az: base.az - .5, el: base.el + .15, d: distFor(base.el, L/2 + CH + .35)*1.35, look: new THREE.Vector3(0, TH*.5, 0)};
 }
 function focusSeat(){ if (sel) return sel; const mine = myDoc(); return mine && !overview && assigned.get(mine.seat)?.id === me ? mine.seat : null; }
-const ease = p => 1 + 2.2*Math.pow(p - 1, 3) + 1.2*Math.pow(p - 1, 2);
 const smooth = p => p*p*(3 - 2*p);
 const angd = (a, b) => { let d = (a - b) % (Math.PI*2); if (d > Math.PI) d -= Math.PI*2; if (d < -Math.PI) d += Math.PI*2; return d; };
-const v3 = new THREE.Vector3(), lookT = new THREE.Vector3(), MQ = new THREE.Matrix4(), QW = new THREE.Quaternion(), QS = new THREE.Quaternion(), QY = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), UPC = new THREE.Vector3();
+const v3 = new THREE.Vector3(), lookT = new THREE.Vector3(), MQ = new THREE.Matrix4(), QW = new THREE.Quaternion(), QS = new THREE.Quaternion(), QY = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), UPC = new THREE.Vector3(), P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), QL = new THREE.Quaternion();
 function loop(now){
   requestAnimationFrame(loop);
   if (!G.table || !cs || !fig.clientWidth) return;
@@ -524,17 +499,18 @@ function loop(now){
     const target = !started ? .6 : taken ? .03 : (hover === o.k || sel === o.k) ? .28 : 0;
     o.off += (target - o.off)*(started ? kk : 1);
     o.chair.position.z = -CH - o.off;
-    o.f = RM ? (taken ? 1 : 0) : Math.max(0, Math.min(1, o.f + (taken ? dt/.75 : -dt/.35)));
-    const fs = taken ? ease(o.f) : o.f; o.fig3.visible = o.f > .01; o.fig3.scale.set(1, Math.max(.001, fs), 1);
-    const mat = dd && dd.id === me ? G.M.mine : G.M.figure; if (o.fig3.userData.mat !== mat){ o.fig3.userData.mat = mat; o.fig3.traverse(m => { if (m.isMesh) m.material = mat; }); }
+    o.f = RM ? (taken ? 1 : 0) : Math.max(0, Math.min(1, o.f + (taken ? dt/1.1 : -dt/.5)));
+    const e2 = smooth(o.f);
     o.c += ((taken ? 1 : 0) - o.c)*kk; o.card.visible = o.c > .01; o.card.scale.setScalar(Math.max(o.c, .001));
     o.lift += (((hover === o.k || sel === o.k) && !taken ? 1 : 0) - o.lift)*kk;
     o.fz += ((fk === o.k && !taken ? 1 : 0) - o.fz)*(RM ? 1 : kk*.6);
-    const worn = taken ? Math.min(1, fs) : 0, bob = RM ? 0 : (1 - worn)*(Math.sin(t*1.6 + o.k*1.3)*.018 + o.lift*.05);
-    o.mask.position.set(0, 1.19*Math.max(1, fs) + bob + o.fz*.3, o.chair.position.z + .035 + o.fz*.12);
-    if (fk === o.k && !taken){ o.mask.getWorldPosition(v3); UPC.set(0, 1, 0).applyQuaternion(G.cam.quaternion); MQ.lookAt(G.cam.position, v3, UPC); QW.setFromRotationMatrix(MQ); o.sf.getWorldQuaternion(QS); QW.premultiply(QS.invert()); }
-    else QW.copy(G.qFace).multiply(QY.setFromAxisAngle(UP, RM ? 0 : (1 - worn)*Math.sin(t*.9 + o.k)*.18));
-    o.mask.quaternion.slerp(QW, RM ? 1 : kk*.8); o.mask.scale.setScalar(.2*(1 + o.lift*.15 + o.fz*1.1));
+    const bob = RM ? 0 : e2*Math.sin(t*1.6 + o.k*1.3)*.02;
+    P0.set(0, TH + .058 + o.lift*.06 + o.fz*.34, .23 - o.fz*.05); P1.set(0, 1.19 + bob, o.chair.position.z + .035);
+    o.mask.position.lerpVectors(P0, P1, e2); o.mask.position.y += Math.sin(Math.PI*e2)*.22;
+    QY.setFromAxisAngle(UP, RM ? 0 : e2*Math.sin(t*.9 + o.k)*.18).premultiply(G.qFace);
+    QW.slerpQuaternions(G.qPlate, QY, e2);
+    if (o.fz > .002){ o.mask.getWorldPosition(v3); UPC.set(0, 1, 0).applyQuaternion(G.cam.quaternion); MQ.lookAt(G.cam.position, v3, UPC); QL.setFromRotationMatrix(MQ); o.sf.getWorldQuaternion(QS); QL.premultiply(QS.invert()); QW.slerp(QL, smooth(Math.min(1, o.fz))); }
+    o.mask.quaternion.copy(QW); o.mask.scale.setScalar(.22*(1 + o.lift*.1 + o.fz*1.1));
   });
   G.renderer.render(G.scene, G.cam);
   const w = fig.clientWidth, h = fig.clientHeight;
@@ -577,7 +553,7 @@ function recompute(cached){
   if (ev) for (const [uid, data] of seatsAll){ const x = data && data[eid]; if (x && typeof x === 'object') docs.push({id: uid, seat: Math.round(+x.seat), name: String(x.name || 'Invitado').slice(0, 40), at: +x.at || 0}); }
   const r = resolve(); assigned = r.m;
   const mineLost = r.lost.find(d => d.id === me && d.seat <= n && r.m.get(d.seat)?.id !== me);
-  if (mineLost && !cached && store){ toast(`Alguien eligió la máscara ${maskOf(mineLost.seat).n} un instante antes. Elige otra.`); store.release(eid).catch(() => {}); }
+  if (mineLost && !cached && store){ toast(`Alguien eligió el sitio ${mineLost.seat} un instante antes. Elige otro.`); store.release(eid).catch(() => {}); }
   if (n !== N){ N = n; if (G) buildTable(); }
   paint();
 }
@@ -589,18 +565,18 @@ function paint(rebuilt){
     const d = assigned.get(o.k), was = prev.get(o.k);
     o.tag.classList.toggle('taken', !!d); o.tag.classList.toggle('mine', !!d && d.id === me); o.tag.classList.toggle('sel', sel === o.k && !d);
     o.tag.textContent = d ? (d.id === me ? 'Tú · ' : '') + first(d.name) : o.k;
-    o.tag.setAttribute('aria-label', `Sitio ${o.k}, máscara ${maskOf(o.k).n}, ${d ? (d.id === me ? 'tu sitio' : 'ocupado por ' + d.name) : 'libre'}`);
+    o.tag.setAttribute('aria-label', `Sitio ${o.k}, ${d ? (d.id === me ? 'tu sitio' : 'ocupado por ' + d.name) : 'libre'}`);
     const nm = d ? first(d.name) : null;
     if (nm !== o.name){ o.name = nm; if (o.cmat.map) o.cmat.map.dispose(); o.cmat.map = nm ? cardTexture(nm) : null; o.cmat.needsUpdate = true; }
     if (d && !rebuilt && (!was || was.id !== d.id)){ o.tag.classList.remove('arrive'); void o.tag.offsetWidth; o.tag.classList.add('arrive'); }
   });
   prev = new Map(assigned);
   const free = N - assigned.size, city = ev ? ev.city : '';
-  if (view === 'landing'){ $('h1a').textContent = 'Gula es una cena con máscara.'; $('h1b').textContent = 'Una mesa, una ciudad y una dirección que nadie conoce hasta el mismo día. Si te ha llegado una invitación, ábrela y elige tu sitio.'; }
-  else if (!eventsLoaded){ $('h1a').textContent = 'Gula es una cena con máscara.'; $('h1b').textContent = 'Cargando la invitación…'; }
+  if (view === 'landing'){ $('h1a').textContent = 'Una mesa, una ciudad y una dirección'; $('h1b').textContent = 'que nadie conoce hasta el mismo día.'; }
+  else if (!eventsLoaded){ $('h1a').textContent = 'Una mesa, una ciudad y una dirección'; $('h1b').textContent = 'Cargando la invitación…'; }
   else if (missing){ $('h1a').textContent = 'Esta invitación ya no existe.'; $('h1b').textContent = 'Puede que la cena se haya cancelado. Pide un enlace nuevo a quien organiza.'; }
-  else if (!ev){ $('h1a').textContent = 'Gula es una cena con máscara.'; $('h1b').textContent = 'Todavía no hay ninguna convocada. Cuando la haya, la mesa estará aquí.'; }
-  else { $('h1a').textContent = `Gula es una cena para ${NUM[N] || N} en ${city}.`; $('h1b').textContent = bookable() ? 'Cada sitio tiene su máscara veneciana y el sitio exacto se desvela el mismo día. Elige la tuya.' : 'Esta cena ya se celebró.'; }
+  else if (!ev){ $('h1a').textContent = 'Todavía no hay mesa.'; $('h1b').textContent = 'Todavía no hay ninguna convocada. Cuando la haya, la mesa estará aquí.'; }
+  else { $('h1a').textContent = `Una cena para ${NUM[N] || N} en ${city}.`; $('h1b').textContent = bookable() ? 'La dirección exacta, el mismo día. Elige tu silla.' : 'Esta cena ya se celebró.'; }
   $('cDate').textContent = ev ? fmtDay(ev.date) : 'Por convocar';
   $('cTime').textContent = ev ? ev.time : '—';
   const dl = ev ? daysLeft(ev.date) : null;
@@ -609,15 +585,15 @@ function paint(rebuilt){
   const sec = eid ? secrets.get(eid) : null;
   $('cPlaceP').textContent = ev && ev.address ? 'Ya es el día: esta es la dirección.' : store && store.isOwner && sec ? `Solo tú la ves hasta ese día: ${sec}` : 'La dirección exacta se desvela el mismo día de la cena.';
   $('cAddr').textContent = ev && ev.address ? ev.address : ev ? fmtDay(ev.date).toLowerCase() : 'el día de la cena';
-  $('count').textContent = !ev ? '—' : !ready ? 'Poniendo la mesa…' : free ? `${free} de ${N} máscaras libres` : 'Mesa completa';
+  $('count').textContent = !ev ? '—' : !ready ? 'Poniendo la mesa…' : free ? `${free} de ${N} sitios libres` : 'Mesa completa';
   $('seatsTotal').textContent = ev ? N : '—';
-  $('hint').textContent = view === 'landing' ? 'Cada sitio, una máscara distinta. Cada cena, su propia mesa.' : !ev ? (missing ? 'Invitación no encontrada' : 'Aún no hay cena convocada') : mineOk ? `Tu sitio es el ${mine.seat}: la máscara ${maskOf(mine.seat).n}.` : !bookable() ? 'Esta cena ya pasó' : free ? 'Toca una silla o una máscara para elegir tu sitio' : 'No quedan sitios libres';
+  $('hint').textContent = view === 'landing' ? '' : !ev ? (missing ? 'Invitación no encontrada' : 'Aún no hay cena convocada') : mineOk ? `Tu sitio es el ${mine.seat}.` : !bookable() ? 'Esta cena ya pasó' : free ? 'Toca una silla para elegir tu sitio' : 'No quedan sitios libres';
   $('viewBtn').hidden = !mineOk; $('viewBtn').textContent = overview ? 'Volver a mi sitio' : 'Ver la mesa entera';
   const ol = $('guests'); ol.textContent = '';
   for (let k = 1; k <= N; k++){
-    const d = assigned.get(k), li = document.createElement('li'), n = document.createElement('span'), mk = document.createElement('span'), w = document.createElement('span');
-    n.className = 'n'; n.textContent = k; mk.className = 'mk'; mk.textContent = maskOf(k).n; w.className = 'who'; w.textContent = d ? d.name : 'Libre';
-    if (!d) li.className = 'empty'; li.append(n, mk, w);
+    const d = assigned.get(k), li = document.createElement('li'), n = document.createElement('span'), w = document.createElement('span');
+    n.className = 'n'; n.textContent = k; w.className = 'who'; w.textContent = d ? d.name : 'Libre';
+    if (!d) li.className = 'empty'; li.append(n, w);
     if (d && d.id === me){ const y = document.createElement('span'); y.className = 'you'; y.textContent = 'tú'; li.append(y); }
     li.dataset.k = k; ol.append(li);
   }
@@ -652,10 +628,10 @@ function paintOrg(){
   $('gTitle').textContent = ev ? `Invitados · ${fmtDay(ev.date)}, ${ev.city}` : 'Invitados';
   const tb = $('orgRows'); tb.textContent = '';
   const rows = [...assigned.values()].sort((a, b) => a.seat - b.seat);
-  if (!rows.length){ const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 6; td.textContent = ev ? 'Todavía no se ha sentado nadie.' : 'Elige o crea una cena.'; td.style.color = 'var(--mute)'; }
+  if (!rows.length){ const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 5; td.textContent = ev ? 'Todavía no se ha sentado nadie.' : 'Elige o crea una cena.'; td.style.color = 'var(--mute)'; }
   rows.forEach(d => {
     const c = (contactsAll.get(d.id) || {})[eid] || {}, tr = tb.insertRow();
-    [d.seat, maskOf(d.seat).n, d.name, c.email || '—', c.note || '—'].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i < 2) td.className = 'x'; });
+    [d.seat, d.name, c.email || '—', c.note || '—'].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i < 1) td.className = 'x'; });
     const td = tr.insertCell(), b = btn('Quitar', async () => { b.disabled = true; try { await store.removeGuest(d.id, eid); toast(`Sitio ${d.seat} liberado`); } catch(e){ b.disabled = false; toast('No se pudo quitar'); } });
     td.append(b);
   });
@@ -667,16 +643,16 @@ function openPanel(k){
   if (view !== 'event') return;
   if (!ev){ toast(missing ? 'Esta invitación ya no existe.' : 'Todavía no hay ninguna cena convocada.'); return; }
   const d = assigned.get(k), mine = myDoc();
-  if (d && d.id !== me){ toast(`La máscara ${maskOf(k).n} es de ${d.name}`); return; }
+  if (d && d.id !== me){ toast(`El sitio ${k} es de ${d.name}`); return; }
   overview = false; sel = d ? null : k; paint();
-  $('panel').hidden = false; $('pTitle').textContent = `Sitio ${k}`; $('pMask').textContent = `Máscara ${maskOf(k).n}`;
+  $('panel').hidden = false; $('pTitle').textContent = `Sitio ${k}`; 
   const mineHere = d && d.id === me;
   $('form').hidden = !!mineHere; $('mineRow').hidden = !mine;
   if (!bookable()){ $('pText').textContent = 'Esta cena ya pasó.'; $('form').hidden = true; $('mineRow').hidden = true; return; }
   if (!store || !store.canWrite){ $('pText').textContent = 'Puedes ver la mesa, pero tu acceso no permite elegir sitio. Pide a quien organiza que te invite.'; $('form').hidden = true; $('mineRow').hidden = true; return; }
-  $('pText').textContent = mineHere ? 'Esta es tu máscara. Si cambias de planes, deja tu sitio para que otra persona pueda sentarse.'
-    : mine ? `Ya tienes el sitio ${mine.seat}. Si eliges este, dejarás libre la máscara ${maskOf(mine.seat).n}.` : 'Deja tu nombre y esta máscara será tuya. La mesa entera lo verá.';
-  $('fGo').textContent = mine && !mineHere ? `Cambiarme a la ${maskOf(k).n}` : 'Quiero esta máscara';
+  $('pText').textContent = mineHere ? 'Este es tu sitio. Si cambias de planes, deja tu sitio para que otra persona pueda sentarse.'
+    : mine ? `Ya tienes el sitio ${mine.seat}. Si eliges este, dejarás libre el ${mine.seat}.` : 'Deja tu nombre y el sitio es tuyo. El resto de la mesa lo verá.';
+  $('fGo').textContent = mine && !mineHere ? `Cambiarme al ${k}` : 'Me siento aquí';
   if (!$('fName').value && mine) $('fName').value = mine.name;
   if (myContact[eid]){ $('fEmail').value ||= myContact[eid].email || ''; $('fNote').value ||= myContact[eid].note || ''; }
 }
@@ -704,12 +680,12 @@ $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const k = sel, name = $('fName').value.trim().slice(0, 40);
   if (!k || !name || !ev) return;
-  if (assigned.get(k)){ toast('Alguien acaba de elegir esa máscara. Prueba otra.'); closePanel(); return; }
+  if (assigned.get(k)){ toast('Alguien acaba de elegir ese sitio. Prueba otro.'); closePanel(); return; }
   $('fGo').disabled = true;
   try {
     await store.claim(eid, k, name, {email: $('fEmail').value.trim().slice(0, 80), note: $('fNote').value.trim().slice(0, 200)});
     $('panel').hidden = true; sel = null; overview = false; paint();
-    toast(`La máscara ${maskOf(k).n} es tuya. Te esperamos, ${first(name)}.`);
+    toast(`El sitio ${k} es tuyo. Te esperamos, ${first(name)}.`);
   } catch(err){ toast(err && err.code === 'invalid_argument' ? 'Tu acceso no permite elegir sitio.' : 'No se pudo guardar. Prueba otra vez.'); }
   $('fGo').disabled = false;
 });
