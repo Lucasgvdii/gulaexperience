@@ -435,7 +435,7 @@ function buildTable(){
     const kn = new THREE.Mesh(geo.knife, P); kn.position.set(.19, y + .003, .23);
     const gl = new THREE.Mesh(geo.glass, P); gl.position.set(.16, y, .43);
     set.add(ch, pl, nap, fk, kn, gl);
-    const mask = makeMask(maskOf(p.k)); mask.quaternion.copy(G.qPlate); mask.position.set(0, TH + .058, .23); sf.add(mask);
+    const mask = makeMask(maskOf(p.k)); mask.position.set(0, 1.19, -CH + .035); sf.add(mask);
     const card = new THREE.Group(); card.position.set(0, y, .42); card.scale.setScalar(.001); card.visible = false;
     const cmat = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: .85, envMapIntensity: .7});
     for (const side of [0, 1]){ const piv = new THREE.Group(); piv.rotation.y = side ? 0 : Math.PI; const f = new THREE.Mesh(geo.card, cmat);
@@ -443,7 +443,7 @@ function buildTable(){
     sf.add(card);
     chair.traverse(m => { if (m.isMesh) m.userData.k = p.k; }); mask.traverse(m => { if (m.isMesh) m.userData.k = p.k; });
     const tag = document.createElement('button'); tag.type = 'button'; tag.className = 'tag'; tag.dataset.k = p.k; tag.textContent = p.k; tagBox.append(tag);
-    seatObjs.push({k: p.k, a: p.a, sf, chair, fig3, mask, card, cmat, tag, off: RM ? 0 : .6, delay: RM ? 0 : .6 + i*.09, f: 0, c: 0, mm: 0, lift: 0, name: null});
+    seatObjs.push({k: p.k, a: p.a, sf, chair, fig3, mask, card, cmat, tag, off: RM ? 0 : .6, delay: RM ? 0 : .6 + i*.09, f: 0, c: 0, mm: 0, lift: 0, fz: 0, name: null});
   });
   scene.add(shadowed(T));
   const ext = R + CH + 1.4;
@@ -468,7 +468,7 @@ function focusSeat(){ if (sel) return sel; const mine = myDoc(); return mine && 
 const ease = p => 1 + 2.2*Math.pow(p - 1, 3) + 1.2*Math.pow(p - 1, 2);
 const smooth = p => p*p*(3 - 2*p);
 const angd = (a, b) => { let d = (a - b) % (Math.PI*2); if (d > Math.PI) d -= Math.PI*2; if (d < -Math.PI) d += Math.PI*2; return d; };
-const v3 = new THREE.Vector3(), P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), lookT = new THREE.Vector3();
+const v3 = new THREE.Vector3(), lookT = new THREE.Vector3(), MQ = new THREE.Matrix4(), QW = new THREE.Quaternion(), QS = new THREE.Quaternion(), QY = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), UPC = new THREE.Vector3();
 function loop(now){
   requestAnimationFrame(loop);
   if (!G.table || !cs) return;
@@ -488,20 +488,21 @@ function loop(now){
     o.off += (target - o.off)*(started ? kk : 1);
     o.chair.position.z = -CH - o.off;
     o.f = RM ? (taken ? 1 : 0) : Math.max(0, Math.min(1, o.f + (taken ? dt/.75 : -dt/.35)));
-    o.fig3.visible = o.f > 0; o.fig3.position.y = (1 - (taken ? ease(o.f) : o.f))*.9;
+    const fs = taken ? ease(o.f) : o.f; o.fig3.visible = o.f > .01; o.fig3.scale.set(1, Math.max(.001, fs), 1);
     const mat = dd && dd.id === me ? G.M.mine : G.M.figure; if (o.fig3.userData.mat !== mat){ o.fig3.userData.mat = mat; o.fig3.traverse(m => { if (m.isMesh) m.material = mat; }); }
     o.c += ((taken ? 1 : 0) - o.c)*kk; o.card.visible = o.c > .01; o.card.scale.setScalar(Math.max(o.c, .001));
-    o.mm = RM ? (taken ? 1 : 0) : Math.max(0, Math.min(1, o.mm + (taken && o.f >= 1 ? dt/.9 : taken ? 0 : -dt/.4)));
     o.lift += (((hover === o.k || sel === o.k) && !taken ? 1 : 0) - o.lift)*kk;
-    const e2 = smooth(o.mm);
-    P0.set(0, TH + .058 + o.lift*.06, .23); P1.set(0, 1.19 + o.fig3.position.y, o.chair.position.z + .035);
-    o.mask.position.lerpVectors(P0, P1, e2); o.mask.position.y += Math.sin(Math.PI*e2)*.3;
-    o.mask.quaternion.slerpQuaternions(G.qPlate, G.qFace, e2); o.mask.scale.setScalar(.24*(1 - .2*e2 + o.lift*.1));
+    o.fz += ((fk === o.k && !taken ? 1 : 0) - o.fz)*(RM ? 1 : kk*.6);
+    const worn = taken ? Math.min(1, fs) : 0, bob = RM ? 0 : (1 - worn)*(Math.sin(t*1.6 + o.k*1.3)*.018 + o.lift*.05);
+    o.mask.position.set(0, 1.19*Math.max(1, fs) + bob + o.fz*.3, o.chair.position.z + .035 + o.fz*.12);
+    if (fk === o.k && !taken){ o.mask.getWorldPosition(v3); UPC.set(0, 1, 0).applyQuaternion(G.cam.quaternion); MQ.lookAt(G.cam.position, v3, UPC); QW.setFromRotationMatrix(MQ); o.sf.getWorldQuaternion(QS); QW.premultiply(QS.invert()); }
+    else QW.copy(G.qFace).multiply(QY.setFromAxisAngle(UP, RM ? 0 : (1 - worn)*Math.sin(t*.9 + o.k)*.18));
+    o.mask.quaternion.slerp(QW, RM ? 1 : kk*.8); o.mask.scale.setScalar(.2*(1 + o.lift*.15 + o.fz*1.1));
   });
   G.renderer.render(G.scene, G.cam);
   const w = fig.clientWidth, h = fig.clientHeight;
-  seatObjs.forEach(o => { o.chair.getWorldPosition(v3); v3.y = assigned.get(o.k) ? 1.45 : 1.08; v3.project(G.cam);
-    o.tag.style.left = `${(v3.x*.5 + .5)*w}px`; o.tag.style.top = `${(-v3.y*.5 + .5)*h}px`; o.tag.style.opacity = t > o.delay + .4 ? 1 : 0; });
+  seatObjs.forEach(o => { o.mask.getWorldPosition(v3); v3.project(G.cam);
+    o.tag.style.left = `${(v3.x*.5 + .5)*w}px`; o.tag.style.top = `${(-v3.y*.5 + .5)*h - 34}px`; o.tag.style.opacity = t > o.delay + .4 && o.fz < .3 ? 1 : 0; });
 }
 
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
