@@ -237,7 +237,7 @@ body[data-view="landing"] .stage{max-width:none}
     <ol class="steps" id="steps" data-v="landing" aria-label="Cómo funciona">
       <li><h3>Alguien convoca</h3><p>Día, ciudad y cuántos se sientan.</p></li>
       <li><h3>Se invita a los comensales</h3><p>Un enlace para cada uno. Cada cual elige su silla.</p></li>
-      <li><h3 class="addr">Calle del Pez 12, Madrid</h3></li>
+      <li><h3 class="addr">Se desvela la ubicación</h3><p>El mismo día de la cena.</p></li>
     </ol>
   </div>
   </div>
@@ -757,7 +757,7 @@ function storyP(){
   if (view !== 'landing'){ sp = 0; return; }
   const r = $('story').getBoundingClientRect(), span = r.height - innerHeight;
   sp = span > 0 ? clamp01(-r.top/span) : 0;
-  const cp = Math.min(.8, clamp01(scrollY/(innerHeight*.8))), co = 0, c = $('curtain');
+  const cp = Math.min(.7, clamp01(scrollY/(innerHeight*.8))), co = 0, c = $('curtain');
   c.style.setProperty('--cp', cp.toFixed(3)); c.style.setProperty('--co', co.toFixed(3)); c.style.setProperty('--lead', (cp < .5 ? Math.sin(Math.PI*cp) : 1 - (cp - .5)*1.2).toFixed(3)); c.classList.toggle('gone', co >= 1);
   const on = sp < .2 ? -1 : sp < .45 ? 0 : sp < .76 ? 1 : 2;
   [...$('steps').children].forEach((li, i) => li.classList.toggle('on', i <= on));
