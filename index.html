@@ -147,6 +147,32 @@ body[data-view="event"] .stage{max-width:none}
 .side .panel{top:0}
 .side:has(.panel:not([hidden])) .facts{display:none}
 }
+.story{position:relative}
+.mark{position:absolute;left:0;top:0;height:0}
+.steps{list-style:none;margin:0;padding:0;z-index:4}
+.steps li{border-top:1px solid var(--edge);padding:14px 0 16px;color:var(--mute);transition:color .5s,border-color .5s}
+.steps h3{font:400 28px/1.1 "Instrument Serif",serif;margin:0}
+.steps p{margin:0;font-size:15px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .6s,margin .6s}
+.steps li.on{color:var(--ink);border-top-color:var(--ink)}
+.steps li.on p{max-height:90px;opacity:1;margin-top:6px}
+.steps li.on p:not(.addr){color:var(--mute)}
+.steps .addr{font:italic 400 24px/1.2 "Instrument Serif",serif;color:var(--ink);filter:blur(calc(var(--rev,1)*8px));opacity:calc(1 - var(--rev,1)*.6)}
+body[data-view="landing"] .story{height:max(340svh,2200px)}
+body[data-view="landing"] .stage{position:sticky;top:56px}
+body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 80px))}
+body[data-view="landing"] .under{display:none}
+body[data-view="landing"] .mark{top:min(60svh,500px)}
+.steps{position:static;margin-top:6px;min-height:100px;text-align:center}
+@media(max-width:1359px){body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 200px))}}
+.steps li{border:0;padding:0}
+.steps li:not(.on){display:none}
+@media(min-width:1360px){
+body[data-view="landing"] .stage{max-width:none}
+.steps{position:absolute;margin:0;min-height:0;left:auto;right:0;bottom:auto;top:50%;transform:translateY(-50%);width:clamp(240px,18vw,320px);text-align:left}
+.steps li{border-top:1px solid var(--edge);padding:14px 0 16px}
+.steps li.on{border-top-color:var(--ink)}
+.steps li:not(.on){display:block}
+}
 @media(max-width:860px){.cards{grid-template-columns:1fr}.card,.card:first-child,.card:last-child{min-height:0;border-left:0;padding:24px 0;border-top:1px solid var(--edge)}.card:first-child{border-top:0}.orggrid{grid-template-columns:1fr}}
 @media(max-width:600px){.panel{right:16px;left:16px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top.small .logo span{font-size:24px}.top nav.l{visibility:hidden;height:0;overflow:hidden}#orgLink{display:none}.logo img{height:48px}.topspace{height:76px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -167,6 +193,7 @@ body[data-view="event"] .stage{max-width:none}
   <div class="wrap">
     <h1 id="cena"><span id="h1a">Una mesa, una ciudad y una dirección</span> <span class="b" id="h1b">que nadie conoce hasta el mismo día.</span></h1>
   </div>
+  <div class="story" id="story"><i class="mark" id="como" aria-hidden="true"></i>
   <div class="wrap stage" id="mesa">
     <div class="tablecol">
     <div id="fig" aria-label="Mesa redonda">
@@ -203,29 +230,15 @@ body[data-view="event"] .stage{max-width:none}
       <div class="row" id="mineRow" hidden><button class="btn ghost" id="release" type="button">Dejar mi sitio</button></div>
     </div>
     </aside>
+    <ol class="steps" id="steps" data-v="landing" aria-label="Cómo funciona">
+      <li class="on"><h3>Alguien convoca</h3><p>Día, ciudad y cuántos se sientan.</p></li>
+      <li><h3>Te llega una invitación</h3><p>Un enlace a esa mesa. Cada uno elige su silla.</p></li>
+      <li><h3>El mismo día, la dirección</h3><p>Hasta entonces, nadie sabe dónde.</p><p class="addr">Calle del Pez 12, Madrid</p></li>
+    </ol>
+  </div>
   </div>
 </div>
 
-<section class="band" id="como" data-v="landing" style="padding-top:0"><div class="wrap cards">
-  <article class="card">
-    <div class="meta"><i>I</i>Convocar</div>
-    <h3>Alguien convoca</h3>
-    <p>Día, ciudad y cuántos se sientan.</p>
-    <div class="rows"><div>Sitios<span>de 2 a 16</span></div></div>
-  </article>
-  <article class="card">
-    <div class="meta"><i>II</i>Invitar</div>
-    <h3>Te llega una invitación</h3>
-    <p>Un enlace a esa mesa. Cada uno elige su silla.</p>
-    <div class="rows"><div>Enlace<span>uno por cena</span></div></div>
-  </article>
-  <article class="card">
-    <div class="meta"><i>III</i>Desvelar</div>
-    <h3>El mismo día, la dirección</h3>
-    <p>Hasta entonces, nadie sabe dónde.</p>
-    <div class="rows"><div>Dirección<span>ese mismo día</span></div></div>
-  </article>
-</div></section>
 
 
 <section class="band list" id="invitados" data-v="event"><div class="wrap">
@@ -283,6 +296,7 @@ body[data-view="event"] .stage{max-width:none}
 const ART_URL = 'https://claude.ai/artifact/CYLZRCTi8DG2twxond8cMk';
 const TH = 0.75, CH = 0.40, MAXS = 16;
 const $ = id => document.getElementById(id);
+const clamp01 = v => Math.max(0, Math.min(1, v));
 const fig = $('fig'), tagBox = $('tags');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUM = ['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis'];
@@ -309,6 +323,7 @@ const SOC = {instagram: 'IG', x: 'X', linkedin: 'in', github: 'GH'};
 const maskOf = k => MASKS[(k - 1) % MASKS.length];
 
 let N = 12, eid = null, ev = null, missing = false, eventsLoaded = false, orgSel = null;
+let sp = 0;
 let view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : 'landing'; document.body.dataset.view = view;
 let events = new Map(), seatsAll = new Map(), contactsAll = new Map(), secrets = new Map(), myContact = {};
 let docs = [], assigned = new Map(), prev = new Map();
@@ -529,6 +544,7 @@ function focusSeat(){ if (sel) return sel; const mine = myDoc(); return mine && 
 const smooth = p => p*p*(3 - 2*p);
 const angd = (a, b) => { let d = (a - b) % (Math.PI*2); if (d > Math.PI) d -= Math.PI*2; if (d < -Math.PI) d += Math.PI*2; return d; };
 const v3 = new THREE.Vector3(), lookT = new THREE.Vector3(), MQ = new THREE.Matrix4(), QW = new THREE.Quaternion(), QS = new THREE.Quaternion(), QY = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), UPC = new THREE.Vector3(), P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), QL = new THREE.Quaternion();
+const STORY = [3, 8, 1, 11, 6, 12, 4, 9, 2], STORY_N = ['Marta', 'Iñigo', 'Lucía', 'Pablo', 'Carmen', 'Teo', 'Ana', 'Bruno', 'Sofía'];
 function loop(now){
   requestAnimationFrame(loop);
   if (!G.table || !cs || !fig.clientWidth) return;
@@ -536,16 +552,19 @@ function loop(now){
   par += (parT - par)*.04;
   const fk = focusSeat(), fo = fk && seatObjs[fk - 1], half = L/2 + CH + .35;
   let tAz = base.az + par*.08, tEl = base.el, tD = distFor(base.el, half); lookT.set(0, TH*.5, 0);
+  const land = view === 'landing', s1 = land ? smooth(clamp01(sp/.32)) : 0;
+  if (land){ tAz += sp*.9; tEl = base.el + (1.12 - base.el)*s1; tD = distFor(base.el, half)*(1 - s1) + distFor(1.12, half)*1.04*s1; lookT.set(0, TH*(.5 + .1*s1), 0); }
   if (fo){ tAz = Math.atan2(Math.cos(fo.a), Math.sin(fo.a)); const sh = (L/2 + CH)*.28; tEl = 1.4; tD = distFor(1.4, half)*1.08; lookT.set(Math.cos(fo.a)*sh, TH*.6, Math.sin(fo.a)*sh); }
   const k = RM ? 1 : 1 - Math.exp(-Math.min(.25, (now - (G.lastCam || now))/1000)*2.6); G.lastCam = now;
   cs.az += angd(tAz, cs.az)*k; cs.el += (tEl - cs.el)*k; cs.d += (tD - cs.d)*k; cs.look.lerp(lookT, k);
   G.cam.position.set(cs.look.x + Math.sin(cs.az)*Math.cos(cs.el)*cs.d, cs.look.y + Math.sin(cs.el)*cs.d, cs.look.z + Math.cos(cs.az)*Math.cos(cs.el)*cs.d);
   G.cam.lookAt(cs.look);
-  G.vo = (G.vo ?? .1) + ((fo ? 0 : portrait ? .05 : .1) - (G.vo ?? .1))*k;
+  G.vo = (G.vo ?? .1) + ((fo ? 0 : (portrait ? .05 : .1)*(1 - s1)) - (G.vo ?? .1))*k;
   G.cam.setViewOffset(fig.clientWidth, fig.clientHeight, 0, fig.clientHeight*G.vo, fig.clientWidth, fig.clientHeight);
   const kk = RM ? 1 : .12;
   seatObjs.forEach(o => {
-    const dd = assigned.get(o.k), taken = !!dd, started = t > o.delay;
+    const oi = land ? STORY.indexOf(o.k) : -1, dd = assigned.get(o.k), taken = land ? oi >= 0 && clamp01((sp - .34)/.36)*STORY.length > oi + .2 : !!dd, started = t > o.delay;
+    if (land && taken && o.name !== STORY_N[oi]){ o.name = STORY_N[oi]; if (o.cmat.map) o.cmat.map.dispose(); o.cmat.map = cardTexture(o.name); o.cmat.needsUpdate = true; }
     const target = !started ? .6 : taken ? .03 : (hover === o.k || sel === o.k) ? .28 : 0;
     o.off += (target - o.off)*(started ? kk : 1);
     o.chair.position.z = -CH - o.off;
@@ -596,7 +615,7 @@ function route(){
   if (view === 'event'){ eid = m[1]; if (eventsLoaded && !events.has(eid)) missing = true; }
   else if (view === 'org'){ if (!orgSel || !events.has(orgSel)) orgSel = pickDefault(); eid = orgSel; }
   else eid = null;
-  recompute();
+  recompute(); storyP();
 }
 function recompute(cached){
   ev = eid && !missing ? events.get(eid) || null : null;
@@ -618,7 +637,7 @@ function paint(rebuilt){
     o.tag.classList.toggle('taken', !!d); o.tag.classList.toggle('mine', !!d && d.id === me); o.tag.classList.toggle('sel', sel === o.k && !d); o.tag.classList.toggle('wait', !!wait);
     o.tag.textContent = !d ? o.k : d.id === me ? (wait ? 'Tú · en espera' : 'Tú · ' + first(d.name)) : hide ? (wait ? 'En espera' : 'Ocupado') : first(d.name) + (wait ? ' · en espera' : '');
     o.tag.setAttribute('aria-label', `Sitio ${o.k}, ${!d ? 'libre' : d.id === me ? (wait ? 'tu solicitud, en espera' : 'tu sitio') : hide ? (wait ? 'en espera' : 'ocupado') : (wait ? 'en espera: ' : 'ocupado por ') + d.name}`);
-    const nm = d && !hide && !wait ? first(d.name) : null;
+    const nm = view === 'landing' ? o.name : d && !hide && !wait ? first(d.name) : null;
     if (nm !== o.name){ o.name = nm; if (o.cmat.map) o.cmat.map.dispose(); o.cmat.map = nm ? cardTexture(nm) : null; o.cmat.needsUpdate = true; }
     if (d && !rebuilt && (!was || was.id !== d.id)){ o.tag.classList.remove('arrive'); void o.tag.offsetWidth; o.tag.classList.add('arrive'); }
   });
@@ -733,6 +752,15 @@ $('guests').addEventListener('click', e => { const li = e.target.closest('li'); 
 $('pClose').onclick = closePanel;
 $('viewBtn').onclick = () => { overview = !overview; paint(); };
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const b = RM ? 'auto' : 'smooth'; if (a.dataset.go === 'cena') scrollTo({top: 0, behavior: b}); else $(a.dataset.go).scrollIntoView({behavior: b, block: 'start'}); }));
+function storyP(){
+  if (view !== 'landing'){ sp = 0; return; }
+  const r = $('story').getBoundingClientRect(), span = r.height - innerHeight;
+  sp = span > 0 ? clamp01(-r.top/span) : 0;
+  const on = sp < .3 ? 0 : sp < .72 ? 1 : 2;
+  [...$('steps').children].forEach((li, i) => li.classList.toggle('on', i === on));
+  $('steps').style.setProperty('--rev', (1 - clamp01((sp - .8)/.14)).toFixed(3));
+}
+addEventListener('scroll', storyP, {passive: true}); addEventListener('resize', storyP);
 const topBar = document.querySelector('.top'); const onScroll = () => topBar.classList.toggle('small', scrollY > 1); addEventListener('scroll', onScroll, {passive: true}); onScroll();
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('panel').hidden) closePanel(); });
 let swap;
