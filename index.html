@@ -155,27 +155,21 @@ body[data-view="landing"] .curtain{display:block}
 .ctext h1{margin:0 auto;max-width:18em}
 .cue{margin:28px 0 0;font:italic 400 20px/1 "Instrument Serif",serif;color:#a9a8a4}
 body[data-view="landing"] #cena{display:none}
-body[data-view="landing"] #hero{padding-top:0}
-.steps{transition:opacity .5s}
-.steps.off{opacity:0}
+body[data-view="landing"] #hero{padding-block:0}
 .mark{position:absolute;left:0;top:0;height:0}
-.steps{list-style:none;margin:0;padding:0;z-index:4}
-.steps li{border-top:1px solid var(--edge);padding:14px 0 16px;color:var(--mute);transition:color .5s,border-color .5s}
+.steps{list-style:none;margin:6px auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,40px);min-height:96px;text-align:center}
+.steps li{opacity:0;transform:translateX(-18px);transition:opacity .7s,transform .7s}
+.steps li.on{opacity:1;transform:none}
 .steps h3{font:400 28px/1.1 "Instrument Serif",serif;margin:0}
-.steps p{margin:0;font-size:15px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .6s,margin .6s}
-.steps li.on{color:var(--ink);border-top-color:var(--ink)}
-.steps li.on p{max-height:90px;opacity:1;margin-top:6px}
-.steps li.on p:not(.addr){color:var(--mute)}
+.steps p{margin:6px 0 0;font-size:15px;color:var(--mute)}
 .steps .addr{font:italic 400 30px/1.15 "Instrument Serif",serif;filter:blur(calc(var(--rev,1)*7px))}
+@media(max-width:600px){.steps h3,.steps .addr{font-size:20px}.steps p{font-size:13px}}
 body[data-view="landing"] .story{height:max(420svh,2700px)}
 body[data-view="landing"] .stage{position:sticky;top:92px}
 body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 104px))}
 body[data-view="landing"] .under{display:none}
 body[data-view="landing"] .mark{top:min(60svh,500px)}
-.steps{position:static;margin-top:6px;min-height:100px;text-align:center}
 body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 230px))}
-.steps li{border:0;padding:0}
-.steps li:not(.on){display:none}
 @media(min-width:1360px){
 body[data-view="landing"] .stage{max-width:none}
 }
@@ -766,9 +760,8 @@ function storyP(){
   const cp = Math.min(.8, clamp01(scrollY/(innerHeight*.8))), co = 0, c = $('curtain');
   c.style.setProperty('--cp', cp.toFixed(3)); c.style.setProperty('--co', co.toFixed(3)); c.style.setProperty('--lead', (cp < .5 ? Math.sin(Math.PI*cp) : 1 - (cp - .5)*1.2).toFixed(3)); c.classList.toggle('gone', co >= 1);
   const on = sp < .2 ? -1 : sp < .45 ? 0 : sp < .76 ? 1 : 2;
-  [...$('steps').children].forEach((li, i) => li.classList.toggle('on', i === on));
-  $('steps').classList.toggle('off', on < 0);
-  $('steps').style.setProperty('--rev', (1 - clamp01((sp - .78)/.12)).toFixed(3));
+  [...$('steps').children].forEach((li, i) => li.classList.toggle('on', i <= on));
+  $('steps').style.setProperty('--rev', (1 - clamp01((sp - .78)/.17)).toFixed(3));
 }
 function seam(){ const r = document.querySelector('.logo img').getBoundingClientRect(); if (r.width) $('curtain').style.setProperty('--seam', `${r.left + r.width/2}px`); }
 addEventListener('scroll', storyP, {passive: true}); addEventListener('resize', () => { storyP(); seam(); }); storyP(); seam();
