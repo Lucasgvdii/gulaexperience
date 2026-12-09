@@ -17,7 +17,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight"
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-block:18px 0;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.top nav{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.top nav a{font:italic 400 20px/1 "Instrument Serif",serif;letter-spacing:.01em;color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+.top nav a:hover,.top nav a:focus-visible{border-bottom-color:var(--ink);outline:none}
+.top nav a.quiet{color:var(--mute)}
 .top nav.r{justify-content:flex-end}
 .pill{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;background:var(--pill);border:1px solid var(--edge);border-radius:999px;padding:9px 14px;min-height:36px;white-space:nowrap;cursor:pointer}
 .pill:hover{border-color:var(--ink)}
@@ -104,9 +107,9 @@ footer{color:var(--mute);font-size:13px}
 </style>
 
 <div class="top">
-  <nav class="l" aria-label="Secciones"><a class="pill" href="#cena">La cena</a><a class="pill" href="#mesa">La mesa</a><a class="pill" href="#invitados">Invitados</a></nav>
+  <nav class="l" aria-label="Secciones"><a href="#cena">La cena</a><a href="#mesa">La mesa</a><a href="#invitados">Invitados</a></nav>
   <a class="logo" href="#cena" aria-label="Gula"><span aria-hidden="true">GU</span><img src="logo.png" alt="" width="94" height="64"><span aria-hidden="true">LA</span></a>
-  <nav class="r" aria-label="Más"><a class="pill" href="#invitacion">Invitación</a><a class="pill dark" id="orgLink" href="#org">Organizar</a></nav>
+  <nav class="r" aria-label="Más"><a href="#invitacion">Invitación</a><a class="quiet" id="orgLink" href="#org">Organizar</a></nav>
 </div>
 
 <div class="band">
