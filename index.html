@@ -31,7 +31,7 @@ h1{font:600 clamp(30px,3.9vw,52px)/1.12 "Inter Tight",sans-serif;letter-spacing:
 h1 .b{font:400 1.08em/1 "Instrument Serif",serif;letter-spacing:-.01em}
 .stage{margin-top:clamp(24px,3.5vw,44px)}
 #fig{position:relative;height:clamp(380px,56vw,760px);background:var(--bg);touch-action:manipulation}
-#fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.03);cursor:default}
+#fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.03);cursor:default;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 86%,transparent)}
 #fig.pointing canvas{cursor:pointer}
 #tags{position:absolute;inset:0;z-index:2;pointer-events:none}
 .tag{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-50%);font:400 17px/1 "Instrument Serif",serif;color:#3a3a38;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.14);border-radius:999px;min-width:34px;height:34px;padding:0 10px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;transition:background .3s,color .3s,border-color .3s,opacity .3s}
@@ -473,7 +473,7 @@ function loop(now){
   par += (parT - par)*.04;
   const fk = focusSeat(), fo = fk && seatObjs[fk - 1], half = L/2 + CH + .35;
   let tAz = base.az + par*.08, tEl = base.el, tD = distFor(base.el, half); lookT.set(0, TH*.5, 0);
-  if (fo){ tAz = Math.atan2(Math.cos(fo.a), Math.sin(fo.a)); tEl = 1.4; tD = distFor(1.4, half)*.98; lookT.set(Math.cos(fo.a)*L*.06, TH*.6, Math.sin(fo.a)*L*.06); }
+  if (fo){ tAz = Math.atan2(Math.cos(fo.a), Math.sin(fo.a)); const sh = (L/2 + CH)*.28; tEl = 1.4; tD = distFor(1.4, half)*1.08; lookT.set(Math.cos(fo.a)*sh, TH*.6, Math.sin(fo.a)*sh); }
   const k = RM ? 1 : 1 - Math.exp(-Math.min(.25, (now - (G.lastCam || now))/1000)*2.6); G.lastCam = now;
   cs.az += angd(tAz, cs.az)*k; cs.el += (tEl - cs.el)*k; cs.d += (tD - cs.d)*k; cs.look.lerp(lookT, k);
   G.cam.position.set(cs.look.x + Math.sin(cs.az)*Math.cos(cs.el)*cs.d, cs.look.y + Math.sin(cs.el)*cs.d, cs.look.z + Math.cos(cs.az)*Math.cos(cs.el)*cs.d);
