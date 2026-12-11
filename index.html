@@ -1244,7 +1244,7 @@ $('wlF').addEventListener('submit', async e => {
 $('vipL').addEventListener('click', e => { e.preventDefault(); if (view === 'landing') sceneTo('vip', 'Gula VIP', 'Solo con invitación'); else if (view === 'vip') sceneTo('', 'Gula', 'Mesa abierta'); });
 document.querySelector('.logo').addEventListener('click', e => { if (view === 'vip'){ e.preventDefault(); sceneTo('', 'Gula', 'Mesa abierta'); } });
 /* entrar directamente por #vip: el telón se abre solo sobre la cara VIP */
-if (view === 'vip'){ document.body.classList.add('scene'); curtainTo($('curtain'), {cp: 0, co: 0}, {cp: innerWidth <= 600 ? .9 : .7, co: 0}, 1200).then(() => document.body.classList.remove('scene')); }
+if (view === 'vip'){ document.body.classList.add('scene'); curtainTo($('curtain'), {cp: 0, co: 0}, {cp: innerWidth <= 600 ? .9 : .7, co: 0}, 1200).then(() => { document.body.classList.remove('scene'); storyP(); }); } // storyP: menús, scroll y telón al día al terminar (sin él, al recargar en #vip se quedaba a medias)
 $('joinL').addEventListener('click', e => { e.preventDefault(); const f = $('joinF'); f.hidden = !f.hidden; if (!f.hidden) $('joinI').focus(); });
 $('joinF').addEventListener('submit', e => { e.preventDefault(); const m = $('joinI').value.match(/#?e-([a-z0-9]{4,16})/i);
   if (!m){ toast('Ese enlace no parece una invitación'); return; } $('joinF').hidden = true; $('joinI').value = ''; location.hash = 'e-' + m[1].toLowerCase(); });
