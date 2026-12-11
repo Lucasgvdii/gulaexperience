@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gula</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a masked dinner whose address is only revealed on the day
+   IDEA a studio photograph of a white scale model of the set table; every place has its own Venetian mask
+   PICTURE real-time 3D maquette (round table, floor-length cloth, chairs, plates, a different mask on each plate); choosing a seat turns the table to a top-down view with your mask pointing at you, and booking seats a scale figure who puts the mask on
+   COLOUR greyscale only, always light: the page is the studio paper, so the white model sits on white; one graphite figure for you
+   TYPE Instrument Serif for the name, numbers and mask names + Inter Tight for text
+   LAYOUT anthropic.com-like: pill nav either side of the centred GU-mask-LA logo, two-voice headline, the table as the big media block, three invitation cards, guest list, organiser tools; phone: logo centred, one pill */
+:root{color-scheme:light;
+--bg:#f6f6f4;--ink:#141414;--mute:#686866;--edge:#d9d9d6;--card:#eeeeeb;--pill:#ffffff;--panel:#ffffff;--soft:#f3f3f2}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{position:fixed;left:0;right:0;top:0;z-index:20;background:transparent;mix-blend-mode:difference;box-shadow:0 1px 0 transparent;transition:padding .45s,box-shadow .45s;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-block:18px 10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top nav{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.top nav a{font:italic 400 20px/1 "Instrument Serif",serif;letter-spacing:.01em;color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+.top nav a:hover,.top nav a:focus-visible{border-bottom-color:#fff;outline:none}
+.top nav a.quiet{color:#9c9c9a}
+.top nav a,.top .logo{color:#fff}
+.top .logo img{filter:invert(1)}
+.top nav.r{justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;background:var(--pill);border:1px solid var(--edge);border-radius:999px;padding:9px 14px;min-height:36px;white-space:nowrap;cursor:pointer}
+.pill:hover{border-color:var(--ink)}
+.pill.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.logo{display:flex;align-items:center;gap:14px;justify-self:center;color:var(--ink);text-decoration:none}
+.logo{transition:gap .45s}
+.logo span{font:400 52px/1 "Instrument Serif",serif;letter-spacing:.08em;width:2.2em;padding-top:4px;transition:font-size .45s}
+.logo span:first-child{text-align:right;margin-right:-.08em}
+.logo span:last-child{text-align:left}
+.logo img{display:block;height:64px;width:auto;max-width:94px;transition:max-width .45s,height .45s,opacity .3s}
+body[data-view="landing"] [data-v]:not([data-v~="landing"]),body[data-view="event"] [data-v]:not([data-v~="event"]),body[data-view="org"] [data-v]:not([data-v~="org"]){display:none!important}
+body[data-view="landing"] #tags{display:none}
+h1,section{scroll-margin-top:100px}
+.topspace{height:92px}
+.band{transition:opacity .32s ease,transform .32s ease}
+body.leaving .band{opacity:0;transform:translateY(14px)}
+body.entering .band{opacity:0;transform:translateY(-10px);transition:none}
+h1{font:600 clamp(30px,3.9vw,52px)/1.12 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0;max-width:24em}
+h1 .b{font:400 1.08em/1 "Instrument Serif",serif;letter-spacing:-.01em}
+.stage{margin-top:clamp(4px,1vw,12px)}
+#fig{position:relative;height:clamp(380px,56vw,760px);background:var(--bg);touch-action:manipulation}
+#fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.03);cursor:default;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 86%,transparent)}
+#fig.pointing canvas{cursor:pointer}
+#tags{position:absolute;inset:0;z-index:2;pointer-events:none}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-50%);font:400 17px/1 "Instrument Serif",serif;color:#3a3a38;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.14);border-radius:999px;min-width:34px;height:34px;padding:0 10px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;transition:background .3s,color .3s,border-color .3s,opacity .3s}
+.tag:hover,.tag:focus-visible,.tag.sel{background:#1a1a1a;color:#f4f4f2;border-color:#1a1a1a;outline:none}
+.tag.taken{background:rgba(255,255,255,.9);color:#1a1a1a;border-color:rgba(0,0,0,.08);font-size:16px}
+.tag.mine{background:#2b2b2a;color:#f4f4f2;border-color:#2b2b2a}
+.tag.arrive{animation:pop .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.loading{position:absolute;inset:0;z-index:3;display:grid;place-items:center;color:#77756f;font:400 24px "Instrument Serif",serif;background:var(--bg);transition:opacity 1.2s;text-align:center;padding:24px}
+.loading.done{opacity:0;pointer-events:none}
+.under{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.hint{color:var(--mute);font-size:15px;margin:0;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--edge)}
+.card{padding:26px 30px 30px;display:flex;flex-direction:column;gap:12px;min-height:230px;border-left:1px solid var(--edge)}
+.card:first-child{border-left:0;padding-left:0}.card:last-child{padding-right:0}
+.meta{display:flex;gap:12px;align-items:baseline;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.meta i{font:italic 400 24px/1 "Instrument Serif",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.card h3{font:400 34px/1.05 "Instrument Serif",serif;letter-spacing:-.005em;margin:0}
+.card p{margin:0;color:var(--mute);font-size:15px;max-width:32ch}
+.card .rows{margin-top:auto}
+.card .rows div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--edge);padding:9px 0;font-size:13px;color:var(--mute)}
+.card .rows span{font:italic 400 19px/1.2 "Instrument Serif",serif;color:var(--ink);text-align:right}
+.card .go{align-self:flex-start;font:italic 400 21px/1 "Instrument Serif",serif;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding:4px 0;margin-top:4px}
+.card .go:hover{border-bottom-color:transparent}
+.sample{font-size:13px;color:var(--mute)}
+.panel{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:22px 22px 20px;z-index:5;box-shadow:0 14px 40px rgba(0,0,0,.18);animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.panel h2{font:400 34px/1 "Instrument Serif",serif;margin:0 0 2px}
+.panel .mask{font:400 20px/1.2 "Instrument Serif",serif;color:var(--mute);margin:0 0 10px}
+.panel p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.close{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer;border-radius:8px}
+label{display:block;font-size:14px;margin:10px 0 4px}
+input,textarea{width:100%;font:16px "Inter Tight",sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--edge);border-radius:8px;padding:10px 12px}
+input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+textarea{resize:vertical;min-height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:500 15px "Inter Tight",sans-serif;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--edge)}
+.btn:hover{opacity:.85}.btn:disabled{opacity:.4;cursor:default}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:calc(100vw - 32px);text-align:center}
+.list h2,.org h2{font:400 34px/1.1 "Instrument Serif",serif;margin:0 0 14px}
+.org h3{font:600 18px/1.3 "Inter Tight",sans-serif;margin:0 0 6px}
+.guests{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 28px}
+.guests li{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--edge);padding:10px 0}
+.guests .n{font:400 22px "Instrument Serif",serif;color:var(--mute);width:1.6em;flex:none}
+.guests .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.guests .empty .who{color:var(--mute)}
+.guests .you{font-size:13px;color:var(--mute);margin-left:auto}
+.org{min-height:60vh}
+.orggrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;margin-bottom:36px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset.opts{border:0;padding:0;margin:16px 0 0;min-width:0}
+fieldset.opts legend{font-size:14px;padding:0;margin-bottom:2px}
+.chk{display:flex;gap:10px;align-items:center;margin:7px 0;font-size:15px;cursor:pointer}
+.chk input{width:18px;height:18px;margin:0;padding:0;accent-color:#1a1a1a;flex:none}
+.chks{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.socials .fld:empty,.socials .fld[hidden]{display:none}
+.tag.wait{border-style:dashed;color:#5a5a58}
+.guests .wait .who{color:var(--mute);font-style:italic}
+td .mini + .mini{margin-left:6px}
+td.st{white-space:nowrap;color:var(--mute)}
+td.soc{font-size:13px;color:var(--mute);max-width:220px}
+.ev{border-top:1px solid var(--edge);padding:14px 0;display:grid;gap:8px}
+.ev.cur{border-top:2px solid var(--ink)}
+.ev .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.ev .h b{font:400 24px/1.1 "Instrument Serif",serif}
+.ev .h span{color:var(--mute);font-size:14px}
+.ev .acts{display:flex;gap:8px;flex-wrap:wrap}
+.ev input{font-size:13px;padding:7px 10px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+td.x{white-space:nowrap}
+.mini{font:inherit;font-size:14px;background:none;border:1px solid var(--edge);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.mini:hover{border-color:var(--ink)}
+.stage{position:relative}
+.side{margin-top:clamp(28px,4vw,56px)}
+.facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.facts div{border-top:1px solid var(--ink);padding:12px 0}
+.facts dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:4px 0 0;font:400 28px/1.15 "Instrument Serif",serif}
+.facts dd.sub{margin-top:4px;font:14px/1.45 "Inter Tight",sans-serif;color:var(--mute)}
+.side input,.side textarea{background:#fff}
+@media(max-width:600px){.facts{grid-template-columns:1fr}}
+@media(min-width:1100px){
+.side .panel{position:absolute;top:clamp(0px,2vw,24px);right:0;bottom:auto;width:clamp(280px,24vw,340px);background:var(--bg);border:0;border-top:1px solid var(--ink);border-radius:0;box-shadow:none;padding:18px 0 4px}
+.side .panel .close{top:10px;right:-8px}
+.side .panel h2{font-size:40px}
+}
+@media(min-width:1360px){
+body[data-view="event"] .stage{max-width:none}
+.side{position:absolute;top:clamp(0px,2vw,24px);right:0;margin:0;width:clamp(240px,18vw,320px);z-index:4}
+.facts{grid-template-columns:1fr}
+.facts div{border-top-color:var(--edge);padding:14px 0 16px}
+.facts div:first-child{border-top-color:var(--ink)}
+.side .panel{top:0}
+.side:has(.panel:not([hidden])) .facts{display:none}
+}
+.story{position:relative}
+.curtain{display:none;position:fixed;inset:0;z-index:15;pointer-events:none;--cp:0;--co:0;--lead:0;--seam:50%}
+body[data-view="landing"] .curtain{display:block}
+.curtain.gone{visibility:hidden}
+.drape{position:absolute;top:0;bottom:0;pointer-events:auto;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,0) 35%,rgba(0,0,0,.4)),repeating-linear-gradient(90deg,#141414 0,#262625 1.6%,#3b3b3a 3%,#2a2a29 4.3%,#181818 5.6%,#0f0f0f 6.6%)}
+.drape.l{left:0;width:calc(var(--seam) + 1px);transform-origin:0 50%;transform:translateX(calc(var(--co)*-100%)) scaleX(calc(1 - var(--cp)*.82));box-shadow:inset -14px 0 24px rgba(0,0,0,.5);clip-path:polygon(0 0,100% 0,calc(100% - var(--lead)*2%) 20%,calc(100% - var(--lead)*7%) 40%,calc(100% - var(--lead)*15%) 60%,calc(100% - var(--lead)*26%) 80%,calc(100% - var(--lead)*40%) 100%,0 100%)}
+.drape.r{left:var(--seam);right:0;transform-origin:100% 50%;transform:translateX(calc(var(--co)*100%)) scaleX(calc(1 - var(--cp)*.82));box-shadow:inset 14px 0 24px rgba(0,0,0,.5);clip-path:polygon(0 0,100% 0,100% 100%,calc(var(--lead)*40%) 100%,calc(var(--lead)*26%) 80%,calc(var(--lead)*15%) 60%,calc(var(--lead)*7%) 40%,calc(var(--lead)*2%) 20%)}
+html{scrollbar-width:thin;scrollbar-color:rgba(128,128,128,.28) transparent}
+::-webkit-scrollbar{width:6px;height:6px;background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(128,128,128,.28);border-radius:3px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+html:has(body[data-view="landing"]){scrollbar-color:rgba(255,255,255,.16) #161616}
+html:has(body[data-view="landing"]) ::-webkit-scrollbar-track,html:has(body[data-view="landing"]) ::-webkit-scrollbar-corner{background:#161616}
+html:has(body[data-view="landing"]) ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16)}
+.cgl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.curtain.gl .drape{background:none;box-shadow:none}
+.ctext{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:0 max(5vw,16px);text-align:center;color:#ecebe8;opacity:calc(1 - var(--cp)*2.2)}
+.ctext h1{margin:0 auto;max-width:18em}
+.cue{margin:28px 0 0;font:italic 400 20px/1 "Instrument Serif",serif;color:#a9a8a4;background:none;border:0;padding:8px 14px;cursor:pointer;pointer-events:auto;transition:color .3s}
+.cue:hover{color:#ecebe8}
+.curtain.shut .drape{cursor:pointer}
+body[data-view="landing"] #cena{display:none}
+body[data-view="landing"] #hero{padding-block:0}
+.mark{position:absolute;left:0;top:0;height:0}
+.steps{list-style:none;margin:6px auto 0;padding:0;max-width:min(900px,54vw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,40px);min-height:96px;text-align:center}
+.steps li{opacity:0;transform:translateX(-18px);transition:opacity .7s,transform .7s}
+.steps li.on{opacity:1;transform:none}
+body[data-view="landing"] .top nav.l{justify-content:flex-end;padding-right:clamp(10px,1.6vw,24px)}
+body[data-view="landing"] .top nav.r{justify-content:flex-start;padding-left:clamp(10px,1.6vw,24px)}
+body[data-view="landing"] #orgLink{display:none}
+.top nav a.near{color:#b4b4b2;font-size:19px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .7s,transform .7s,border-color .3s}
+body.revealed .top nav a.near{opacity:1;pointer-events:auto;transform:none}
+.top nav a.near,.top nav a.near:hover,.top nav a.near:focus-visible{border-bottom-color:transparent;background:linear-gradient(#fff,#fff) no-repeat 0 100%/0 1px;transition:opacity .7s,transform .7s,background-size .35s ease-out}
+.top nav a.near:hover,.top nav a.near:focus-visible{background-size:100% 1px}
+.join{position:fixed;z-index:21;top:96px;left:var(--seam,50%);transform:translateX(-50%);width:min(420px,calc(100vw - 32px));display:flex;gap:8px;background:var(--panel);border:1px solid var(--edge);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.join input{border:0;background:none;padding:8px 0;font-size:15px}
+.join input:focus{outline:none}
+.join .btn{min-height:38px;padding:8px 16px;font-size:14px}
+#regRow{margin-top:8px}
+.side:has(.panel:not([hidden])) #regRow{display:none}
+.side .panel select,.panel select{width:100%;font:16px "Inter Tight",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--edge);border-radius:8px;padding:10px 12px}
+.panel fieldset.opts{margin-top:12px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:8px;margin:6px 0}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 10px}
+.ghead h3{margin:0}
+.filt{display:flex;gap:8px;align-items:center;margin:0;font-size:14px;color:var(--mute)}
+.filt select,.tbl select,td select{font:inherit;font-size:14px;border:1px solid var(--edge);border-radius:8px;padding:6px 8px;background:#fff;color:var(--ink);max-width:260px}
+.evform{max-width:640px;border-top:2px solid var(--ink);padding-top:14px;margin:18px 0 10px}
+.ev .h b{cursor:pointer}
+.twarn{margin:0;font-size:13px;color:var(--ink)}
+.tbls{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tbl{border-top:2px solid var(--ink);padding:12px 0;display:grid;gap:8px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto 64px auto;gap:8px;align-items:center}
+.tbl input{font-size:14px;padding:7px 10px}
+.tbl .tname{font:400 22px/1.1 "Instrument Serif",serif;padding:4px 8px}
+.tocc{font-size:13px;color:var(--mute);white-space:nowrap}
+.twho{margin:0;font-size:13px;color:var(--mute)}
+.tbl .acts{display:flex;gap:8px;flex-wrap:wrap}
+td.prof{font-size:13px;max-width:360px}
+td.prof i{font-style:normal;color:var(--mute)}
+.tseat{font-size:12px;color:var(--mute)}
+.cs{display:block;width:100%;min-height:44px;text-align:left;font:16px "Inter Tight",sans-serif;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23141414' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 13px center/11px;border:1px solid var(--edge);border-radius:8px;padding:10px 36px 10px 12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .2s}
+.cs:hover{border-color:#bdbdba}
+.cs:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.cs[aria-expanded="true"]{border-color:var(--ink)}
+.cs.ph{color:var(--mute)}
+.cs.sm{display:inline-block;width:auto;min-height:34px;max-width:300px;font-size:14px;padding:6px 30px 6px 10px;background-position:right 10px center}
+.pop{position:fixed;z-index:40;background:#fff;border:1px solid var(--edge);border-radius:12px;box-shadow:0 18px 44px rgba(0,0,0,.14);padding:6px;max-height:min(320px,60vh);overflow:auto;animation:rise .18s ease-out}
+.pop .opt{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;text-align:left;font:15px "Inter Tight",sans-serif;color:var(--ink);background:none;border:0;border-radius:8px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+.pop .opt:hover,.pop .opt:focus-visible{background:var(--soft);outline:none}
+.pop .opt[aria-selected="true"]{font-weight:500}
+.pop .opt[aria-selected="true"]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none}
+.pop .opt:disabled{color:#b8b8b5;cursor:default;background:none}
+.pop.calp{padding:14px;width:300px;max-height:none}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calh b{font:400 24px/1 "Instrument Serif",serif;display:inline-block}
+.calh b::first-letter{text-transform:uppercase}
+.calnav{width:34px;height:34px;border:0;background:none;border-radius:50%;font:20px/1 "Inter Tight",sans-serif;color:var(--ink);cursor:pointer}
+.calnav:hover,.calnav:focus-visible{background:var(--soft);outline:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal .dow{font-size:11px;letter-spacing:.08em;color:var(--mute);padding:4px 0 6px}
+.cal .day{height:36px;border:0;background:none;border-radius:50%;font:15px "Inter Tight",sans-serif;color:var(--ink);cursor:pointer;padding:0}
+.cal .day:hover,.cal .day:focus-visible{background:var(--soft);outline:none}
+.cal .day.today{box-shadow:inset 0 0 0 1px var(--edge)}
+.cal .day.on{background:var(--ink);color:#fff}
+.cal .day:disabled{color:#cdcdca;cursor:default;background:none}
+.steps h3{font:400 28px/1.1 "Instrument Serif",serif;margin:0}
+.steps p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.steps .addr{font:italic 400 30px/1.15 "Instrument Serif",serif;filter:blur(calc(var(--rev,1)*7px))}
+@media(max-width:600px){.steps{max-width:74vw;gap:0 10px}.steps h3,.steps .addr{font-size:17px}.steps p{font-size:12px}}
+html:has(body[data-view="landing"]){overflow:hidden;overscroll-behavior:none}
+body[data-view="landing"] .story{height:calc(100svh - 92px);overflow:hidden}
+@media(max-width:600px){body[data-view="landing"] .story{height:calc(100svh - 76px)}}
+body[data-view="landing"] .stage{position:sticky;top:92px}
+body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 104px))}
+body[data-view="landing"] .under{display:none}
+body[data-view="landing"] .mark{top:min(60svh,500px)}
+body[data-view="landing"] #fig{height:min(clamp(380px,56vw,760px),calc(100svh - 230px))}
+@media(min-width:1360px){
+body[data-view="landing"] .stage{max-width:none}
+}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.card,.card:first-child,.card:last-child{min-height:0;border-left:0;padding:24px 0;border-top:1px solid var(--edge)}.card:first-child{border-top:0}.orggrid{grid-template-columns:1fr}}
+@media(max-width:600px){.panel{right:16px;left:16px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:70svh;overflow:auto}.logo{gap:8px}.logo span{font-size:36px}.top nav.l{visibility:hidden;height:0;overflow:hidden}#orgLink{display:none}body[data-view="landing"] .top nav.l{visibility:visible;height:auto;overflow:visible}.top nav a.near{font-size:15px}.join{top:80px}.logo img{height:48px}.topspace{height:76px}#fig{height:min(128vw,80svh)}.tag{font-size:15px;height:30px;min-width:30px;padding:0 8px}.tag.taken{font-size:14px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div class="topspace" aria-hidden="true"></div>
+<script>document.body.dataset.view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : 'landing';</script>
+<div class="top">
+  <nav class="l" aria-label="Secciones">
+    <a data-v="event" data-go="cena" href="#cena">La cena</a><a data-v="event" data-go="mesa" href="#mesa">La mesa</a><a data-v="event" data-go="invitados" href="#invitados">Invitados</a>
+    <a data-v="org" href="#">Inicio</a>
+    <a data-v="landing" class="near" id="orgL" href="#org">Organizar una gula</a>
+  </nav>
+  <a class="logo" href="#" aria-label="Gula, inicio"><span aria-hidden="true">GU</span><img src="../logo.png" alt="" width="94" height="64"><span aria-hidden="true">LA</span></a>
+  <nav class="r" aria-label="Más"><a data-v="landing" class="near" id="joinL" href="#">Me han invitado</a><a data-v="event" data-go="invitacion" href="#invitacion">Invitación</a><a class="quiet" id="orgLink" href="#org">Organizar</a></nav>
+</div>
+
+<div class="curtain" id="curtain" data-v="landing" aria-hidden="false">
+  <canvas class="cgl" aria-hidden="true"></canvas><div class="drape l"></div><div class="drape r"></div>
+  <script>
+  /* Telón: cada paño es tela de verdad. Una anchura fija de tejido (1.35× el hueco) se reparte entre la barra y el borde
+     que va recogiéndose; donde se comprime más, los pliegues son más estrechos y hondos, y como el borde se curva al abrir,
+     los pliegues (cilindros verticales) se curvan con él. Terciopelo: difusa baja, brillo en los flancos, borde que se enrolla,
+     el bajo cae más allá del borde de la pantalla, y sombra sobre la página. Las .drape quedan como zonas de clic; sin WebGL se ve el telón CSS de antes. */
+  (() => {
+    const c = document.currentScript.parentNode, cv = c.querySelector('.cgl');
+    const gl = cv.getContext('webgl', {alpha: true, premultipliedAlpha: true, antialias: false});
+    if (!gl) return;
+    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;
+uniform vec2 R; uniform float S, CP, LD, CO, D;
+vec4 drape(float x, float W0, float v, float sd, out float shadow){
+  float E = W0*(1. - .82*CP)*(1. - LD*.4*v*v) - CO*W0;
+  float d = E - x;
+  float N = max(5., floor(W0/(62.*D) + .5));
+  float p = 1. + .5*CP + .7*LD*v*v;
+  float u = pow(clamp(x/max(E, 1.), 0., 1.), 1./p);
+  float cmp = E*p*pow(max(u, .001), p - 1.)/(W0*1.35);
+  float k = clamp(sqrt(max(1./(cmp*cmp) - 1., 0.))*1.3, .35, 3.5);
+  float ph = 6.2832*(N*u + .3*sin(u*7.3 + sd) + .12*sin(u*17. + sd*2.) + v*(.15 + .3*LD)*sin(u*4.1 + sd*3.));
+  k *= .8 + .2*sin(u*23. + sd*5.);
+  float z = sin(ph), s = k*cos(ph);
+  float a = clamp(d + .5, 0., 1.);
+  float er = clamp(1. - d/(16.*D), 0., 1.);
+  vec3 n = normalize(vec3(-s + er*er*2.6, 0., 1.));
+  float dif = max(dot(n, normalize(vec3(.35, .5, 1.))), 0.);
+  float sheen = pow(1. - n.z, 2.);
+  float ao = .42 + .58*smoothstep(-1., 1., z);
+  vec3 col = (vec3(.16, .16, .155)*(.22 + dif) + vec3(.55)*sheen*.32)*ao*(1.1 - .55*v);
+  shadow = d < 0. ? .38*pow(clamp(1. + d/(30.*D), 0., 1.), 2.) : 0.;
+  return vec4(col*a, a);
+}
+void main(){
+  vec2 f = vec2(gl_FragCoord.x, R.y - gl_FragCoord.y);
+  float v = f.y/R.y, sl, sr;
+  vec4 l = drape(f.x, S + D, v, 1.3, sl), r = drape(R.x - f.x, R.x - S, v, 4.1, sr);
+  vec4 o = vec4(0., 0., 0., max(sl, sr));
+  o = r + o*(1. - r.a);
+  gl_FragColor = l + o*(1. - l.a);
+}`));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const U = {}; ['R', 'S', 'CP', 'LD', 'CO', 'D'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const w = c.clientWidth, h = c.clientHeight;
+      if (!w || !h || c.classList.contains('gone')) return;
+      const D = Math.min(devicePixelRatio || 1, 1.5), W = Math.round(w*D), H = Math.round(h*D);
+      if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
+      const st = c.style, cp = parseFloat(st.getPropertyValue('--cp')) || 0, sv = st.getPropertyValue('--seam').trim();
+      const seam = sv.endsWith('px') ? parseFloat(sv) : w/2;
+      gl.uniform2f(U.R, W, H); gl.uniform1f(U.S, seam*D); gl.uniform1f(U.D, D);
+      gl.uniform1f(U.CP, cp); gl.uniform1f(U.CO, parseFloat(st.getPropertyValue('--co')) || 0);
+      gl.uniform1f(U.LD, cp < .5 ? Math.sin(Math.PI*cp) : 1 - (cp - .5)*1.2);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    cv.addEventListener('webglcontextlost', () => c.classList.remove('gl'));
+    window.curtainDraw = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    c.classList.add('gl'); draw();
+  })();
+  </script>
+  <div class="ctext"><h1>Una mesa, una ciudad y una dirección <span class="b">que nadie conoce hasta el mismo día.</span></h1><button class="cue" id="cue" type="button">Haz clic para abrir</button></div>
+</div>
+<div class="band" id="hero" data-v="landing event">
+  <div class="wrap">
+    <h1 id="cena"><span id="h1a">Una mesa, una ciudad y una dirección</span> <span class="b" id="h1b">que nadie conoce hasta el mismo día.</span></h1>
+  </div>
+  <div class="story" id="story"><i class="mark" id="como" aria-hidden="true"></i>
+  <div class="wrap stage" id="mesa">
+    <div class="tablecol">
+    <div id="fig" aria-label="Mesa redonda">
+      <div id="tags"></div>
+      <div class="loading" id="loading">Poniendo la mesa…</div>
+    </div>
+    <div class="under"><p class="hint" id="hint">Toca una silla para elegir tu sitio</p><button class="mini" id="viewBtn" type="button" hidden>Ver la mesa entera</button></div>
+    </div>
+    <aside class="side" id="invitacion" data-v="event" aria-label="La cena">
+    <dl class="facts">
+      <div><dt>Cuándo</dt><dd id="iWhen">—</dd><dd class="sub" id="iWhenSub"></dd></div>
+      <div><dt>Dónde</dt><dd id="iWhere">—</dd><dd class="sub" id="iWhereSub"></dd></div>
+      <div><dt>Cuántos</dt><dd id="iHow">—</dd><dd class="sub" id="iHowSub"></dd></div>
+    </dl>
+    <div class="row" id="regRow"><button class="btn" id="regBtn" type="button">Apuntarme</button></div>
+    <div class="panel" id="panel" hidden role="region" aria-labelledby="pTitle">
+      <button class="close" id="pClose" type="button" aria-label="Cerrar">×</button>
+      <h2 id="pTitle">Apúntate</h2>
+      <p id="pText"></p>
+      <form id="form" autocomplete="on">
+        <label for="fName">Tu nombre</label>
+        <input id="fName" name="name" maxlength="40" required>
+        <div class="fld" data-f="email"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" maxlength="80"></div>
+        <fieldset class="fld opts" data-f="dates"><legend>¿Qué fechas te van?</legend><div id="fDates"></div></fieldset>
+        <div class="fld" data-f="food"><label for="fFood">Qué te apetece cenar</label><input id="fFood" maxlength="120" placeholder="Japonés, italiano, de cuchara…"></div>
+        <div class="fld" data-f="price"><label for="fPrice">Cuánto quieres gastar</label><select id="fPrice"><option value="">Me da igual</option><option>Menos de 25 €</option><option>25–40 €</option><option>40–60 €</option><option>Más de 60 €</option></select></div>
+        <div class="fld" data-f="diet"><label for="fDiet">Dieta y alergias</label><input id="fDiet" maxlength="120" placeholder="Vegetariano, sin gluten…"></div>
+        <div class="fld" data-f="interests"><label for="fInt">De qué te gusta hablar</label><input id="fInt" maxlength="160" placeholder="Arte, tecnología, viajes…"></div>
+        <div class="f2">
+          <div class="fld" data-f="lang"><label for="fLang">Idiomas</label><input id="fLang" maxlength="80" placeholder="Español, inglés…"></div>
+          <div class="fld" data-f="age"><label for="fAge">Edad</label><select id="fAge"><option value="">Prefiero no decirlo</option><option>18–25</option><option>26–35</option><option>36–45</option><option>46–60</option><option>Más de 60</option></select></div>
+        </div>
+        <div class="fld" data-f="with"><label for="fWith">Con quién te gustaría sentarte</label><input id="fWith" maxlength="120"></div>
+        <div class="fld" data-f="avoid"><label for="fAvoid">Con quién prefieres no coincidir</label><input id="fAvoid" maxlength="120"></div>
+        <div class="fld" data-f="note"><label for="fNote">Algo más que debamos saber</label><textarea id="fNote" name="note" maxlength="200" rows="2"></textarea></div>
+        <div class="f2 socials">
+          <div class="fld" data-f="instagram"><label for="fIg">Instagram</label><input id="fIg" maxlength="80" placeholder="@usuario"></div>
+          <div class="fld" data-f="x"><label for="fX">X / Twitter</label><input id="fX" maxlength="80" placeholder="@usuario"></div>
+          <div class="fld" data-f="linkedin"><label for="fLi">LinkedIn</label><input id="fLi" maxlength="80" placeholder="usuario o enlace"></div>
+          <div class="fld" data-f="github"><label for="fGh">GitHub</label><input id="fGh" maxlength="80" placeholder="usuario"></div>
+        </div>
+        <p class="sample">Solo quien organiza ve tus respuestas.</p>
+        <div class="row"><button class="btn" id="fGo" type="submit">Apuntarme</button></div>
+      </form>
+      <div class="row" id="mineRow" hidden><button class="btn ghost" id="release" type="button">Borrarme</button></div>
+    </div>
+    </aside>
+    <ol class="steps" id="steps" data-v="landing" aria-label="Cómo funciona">
+      <li><h3>Alguien convoca</h3><p>Día, ciudad y cuántos se sientan.</p></li>
+      <li><h3>Los comensales se registran</h3><p>Cada uno deja sus preferencias.</p></li>
+      <li><h3 class="addr">Se desvela la ubicación</h3><p>El mismo día de la cena.</p></li>
+    </ol>
+  </div>
+  </div>
+</div>
+
+
+
+<section class="band list" id="invitados" data-v="event"><div class="wrap">
+  <h2>En la mesa</h2>
+  <ol class="guests" id="guests"></ol>
+</div></section>
+
+<section class="band org" id="org" data-v="org"><div class="wrap">
+  <h2>Organizar</h2>
+  <p class="sample" id="orgNo">Esta parte es solo para quien monta las gulas. Si te han invitado, abre el enlace que te enviaron.</p>
+  <div id="orgBody" hidden>
+  <div class="ghead"><h3>Tus gulas</h3><button class="mini" id="newBtn" type="button">+ Nueva gula</button></div>
+  <div id="evList"></div>
+    <form id="newEv" class="evform" hidden>
+      <h3 id="evFormT">Nueva gula</h3>
+      <div class="f2"><div><label for="eCity">Ciudad</label><input id="eCity" value="Madrid" maxlength="40" required></div><div><label for="eLimit">Límite de personas</label><input id="eLimit" type="number" min="2" max="999" placeholder="Sin límite"></div></div>
+      <fieldset class="opts"><legend>Fechas posibles</legend><div id="eDates"></div><button class="mini" type="button" id="eAddDate">+ Otra fecha</button></fieldset>
+      <fieldset class="opts"><legend>Comensales</legend>
+        <label class="chk"><input type="checkbox" id="eVisible" checked> Los de una misma mesa se ven entre sí</label>
+      </fieldset>
+      <fieldset class="opts"><legend>Qué les pido al apuntarse, además del nombre</legend><div class="chks" id="eFields"></div></fieldset>
+      <div class="row"><button class="btn" type="submit" id="evGo">Crear gula</button><button class="btn ghost" type="button" id="evCancel" hidden>Cancelar</button></div>
+      <p class="sample">Sin límite, se apunta todo el que quiera y tú decides dónde cortar. Con más de una fecha, cada comensal marca las que le van.</p>
+    </form>
+  <div id="gBox">
+    <div class="ghead"><h3 id="gTitle">Mesas</h3><button class="mini" id="addTbl" type="button">+ Añadir mesa</button></div>
+    <div class="tbls" id="tblList"></div>
+    <div class="ghead"><h3 id="rTitle">Inscritos</h3><label class="filt">Fecha <select id="rFilter"></select></label></div>
+    <div class="scroll"><table><thead><tr><th>Nombre</th><th>Fechas</th><th>Perfil</th><th>Mesa</th><th></th></tr></thead><tbody id="orgRows"></tbody></table></div>
+  </div>
+  </div>
+</div></section>
+
+
+<form class="join" id="joinF" data-v="landing" hidden><input id="joinI" placeholder="Pega aquí el enlace de tu invitación" aria-label="Enlace de tu invitación" autocomplete="off"><button class="btn" type="submit">Abrir</button></form>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script>
+{
+const ART_URL = 'https://claude.ai/artifact/CYLZRCTi8DG2twxond8cMk';
+const TH = 0.75, CH = 0.40, MAXS = 16;
+const $ = id => document.getElementById(id);
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const fig = $('fig'), tagBox = $('tags');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NUM = ['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis'];
+const MASKS = [
+  {n:'Colombina', p:'swirl', a:'#1c1c1b', b:'#8f8f8c', c:'fleur', metal:.2},
+  {n:'Notte', p:'swirl', a:'#101010', b:'#5a5a58', c:'fleur', metal:.25},
+  {n:'Arlecchino', p:'harlequin', a:'#141414', b:'#6e6e6c', c:'none'},
+  {n:'Gatto', p:'dots', a:'#1b1b1b', b:'#7c7c7a', c:'ears'},
+  {n:'Sole', p:'rays', a:'#222221', b:'#8a8a87', c:'rays', metal:.3},
+  {n:'Luna', p:'half', a:'#121212', b:'#4a4a48', c:'none'},
+  {n:'Piuma', p:'stripes', a:'#1e1e1d', b:'#5f5f5d', c:'feathers'},
+  {n:'Medico', p:'solid', a:'#262625', c:'beak'},
+  {n:'Dama', p:'lace', a:'#1a1a1a', b:'#9a9a97', c:'fleur', metal:.6},
+  {n:'Pierrot', p:'tear', a:'#202020', b:'#a5a5a2', c:'none'},
+  {n:'Corvo', p:'solid', a:'#0f0f0f', c:'beak', metal:.15},
+  {n:'Scacchi', p:'checker', a:'#121212', b:'#555553', c:'ears'},
+  {n:'Onda', p:'waves', a:'#1f1f1e', b:'#727270', c:'none'},
+  {n:'Stella', p:'stars', a:'#161616', b:'#9c9c99', c:'rays', metal:.2},
+  {n:'Fiamma', p:'swirl', a:'#2a2a29', b:'#121212', c:'feathers'},
+  {n:'Perla', p:'dots', a:'#181818', b:'#b0b0ad', c:'fleur', metal:.35}
+];
+const FIELDS = [['email', 'fEmail', 80, 'Email'], ['food', 'fFood', 120, 'Qué le apetece cenar'], ['price', 'fPrice', 20, 'Precio'], ['diet', 'fDiet', 120, 'Dieta y alergias'], ['interests', 'fInt', 160, 'Intereses'], ['lang', 'fLang', 80, 'Idiomas'], ['age', 'fAge', 12, 'Edad'], ['with', 'fWith', 120, 'Con quién quiere sentarse'], ['avoid', 'fAvoid', 120, 'Con quién no'], ['note', 'fNote', 200, 'Notas'], ['instagram', 'fIg', 80, 'Instagram'], ['x', 'fX', 80, 'X / Twitter'], ['linkedin', 'fLi', 80, 'LinkedIn'], ['github', 'fGh', 80, 'GitHub']];
+const DEF_F = ['email', 'food', 'price', 'diet', 'interests', 'note'];
+const PROF = [['food', 'Cena'], ['price', 'Precio'], ['diet', 'Dieta'], ['interests', 'Intereses'], ['lang', 'Idiomas'], ['age', 'Edad'], ['with', 'Con'], ['avoid', 'Evitar'], ['note', 'Nota'], ['email', 'Email']];
+const SOC = {instagram: 'IG', x: 'X', linkedin: 'in', github: 'GH'};
+const maskOf = k => MASKS[(k - 1) % MASKS.length];
+
+let N = 12, eid = null, ev = null, missing = false, eventsLoaded = false, orgSel = null;
+let sp = 0, lt = 0; // portada: progreso de la historia (0..1) y segundos de escena transcurridos
+const PLAY_S = 6, PLAY_END = .88, OPEN_S = 1.2; // duración de la escena, progreso final (se desvela en .84) y lo que tarda en abrirse el telón
+let view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : 'landing'; document.body.dataset.view = view;
+let events = new Map(), seatsAll = new Map(), contactsAll = new Map(), secrets = new Map(), myContact = {};
+let regs = [], myReg = null, myTable = null, mySeat = null, assigned = new Map(), prev = new Map();
+let store = null, me = null, sel = null, hover = null, ready = false, overview = false;
+let G = null, seatObjs = [], portrait = null, L = 1;
+
+function rnd(seed){ let s = seed; return () => (s = s*16807 % 2147483647) / 2147483647; }
+function todayStr(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function parseDay(s){ const [y,m,d] = String(s).split('-').map(Number); return new Date(y, (m||1) - 1, d||1); }
+function fmtDay(s){ const t = parseDay(s).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'}); return t.charAt(0).toUpperCase() + t.slice(1); }
+
+/* ---------- 3D scene: a white scale model photographed in a studio ---------- */
+function tex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
+
+function initScene(){
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, powerPreference: 'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x000000, 0);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+  fig.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 60);
+  const M = {
+    plaster: new THREE.MeshStandardMaterial({color: 0xf0eee9, roughness: .88, envMapIntensity: .75}),
+    cloth: new THREE.MeshPhysicalMaterial({color: 0xf7f7f5, roughness: .5, sheen: 1, sheenRoughness: .35, sheenColor: 0xffffff, envMapIntensity: .9, side: THREE.DoubleSide}),
+    foliage: new THREE.MeshStandardMaterial({color: 0x8d8c84, roughness: 1, envMapIntensity: .5}),
+    floor: new THREE.ShadowMaterial({opacity: .2})
+  };
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), M.floor); floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb0aea7, .45));
+  const key = new THREE.DirectionalLight(0xffffff, 1.45); key.position.set(-4.5, 6, 3.2);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 14; key.shadow.blurSamples = 25; key.shadow.bias = -0.0006; key.shadow.normalBias = .02;
+  const top = new THREE.DirectionalLight(0xffffff, .5); top.position.set(.4, 8, .6);
+  top.castShadow = true; top.shadow.mapSize.set(2048, 2048); top.shadow.radius = 5; top.shadow.blurSamples = 16; top.shadow.bias = -0.0006; top.shadow.normalBias = .02;
+  scene.add(key, top);
+  const V = a => a.map(p => new THREE.Vector2(p[0], p[1]));
+  const geo = {
+    charger: new THREE.LatheGeometry(V([[0,0],[.15,0],[.158,.006],[.156,.012],[.14,.008],[0,.008]]), 64),
+    plate: new THREE.LatheGeometry(V([[0,0],[.08,0],[.1,.004],[.122,.013],[.128,.017],[.125,.019],[.1,.011],[.08,.008],[0,.008]]), 64),
+    glass: new THREE.LatheGeometry(V([[0,0],[.034,0],[.035,.004],[.007,.008],[.005,.02],[.005,.085],[.013,.095],[.031,.11],[.041,.135],[.043,.16],[.04,.19],[.036,.215],[.032,.215],[0,.2]]), 48),
+    stick: new THREE.LatheGeometry(V([[0,0],[.055,0],[.056,.008],[.04,.016],[.014,.03],[.011,.12],[.018,.17],[.012,.2],[.024,.215],[.024,.222],[0,.222]]), 48),
+    candle: new THREE.CylinderGeometry(.011, .012, .22, 24),
+    vase: new THREE.LatheGeometry(V([[0,0],[.05,0],[.065,.05],[.06,.1],[.035,.14],[.03,.16],[0,.16]]), 48),
+    knife: new THREE.RoundedBoxGeometry(.018, .006, .21, 2, .002),
+    fork: new THREE.RoundedBoxGeometry(.022, .006, .19, 2, .002),
+    napkin: new THREE.RoundedBoxGeometry(.11, .016, .17, 3, .006),
+    card: new THREE.PlaneGeometry(.1, .048),
+    leaf: new THREE.IcosahedronGeometry(.011, 0)
+  };
+  const qPlate = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(-1,0,0), new THREE.Vector3(0,0,1), new THREE.Vector3(0,1,0)));
+  G = {renderer, scene, cam, M, geo, key, top, table: null, qPlate, qFace: new THREE.Quaternion(), t0: performance.now(), last: performance.now(), maskCache: new Map()};
+}
+
+function shadowed(o){ o.traverse(m => { if (m.isMesh){ m.castShadow = true; m.receiveShadow = true; } }); return o; }
+function makeChair(){
+  const {M} = G, g = new THREE.Group(), sh = .46, w = .46, d = .44, P = M.plaster;
+  const seat = new THREE.Mesh(new THREE.RoundedBoxGeometry(w, .05, d, 4, .015), P); seat.position.y = sh; g.add(seat);
+  const fl = new THREE.CylinderGeometry(.016, .012, sh - .02, 12), bl = new THREE.CylinderGeometry(.017, .013, .92, 12);
+  for (const s of [-1, 1]){
+    const a = new THREE.Mesh(fl, P); a.position.set(s*(w/2 - .03), (sh - .02)/2, d/2 - .03); g.add(a);
+    const b = new THREE.Mesh(bl, P); b.position.set(s*(w/2 - .03), .46, -(d/2 - .03)); b.rotation.x = -.07; g.add(b);
+  }
+  for (const y of [.66, .78]){ const sl = new THREE.Mesh(new THREE.RoundedBoxGeometry(w - .05, .035, .022, 2, .008), P); sl.position.set(0, y, -(d/2 - .03) - .02 - (y - .46)*.07); sl.rotation.x = -.07; g.add(sl); }
+  const rail = new THREE.Mesh(new THREE.RoundedBoxGeometry(w + .01, .06, .035, 3, .012), P); rail.position.set(0, .9, -(d/2 - .03) - .032); rail.rotation.x = -.07; g.add(rail);
+  return shadowed(g);
+}
+function foliage(x, z, seed, sc = 1){
+  const r = rnd(seed), n = Math.round(520*sc*sc), inst = new THREE.InstancedMesh(G.geo.leaf, G.M.foliage, n), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3();
+  for (let i = 0; i < n; i++){
+    const u = r()*2 - 1, th = r()*Math.PI*2, rad = .085*sc*Math.cbrt(.55 + r()*.45), k = Math.sqrt(1 - u*u);
+    e.set(r()*6, r()*6, r()*6); q.setFromEuler(e); s.setScalar(.7 + r()*.8);
+    m.compose(new THREE.Vector3(x + Math.cos(th)*k*rad*1.15, TH + .2 + .085*sc*.5 + u*rad*.85, z + Math.sin(th)*k*rad*1.15), q, s); inst.setMatrixAt(i, m);
+  }
+  inst.castShadow = true; inst.receiveShadow = true; return inst;
+}
+function cardTexture(name){
+  const t = tex(512, 246, (g, w, h) => { g.fillStyle = '#f7f6f2'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#2a2a2a'; g.textAlign = 'center'; g.textBaseline = 'middle'; let fs = 96; g.font = `${fs}px "Instrument Serif", serif`;
+    while (g.measureText(name).width > w - 60 && fs > 30){ fs -= 4; g.font = `${fs}px "Instrument Serif", serif`; } g.fillText(name, w/2, h/2 + 6); });
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t;
+}
+
+/* ---------- Venetian masks ---------- */
+function swirls(g, W, H, r, col, n){
+  g.strokeStyle = col; g.lineCap = 'round';
+  for (let i = 0; i < n; i++){
+    const cx = r()*W, cy = r()*H, dir = r() < .5 ? 1 : -1, a0 = r()*6; g.lineWidth = 3 + r()*4; g.beginPath();
+    for (let t = 0; t < 10; t += .15){ const rr = 3 + t*4.2, x = cx + Math.cos(a0 + dir*t)*rr, y = cy + Math.sin(a0 + dir*t)*rr; t ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.stroke();
+  }
+}
+function star(g, x, y, r){ g.beginPath(); for (let i = 0; i < 10; i++){ const a = -Math.PI/2 + i*Math.PI/5, rr = i%2 ? r*.45 : r; g.lineTo(x + Math.cos(a)*rr, y + Math.sin(a)*rr); } g.closePath(); g.fill(); }
+function drawPattern(g, W, H, m){
+  const r = rnd(m.n.length*97 + 13); g.fillStyle = m.a; g.fillRect(0, 0, W, H); g.fillStyle = g.strokeStyle = m.b || m.a;
+  const cx = W/2, cy = H*.675;
+  if (m.p === 'swirl') swirls(g, W, H, r, m.b, 22);
+  if (m.p === 'harlequin') for (let y = 0; y <= H/40 + 1; y++) for (let x = 0; x <= W/40 + 1; x++){ g.beginPath(); const X = x*40, Y = y*40; g.moveTo(X, Y - 20); g.lineTo(X + 20, Y); g.lineTo(X, Y + 20); g.lineTo(X - 20, Y); g.fill(); }
+  if (m.p === 'dots') for (let i = 0; i < 160; i++){ g.beginPath(); g.arc(r()*W, r()*H, 2.5 + r()*4, 0, 7); g.fill(); }
+  if (m.p === 'rays'){ g.lineWidth = 3; for (let i = 0; i < 40; i++){ const a = i/40*Math.PI*2; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a)*500, cy + Math.sin(a)*500); g.stroke(); } }
+  if (m.p === 'half'){ g.fillRect(W/2, 0, W/2, H); g.save(); g.beginPath(); g.rect(0, 0, W/2, H); g.clip(); swirls(g, W, H, r, m.b, 14); g.restore(); g.save(); g.beginPath(); g.rect(W/2, 0, W/2, H); g.clip(); swirls(g, W, H, r, m.a, 14); g.restore(); }
+  if (m.p === 'stripes'){ g.lineWidth = 12; for (let x = -H; x < W + H; x += 34){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x + H, H); g.stroke(); } }
+  if (m.p === 'checker') for (let y = 0; y < H; y += 32) for (let x = 0; x < W; x += 32) if ((x/32 + y/32) % 2) g.fillRect(x, y, 32, 32);
+  if (m.p === 'waves'){ g.lineWidth = 4; for (let y = -10; y < H + 20; y += 20){ g.beginPath(); for (let x = 0; x <= W; x += 6) g.lineTo(x, y + Math.sin(x*.05)*6); g.stroke(); } }
+  if (m.p === 'stars') for (let i = 0; i < 46; i++) star(g, r()*W, r()*H, 5 + r()*7);
+  if (m.p === 'lace'){ g.lineWidth = 2; for (let y = 0; y < H + 20; y += 22) for (let x = (y/22 % 2)*11; x < W + 20; x += 22){ g.beginPath(); g.arc(x, y, 8, 0, 7); g.stroke(); g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill(); } }
+  if (m.p === 'tear'){ const x = W*.73, y = H*.86; g.beginPath(); g.moveTo(x, y - 26); g.quadraticCurveTo(x + 13, y + 4, x, y + 12); g.quadraticCurveTo(x - 13, y + 4, x, y - 26); g.fill(); for (let i = 0; i < 7; i++){ g.beginPath(); g.arc(W*.3 + i*34, H*.42, 3, 0, 7); g.fill(); } }
+}
+function maskShape(){
+  const s = new THREE.Shape(); s.moveTo(0, .15);
+  s.bezierCurveTo(.12, .24, .3, .26, .5, .3); s.bezierCurveTo(.5, .12, .52, 0, .44, -.1); s.bezierCurveTo(.36, -.2, .2, -.22, .1, -.12); s.bezierCurveTo(.06, -.08, .03, -.04, 0, -.05);
+  s.bezierCurveTo(-.03, -.04, -.06, -.08, -.1, -.12); s.bezierCurveTo(-.2, -.22, -.36, -.2, -.44, -.1); s.bezierCurveTo(-.52, 0, -.5, .12, -.5, .3); s.bezierCurveTo(-.3, .26, -.12, .24, 0, .15);
+  for (const sx of [1, -1]){ const h = new THREE.Path(); h.moveTo(sx*.1, .04); h.quadraticCurveTo(sx*.22, .15, sx*.35, .05); h.quadraticCurveTo(sx*.23, -.07, sx*.1, .04); s.holes.push(h); }
+  return s;
+}
+function leafShape(len, w){ const s = new THREE.Shape(); s.moveTo(0, 0); s.bezierCurveTo(w, len*.3, w*.6, len*.8, 0, len); s.bezierCurveTo(-w*.6, len*.8, -w, len*.3, 0, 0); return s; }
+function triShape(w, h){ const s = new THREE.Shape(); s.moveTo(-w/2, 0); s.lineTo(0, h); s.lineTo(w/2, 0); s.lineTo(-w/2, 0); return s; }
+const EXT = {depth: .022, bevelEnabled: true, bevelThickness: .01, bevelSize: .007, bevelSegments: 2, curveSegments: 20};
+function piece(shape, x = 0, y = 0, rot = 0, depth){
+  const g = new THREE.ExtrudeGeometry(shape, depth ? {...EXT, depth} : EXT); g.translate(0, 0, -.011);
+  if (rot) g.rotateZ(rot); g.translate(x, y, 0);
+  const p = g.attributes.position, uv = new Float32Array(p.count*2);
+  for (let i = 0; i < p.count; i++){ const X = p.getX(i), Y = p.getY(i); p.setZ(i, p.getZ(i) - X*X*.35 - Y*Y*.08); uv[i*2] = X + .5; uv[i*2 + 1] = (Y + .25)/.77; }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.computeVertexNormals(); return g;
+}
+function maskGeos(c){
+  if (G.maskCache.has(c)) return G.maskCache.get(c);
+  const list = [piece(maskShape())];
+  if (c === 'fleur'){ list.push(piece(leafShape(.3, .07), 0, .13)); list.push(piece(leafShape(.2, .06), .03, .15, -.75)); list.push(piece(leafShape(.2, .06), -.03, .15, .75)); }
+  if (c === 'ears'){ list.push(piece(triShape(.16, .2), .38, .24, -.3)); list.push(piece(triShape(.16, .2), -.38, .24, .3)); }
+  if (c === 'rays') for (let i = 0; i < 9; i++){ const a = Math.PI*(.2 + .6*i/8); list.push(piece(triShape(.05, .15), Math.cos(a)*.13, .1 + Math.sin(a)*.13, a - Math.PI/2)); }
+  if (c === 'feathers') [-.65, -.3, .05].forEach((rt, i) => list.push(piece(leafShape(.42 - i*.05, .06), .4, .24, rt)));
+  if (c === 'beak'){ const b = new THREE.ConeGeometry(.06, .3, 28); b.rotateX(Math.PI/2); b.translate(0, -.03, .17);
+    const p = b.attributes.position, uv = new Float32Array(p.count*2); for (let i = 0; i < p.count; i++){ uv[i*2] = p.getX(i) + .5; uv[i*2 + 1] = (p.getY(i) + .25)/.77; } b.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); list.push(b); }
+  G.maskCache.set(c, list); return list;
+}
+function makeMask(m){
+  const mat = new THREE.MeshStandardMaterial({map: tex(512, 264, (g, w, h) => drawPattern(g, w, h, m)), roughness: .32, metalness: m.metal || 0, envMapIntensity: 1.05});
+  const g = new THREE.Group(); maskGeos(m.c).forEach(geo => g.add(new THREE.Mesh(geo, mat))); g.scale.setScalar(.24); return shadowed(g);
+}
+
+function layout(n){
+  const R = Math.max(.62, n*.64/(2*Math.PI)), out = [];
+  for (let i = 0; i < n; i++){ const a = -Math.PI/2 + i*2*Math.PI/n; out.push({x: R*Math.cos(a), z: R*Math.sin(a), a, rot: Math.atan2(-Math.cos(a), -Math.sin(a)), k: i + 1}); }
+  return {R, seats: out};
+}
+function clothSkirt(R){
+  const segA = 384, segV = 36, nf = 2*Math.round(Math.PI*R/.3), pos = [], uv = [], idx = [];
+  for (let j = 0; j <= segV; j++){
+    const v = j/segV, y = TH - v*(TH - .004), amp = .07*Math.pow(v, 1.5), flare = .085*Math.pow(v, 1.25);
+    for (let i = 0; i <= segA; i++){
+      const th = i/segA*Math.PI*2, f = Math.sin(th*nf)*.72 + Math.sin(th*nf*2 + 1.3)*.13 + Math.sin(th*nf/2 + .7)*.15, r = R + .008 + flare + f*amp;
+      pos.push(Math.cos(th)*r, y + (v > .9 ? f*.006*(v - .9)*10 : 0), Math.sin(th)*r); uv.push(i/segA*8, v*2);
+    }
+  }
+  for (let j = 0; j < segV; j++) for (let i = 0; i < segA; i++){ const a = j*(segA + 1) + i, b = a + segA + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+
+function buildTable(){
+  const {scene, M, geo} = G, P = M.plaster;
+  if (G.table) scene.remove(G.table);
+  const lay = layout(N), R = lay.R; L = 2*R;
+  const T = new THREE.Group(); G.table = T; seatObjs = []; tagBox.textContent = '';
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(R + .008, R + .008, .012, 160), M.cloth); top.position.y = TH - .006; T.add(top);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(R + .006, .008, 12, 200), M.cloth); lip.rotation.x = Math.PI/2; lip.position.y = TH - .004; T.add(lip);
+  T.add(new THREE.Mesh(clothSkirt(R), M.cloth));
+  const vase = new THREE.Mesh(geo.vase, P); vase.position.set(0, TH, 0); vase.scale.setScalar(1.25); T.add(vase, foliage(0, 0, 17, 1.6));
+  const nc = N >= 8 ? 4 : 2, cr = Math.min(R*.42, R - .55);
+  for (let i = 0; i < nc; i++){ const a = Math.PI/4 + i*2*Math.PI/nc, x = Math.cos(a)*cr, z = Math.sin(a)*cr;
+    const st = new THREE.Mesh(geo.stick, P); st.position.set(x, TH, z);
+    const c = new THREE.Mesh(geo.candle, P); c.position.set(x, TH + .222 + .11, z); T.add(st, c); }
+  lay.seats.forEach((p, i) => {
+    const sf = new THREE.Group(); sf.position.set(p.x, 0, p.z); sf.rotation.y = p.rot; T.add(sf);
+    const chair = makeChair(); chair.position.z = -CH; sf.add(chair);
+    const y = TH, set = new THREE.Group(); sf.add(set);
+    const ch = new THREE.Mesh(geo.charger, P); ch.position.set(0, y, .23);
+    const pl = new THREE.Mesh(geo.plate, P); pl.position.set(0, y + .008, .23);
+    const nap = new THREE.Mesh(geo.napkin, P); nap.position.set(0, y + .024, .23); nap.rotation.y = .05;
+    const fk = new THREE.Mesh(geo.fork, P); fk.position.set(-.19, y + .003, .23);
+    const kn = new THREE.Mesh(geo.knife, P); kn.position.set(.19, y + .003, .23);
+    const gl = new THREE.Mesh(geo.glass, P); gl.position.set(.16, y, .43);
+    set.add(ch, pl, nap, fk, kn, gl);
+    const mask = makeMask(maskOf(p.k)); mask.quaternion.copy(G.qPlate); mask.position.set(0, TH + .058, .23); sf.add(mask);
+    const card = new THREE.Group(); card.position.set(0, y, .42); card.scale.setScalar(.001); card.visible = false;
+    const cmat = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: .85, envMapIntensity: .7});
+    for (const side of [0, 1]){ const piv = new THREE.Group(); piv.rotation.y = side ? 0 : Math.PI; const f = new THREE.Mesh(geo.card, cmat);
+      f.position.set(0, .022, .009); f.rotation.x = -.38; piv.add(f); card.add(piv); }
+    sf.add(card);
+    chair.traverse(m => { if (m.isMesh) m.userData.k = p.k; }); mask.traverse(m => { if (m.isMesh) m.userData.k = p.k; });
+    const tag = document.createElement('button'); tag.type = 'button'; tag.className = 'tag'; tag.dataset.k = p.k; tag.textContent = p.k; tagBox.append(tag);
+    seatObjs.push({k: p.k, a: p.a, sf, chair, mask, card, cmat, tag, off: RM || view === 'landing' ? 0 : .6, delay: RM || view === 'landing' ? 0 : .6 + i*.09, f: 0, c: 0, lift: 0, fz: 0, name: null});
+  });
+  scene.add(shadowed(T));
+  const ext = R + CH + 1.4;
+  for (const lt of [G.key, G.top]){ const sc = lt.shadow.camera; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.near = .5; sc.far = 20; sc.updateProjectionMatrix(); }
+  G.hits = []; seatObjs.forEach(o => { o.chair.traverse(m => { if (m.isMesh) G.hits.push(m); }); o.mask.traverse(m => { if (m.isMesh) G.hits.push(m); }); });
+  fit(); paint(true);
+}
+
+/* camera: 3/4 studio view, or top-down with the chosen seat at the bottom */
+let base = {el: .5, az: .42}, cs = null, par = 0, parT = 0;
+function distFor(el, half){
+  const vt = Math.tan(G.cam.fov/2*Math.PI/180), ht = vt*G.cam.aspect, halfH = half*Math.sin(el) + .62*Math.cos(el);
+  return Math.max(half/ht, halfH/vt)*1.2 + half*Math.cos(el)*.35;
+}
+function fit(){
+  const w = fig.clientWidth, h = fig.clientHeight; if (!w || !h) return;
+  G.renderer.setSize(w, h, false); G.cam.aspect = w/h; G.cam.updateProjectionMatrix();
+  portrait = w/h < .95; base = {el: portrait ? .72 : .5, az: .42};
+  if (!cs) cs = {az: base.az - .5, el: base.el + .15, d: distFor(base.el, L/2 + CH + .35)*1.35, look: new THREE.Vector3(0, TH*.5, 0)};
+}
+function focusSeat(){ return mySeat && !overview ? mySeat : null; }
+const smooth = p => p*p*(3 - 2*p);
+const angd = (a, b) => { let d = (a - b) % (Math.PI*2); if (d > Math.PI) d -= Math.PI*2; if (d < -Math.PI) d += Math.PI*2; return d; };
+const v3 = new THREE.Vector3(), lookT = new THREE.Vector3(), MQ = new THREE.Matrix4(), QW = new THREE.Quaternion(), QS = new THREE.Quaternion(), QY = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), UPC = new THREE.Vector3(), P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), QL = new THREE.Quaternion();
+function loop(now){
+  requestAnimationFrame(loop);
+  if (!G.table || !cs || !fig.clientWidth) return;
+  const t = (now - G.t0)/1000, dt = Math.max(0, Math.min(.05, (now - G.last)/1000)); G.last = now;
+  par += (parT - par)*.04;
+  const fk = focusSeat(), fo = fk && seatObjs[fk - 1], half = L/2 + CH + .35;
+  let tAz = base.az + par*.08, tEl = base.el, tD = distFor(base.el, half); lookT.set(0, TH*.5, 0);
+  const land = view === 'landing', s1 = land ? smooth(clamp01((sp - .2)/.24)) : 0;
+  if (land){ G.spin = (G.spin || 0) + dt*.16*(1 - smooth(clamp01((sp - .84)/.06))); tAz += G.spin; /* giro a velocidad constante (no ligado al scroll) hasta desvelarse la dirección, y frena suave */ tEl = base.el + (1.45 - base.el)*s1; tD = distFor(base.el, half)*(1 - s1) + distFor(1.45, half)*1.08*s1; lookT.set(0, TH*(.5 + .1*s1), 0); }
+  if (fo){ tAz = Math.atan2(Math.cos(fo.a), Math.sin(fo.a)); const sh = (L/2 + CH)*.28; tEl = 1.4; tD = distFor(1.4, half)*1.08; lookT.set(Math.cos(fo.a)*sh, TH*.6, Math.sin(fo.a)*sh); }
+  const k = RM || land ? 1 : 1 - Math.exp(-Math.min(.25, (now - (G.lastCam || now))/1000)*2.6); G.lastCam = now; // portada: la escena ya va por tiempo con su easing; sin el retardo exponencial encima, que frenaba el arranque y alargaba el final del paso a cenital
+  cs.az += angd(tAz, cs.az)*k; cs.el += (tEl - cs.el)*k; cs.d += (tD - cs.d)*k; cs.look.lerp(lookT, k);
+  G.cam.position.set(cs.look.x + Math.sin(cs.az)*Math.cos(cs.el)*cs.d, cs.look.y + Math.sin(cs.el)*cs.d, cs.look.z + Math.cos(cs.az)*Math.cos(cs.el)*cs.d);
+  G.cam.lookAt(cs.look);
+  G.vo = (G.vo ?? .1) + ((fo ? 0 : land ? ((portrait ? .05 : .1) - .1)*(1 - s1) + .04*s1 : (portrait ? .05 : .1)) - (G.vo ?? .1))*k; // portada: al abrir, la mesa un 10% más abajo; en cenital un 4% más arriba
+  G.cam.setViewOffset(fig.clientWidth, fig.clientHeight, 0, fig.clientHeight*G.vo, fig.clientWidth, fig.clientHeight);
+  const kk = RM ? 1 : .12;
+  seatObjs.forEach(o => {
+    const dd = assigned.get(o.k), taken = !land && !!dd, started = t > o.delay, deal = land ? smooth(clamp01((sp - .45)/.23*N - (o.k - 1))) : 1;
+    const target = !started ? .6 : taken ? .03 : (hover === o.k || sel === o.k) ? .28 : 0;
+    o.off += (target - o.off)*(started ? kk : 1);
+    o.chair.position.z = -CH - o.off;
+    o.f = RM ? (taken ? 1 : 0) : Math.max(0, Math.min(1, o.f + (taken ? dt/1.1 : -dt/.5)));
+    const e2 = smooth(o.f);
+    o.c += ((taken ? 1 : 0) - o.c)*kk; o.card.visible = o.c > .01; o.card.scale.setScalar(Math.max(o.c, .001));
+    o.lift += (((hover === o.k || sel === o.k) && !taken ? 1 : 0) - o.lift)*kk;
+    o.fz += ((fk === o.k && !taken ? 1 : 0) - o.fz)*(RM ? 1 : kk*.6);
+    const bob = RM ? 0 : e2*Math.sin(t*1.6 + o.k*1.3)*.02;
+    P0.set(0, TH + .058 + o.lift*.06 + o.fz*.34, .23 - o.fz*.05); P1.set(0, 1.19 + bob, o.chair.position.z + .035);
+    o.mask.position.lerpVectors(P0, P1, e2); o.mask.position.y += Math.sin(Math.PI*e2)*.22 + (1 - deal)*.6;
+    QY.setFromAxisAngle(UP, RM ? 0 : e2*Math.sin(t*.9 + o.k)*.18).premultiply(G.qFace);
+    QW.slerpQuaternions(G.qPlate, QY, e2);
+    if (o.fz > .002){ o.mask.getWorldPosition(v3); UPC.set(0, 1, 0).applyQuaternion(G.cam.quaternion); MQ.lookAt(G.cam.position, v3, UPC); QL.setFromRotationMatrix(MQ); o.sf.getWorldQuaternion(QS); QL.premultiply(QS.invert()); QW.slerp(QL, smooth(Math.min(1, o.fz))); }
+    o.mask.quaternion.copy(QW); o.mask.scale.setScalar(.22*(1 + o.lift*.1 + o.fz*1.1)*Math.max(deal, .001)); o.mask.visible = deal > .01;
+  });
+  G.renderer.render(G.scene, G.cam);
+  const w = fig.clientWidth, h = fig.clientHeight;
+  seatObjs.forEach(o => { o.mask.getWorldPosition(v3); v3.project(G.cam);
+    o.tag.style.left = `${(v3.x*.5 + .5)*w}px`; o.tag.style.top = `${(-v3.y*.5 + .5)*h - 34}px`; o.tag.style.opacity = t > o.delay + .4 && o.fz < .3 ? 1 : 0; });
+}
+
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+function pick(e){ const r = fig.getBoundingClientRect(); mouse.set(((e.clientX - r.left)/r.width)*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1);
+  ray.setFromCamera(mouse, G.cam); const hit = ray.intersectObjects(G.hits, false)[0]; return hit ? hit.object.userData.k : null; }
+
+/* ---------- state ---------- */
+function seeAll(){ return !!(ev && (ev.visible || (store && store.isOwner))); }
+function first(n){ return String(n || '').split(/\s+/)[0].slice(0, 14); }
+function lastDate(e){ return e && e.dates.length ? e.dates[e.dates.length - 1].d : ''; }
+function bookable(){ return ev && !missing && lastDate(ev) >= todayStr(); }
+function full(){ return !!(ev && ev.limit && regs.length >= ev.limit && !myReg); }
+function fmtShort(s){ return parseDay(s).toLocaleDateString('es-ES', {weekday: 'short', day: 'numeric', month: 'short'}); }
+function regsOf(id){ const out = []; for (const [uid, data] of seatsAll){ const x = data && data[id]; if (x && typeof x === 'object') out.push({id: uid, name: String(x.name || 'Comensal').slice(0, 40), at: +x.at || 0}); } return out.sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1)); }
+function seatsIn(e, tid, regs){ const ids = new Set(regs.map(r => r.id)), m = new Map(); for (const [uid, a] of Object.entries(e.assign)) if (a.t === tid && ids.has(uid) && !m.has(a.seat)) m.set(a.seat, uid); return m; }
+function pickDefault(){
+  const today = todayStr(), list = [...events.values()].sort((a, b) => lastDate(a) < lastDate(b) ? -1 : 1);
+  return (list.find(e => lastDate(e) >= today) || list[list.length - 1] || null)?.id || null;
+}
+function route(){
+  const m = location.hash.match(/^#e-([a-z0-9]{4,16})$/);
+  view = m ? 'event' : location.hash === '#org' ? 'org' : 'landing';
+  document.body.dataset.view = view;
+  missing = false;
+  if (view === 'event'){ eid = m[1]; if (eventsLoaded && !events.has(eid)) missing = true; }
+  else if (view === 'org'){ if (!orgSel || !events.has(orgSel)) orgSel = pickDefault(); eid = orgSel; }
+  else { eid = null; scrollTo(0, 0); }
+  recompute(); storyP();
+}
+function recompute(){
+  ev = eid && !missing ? events.get(eid) || null : null;
+  regs = ev ? regsOf(eid) : [];
+  myReg = regs.find(r => r.id === me) || null;
+  const a = ev && myReg ? ev.assign[me] : null;
+  myTable = a && ev.tables[a.t] ? {id: a.t, ...ev.tables[a.t]} : null;
+  assigned = new Map(); mySeat = null;
+  let n = 10;
+  if (view === 'event' && myTable){
+    n = myTable.seats;
+    const names = new Map(regs.map(r => [r.id, r.name]));
+    for (const [seat, uid] of seatsIn(ev, myTable.id, regs)) if (seat >= 1 && seat <= n) assigned.set(seat, {id: uid, name: names.get(uid)});
+    if (assigned.get(a.seat)?.id === me) mySeat = a.seat;
+  }
+  n = Math.min(MAXS, Math.max(2, n | 0));
+  if (n !== N){ N = n; if (G) buildTable(); }
+  paint();
+}
+
+/* ---------- UI ---------- */
+function paint(rebuilt){
+  const all = seeAll(), showTable = view === 'event' && !!myTable;
+  tagBox.hidden = !showTable;
+  seatObjs.forEach(o => {
+    const d = assigned.get(o.k), was = prev.get(o.k), hide = d && d.id !== me && !all;
+    o.tag.classList.toggle('taken', !!d); o.tag.classList.toggle('mine', !!d && d.id === me); o.tag.classList.remove('sel', 'wait');
+    o.tag.textContent = !d ? o.k : d.id === me ? 'Tú' : hide ? 'Ocupado' : first(d.name);
+    o.tag.setAttribute('aria-label', `Sitio ${o.k}, ${!d ? 'libre' : d.id === me ? 'tu sitio' : hide ? 'ocupado' : d.name}`);
+    const nm = view === 'landing' ? o.name : d && !hide ? first(d.name) : null;
+    if (nm !== o.name){ o.name = nm; if (o.cmat.map) o.cmat.map.dispose(); o.cmat.map = nm ? cardTexture(nm) : null; o.cmat.needsUpdate = true; }
+    if (d && !rebuilt && (!was || was.id !== d.id)){ o.tag.classList.remove('arrive'); void o.tag.offsetWidth; o.tag.classList.add('arrive'); }
+  });
+  prev = new Map(assigned);
+  const city = ev ? ev.city : '';
+  if (view === 'landing'){ $('h1a').textContent = 'Una mesa, una ciudad y una dirección'; $('h1b').textContent = 'que nadie conoce hasta el mismo día.'; }
+  else if (!eventsLoaded){ $('h1a').textContent = 'Una gula'; $('h1b').textContent = 'Cargando la invitación…'; }
+  else if (missing){ $('h1a').textContent = 'Esta invitación ya no existe.'; $('h1b').textContent = 'Puede que la gula se haya cancelado. Pide un enlace nuevo a quien organiza.'; }
+  else if (!ev){ $('h1a').textContent = 'Todavía no hay ninguna gula.'; $('h1b').textContent = 'Cuando la haya, estará aquí.'; }
+  else if (!bookable() && !myTable){ $('h1a').textContent = `Una gula en ${city}.`; $('h1b').textContent = 'Esta gula ya se celebró.'; }
+  else if (myTable){ $('h1a').textContent = `${myTable.name}, ${fmtDay(myTable.d).toLowerCase()}.`; $('h1b').textContent = myTable.address ? 'Ya es el día: esta es la dirección.' : 'La dirección exacta, el mismo día.'; }
+  else if (myReg){ $('h1a').textContent = `Una gula en ${city}.`; $('h1b').textContent = 'Ya estás apuntado. Pronto tendrás mesa.'; }
+  else if (full()){ $('h1a').textContent = `Una gula en ${city}.`; $('h1b').textContent = 'Ya no quedan plazas.'; }
+  else { $('h1a').textContent = `Una gula en ${city}.`; $('h1b').textContent = 'Apúntate y te sentamos a la mesa.'; }
+  const sec = eid ? secrets.get(eid) || {} : {};
+  const one = ev && ev.dates.length === 1 ? ev.dates[0] : null;
+  $('iWhen').textContent = !ev ? 'Por convocar' : myTable ? `${fmtDay(myTable.d)}, ${myTable.t}` : one ? `${fmtDay(one.d)}, ${one.t}` : ev.dates.length ? `${ev.dates.length} fechas posibles` : 'Por convocar';
+  $('iWhenSub').textContent = ev && !myTable && !one ? ev.dates.map(x => `${fmtShort(x.d)} ${x.t}`).join(' · ') : '';
+  $('iWhere').textContent = ev ? (myTable && myTable.address) || city : '—';
+  $('iWhereSub').textContent = !ev ? '' : myTable && myTable.address ? city : store && store.isOwner && myTable && sec[myTable.id] ? `Dirección, solo para ti hasta ese día: ${sec[myTable.id]}` : 'El organizador indicará dónde exactamente.';
+  $('iHow').textContent = !ev ? '—' : myTable ? `${assigned.size} de ${N} en tu mesa` : `${regs.length} ${regs.length === 1 ? 'apuntado' : 'apuntados'}`;
+  $('iHowSub').textContent = !ev || myTable || !ev.limit ? '' : full() ? 'Ya no quedan plazas' : `Quedan ${ev.limit - regs.length} de ${ev.limit} plazas`;
+  $('hint').textContent = view === 'landing' ? '' : !ev ? (missing ? 'Invitación no encontrada' : 'Aún no hay ninguna gula') : myTable ? (mySeat ? `${myTable.name} · tu sitio es el ${mySeat}` : myTable.name) : myReg ? 'Estás apuntado. Cuando te asignen mesa, la verás aquí.' : !bookable() ? 'Esta gula ya pasó' : full() ? 'Ya no quedan plazas.' : 'Apúntate y quien organiza te asignará una mesa.';
+  $('viewBtn').hidden = !mySeat; $('viewBtn').textContent = overview ? 'Volver a mi sitio' : 'Ver la mesa entera';
+  $('regBtn').textContent = myReg ? 'Mis preferencias' : 'Apuntarme'; $('regRow').hidden = !ev || (!bookable() && !myReg) || full();
+  $('invitados').hidden = !showTable;
+  const ol = $('guests'); ol.textContent = '';
+  if (showTable) for (let k = 1; k <= N; k++){
+    const d = assigned.get(k), li = document.createElement('li'), n = document.createElement('span'), w = document.createElement('span'), hide = d && d.id !== me && !all;
+    n.className = 'n'; n.textContent = k; w.className = 'who'; w.textContent = !d ? 'Libre' : hide ? 'Ocupado' : d.name;
+    if (!d) li.className = 'empty'; li.append(n, w);
+    if (d && d.id === me){ const y = document.createElement('span'); y.className = 'you'; y.textContent = 'tú'; li.append(y); }
+    ol.append(li);
+  }
+  paintOrg();
+}
+
+function inviteLink(id){ return (store && store.local ? location.href.split('#')[0] : ART_URL) + '#e-' + id; }
+function btn(label, fn, cls = 'mini'){ const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.onclick = fn; return b; }
+function el(tag, cls, text){ const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+async function act(b, fn){ b.disabled = true; try { await fn(); } catch(e){ toast('No se pudo guardar'); } b.disabled = false; }
+let rFilter = '';
+function paintOrg(){
+  const own = !!(store && store.isOwner); $('orgNo').hidden = own; $('orgBody').hidden = !own; $('orgLink').hidden = store && !own; $('orgL').hidden = $('orgLink').hidden;
+  if (!own) return;
+  const list = $('evList'); list.textContent = '';
+  const evs = [...events.values()].sort((a, b) => lastDate(a) < lastDate(b) ? 1 : -1);
+  if (!evs.length){ list.append(el('p', 'sample', 'Aún no has creado ninguna gula. Crea la primera y te daremos el enlace para compartir.')); if (!editing) $('newEv').hidden = false; }
+  evs.forEach(e => {
+    const rs = regsOf(e.id), ids = new Set(rs.map(r => r.id)), seated = Object.entries(e.assign).filter(([uid, a]) => ids.has(uid) && e.tables[a.t]).length, nt = Object.keys(e.tables).length;
+    const box = el('div', 'ev' + (e.id === orgSel ? ' cur' : '')), h = el('div', 'h');
+    const tb = el('b', '', `${e.city} · ${e.dates.length > 1 ? e.dates.map(x => fmtShort(x.d)).join(', ') : e.dates[0] ? fmtDay(e.dates[0].d) : 'sin fecha'}`); tb.onclick = () => { if (orgSel !== e.id){ orgSel = e.id; route(); } };
+    h.append(tb,
+      el('span', '', `${rs.length}${e.limit ? ' de ' + e.limit : ''} ${rs.length === 1 && !e.limit ? 'apuntado' : 'apuntados'} · ${nt} ${nt === 1 ? 'mesa' : 'mesas'} · ${seated} con mesa` + (e.visible ? '' : ' · ocultos entre sí')));
+    const link = document.createElement('input'); link.readOnly = true; link.value = inviteLink(e.id); link.setAttribute('aria-label', 'Enlace para apuntarse'); link.onfocus = () => link.select();
+    const acts = el('div', 'acts');
+    acts.append(btn('Copiar enlace', () => { navigator.clipboard?.writeText(link.value).then(() => toast('Enlace copiado'), () => { link.focus(); toast('Copia el enlace a mano'); }) ?? (link.focus(), toast('Copia el enlace a mano')); }));
+    if (e.id !== orgSel) acts.append(btn('Ver mesas e inscritos', () => { orgSel = e.id; route(); $('gBox').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); }));
+    acts.append(btn('Editar', () => startEdit(e)), btn('Abrir su página', () => { location.hash = 'e-' + e.id; }));
+    const sec = secrets.get(e.id) || {}, hidden = Object.keys(e.tables).filter(t => sec[t] && !e.tables[t].address);
+    if (hidden.length) acts.append(btn('Desvelar direcciones ya', async () => { try { for (const t of hidden) await store.reveal(e.id, t, sec[t]); toast('Direcciones desveladas'); } catch(err){ toast('No se pudo desvelar'); } }));
+    let armed = false;
+    const del = btn('Borrar', async () => { if (!armed){ armed = true; del.textContent = '¿Seguro? Pulsa otra vez'; return; } try { await store.deleteEvent(e.id); toast('Gula borrada'); } catch(err){ toast('No se pudo borrar'); } });
+    acts.append(del); box.append(h, link, acts); list.append(box);
+  });
+  $('gBox').hidden = !ev;
+  if (!ev) return;
+  $('gTitle').textContent = `Mesas · ${ev.city}, ${ev.dates.map(x => fmtShort(x.d)).join(' y ') || 'sin fecha'}`;
+  const sec = secrets.get(eid) || {}, names = new Map(regs.map(r => [r.id, r.name])), tl = $('tblList'); tl.textContent = '';
+  const tids = Object.keys(ev.tables).sort((a, b) => (ev.tables[a].d + ev.tables[a].name).localeCompare(ev.tables[b].d + ev.tables[b].name, 'es', {numeric: true}));
+  if (!tids.length) tl.append(el('p', 'sample', 'Todavía no hay mesas. Añade una por cada cena que quieras montar y luego reparte a los inscritos.'));
+  tids.forEach(tid => {
+    const t = ev.tables[tid], occ = seatsIn(ev, tid, regs), box = el('div', 'tbl');
+    const nm = document.createElement('input'); nm.value = t.name; nm.maxLength = 40; nm.setAttribute('aria-label', 'Nombre de la mesa'); nm.className = 'tname';
+    const ds = document.createElement('select'); ds.setAttribute('aria-label', 'Fecha');
+    const inG = ev.dates.some(x => x.d === t.d && x.t === t.t), opts = inG ? ev.dates : [{d: t.d, t: t.t, old: true}, ...ev.dates];
+    opts.forEach(x => { const o = new Option(`${fmtShort(x.d)} · ${x.t}${x.old ? ' (ya no es de la gula)' : ''}`, `${x.d}|${x.t}`); if (x.d === t.d && x.t === t.t) o.selected = true; ds.append(o); });
+    const st = document.createElement('input'); st.type = 'number'; st.min = 2; st.max = MAXS; st.value = t.seats; st.setAttribute('aria-label', 'Plazas'); st.className = 'tseats';
+    const ad = document.createElement('input'); ad.maxLength = 140; ad.value = sec[tid] || t.address || ''; ad.placeholder = 'Dirección (nadie la ve hasta ese día)'; ad.setAttribute('aria-label', 'Dirección');
+    const who = [...occ.entries()].sort((a, b) => a[0] - b[0]).map(([s, uid]) => `${s}. ${names.get(uid)}`).join(' · ');
+    const row = el('div', 'trow'); row.append(nm, ds, st, el('span', 'tocc', `${occ.size}/${t.seats}`));
+    const acts = el('div', 'acts');
+    const save = btn('Guardar', () => act(save, async () => {
+      const seats = Math.round(+st.value), [d, tm] = ds.value.split('|');
+      if (!(seats >= 2 && seats <= MAXS)){ toast('De 2 a 16 plazas'); return; }
+      if ([...occ.keys()].some(s => s > seats)){ toast('Hay gente sentada en sitios que desaparecen. Muévela primero.'); return; }
+      await store.saveTable(eid, tid, {name: nm.value.trim().slice(0, 40) || t.name, d, t: tm, seats}, ad.value.trim().slice(0, 140)); toast('Mesa guardada');
+    }));
+    let armed = false;
+    const del = btn('Borrar mesa', () => { if (!armed){ armed = true; del.textContent = '¿Seguro?'; return; } act(del, async () => { await store.deleteTable(eid, tid); toast('Mesa borrada'); }); });
+    acts.append(save, del);
+    box.append(row, ad, el('p', 'twho', who || 'Nadie sentado todavía.'), acts); if (!inG) box.insertBefore(el('p', 'twarn', 'Su fecha ya no está entre las de la gula. Elige otra y guarda.'), ad); tl.append(box); fancy(ds, 'sm');
+  });
+  const f = $('rFilter'), keep = rFilter; f.textContent = '';
+  f.append(new Option('Todas', ''));
+  ev.dates.forEach(x => f.append(new Option(fmtShort(x.d), x.d)));
+  rFilter = ev.dates.some(x => x.d === keep) ? keep : ''; f.value = rFilter; f.parentNode.hidden = ev.dates.length < 2; fancy(f, 'sm');
+  $('rTitle').textContent = `Inscritos · ${regs.length}`;
+  const tb = $('orgRows'); tb.textContent = '';
+  const cOf = uid => (contactsAll.get(uid) || {})[eid] || {};
+  const rows = regs.filter(r => { const ds = cOf(r.id).dates; return !rFilter || !Array.isArray(ds) || !ds.length || ds.includes(rFilter); })
+    .sort((a, b) => (ev.tables[ev.assign[a.id]?.t] ? 1 : 0) - (ev.tables[ev.assign[b.id]?.t] ? 1 : 0) || a.at - b.at);
+  if (!rows.length){ const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 5; td.textContent = regs.length ? 'Nadie puede esa fecha.' : 'Todavía no se ha apuntado nadie. Comparte el enlace.'; td.style.color = 'var(--mute)'; }
+  rows.forEach(r => {
+    const c = cOf(r.id), tr = tb.insertRow(), a = ev.assign[r.id], cur = a && ev.tables[a.t] ? a.t : '';
+    tr.insertCell().textContent = r.name;
+    const dc = tr.insertCell(); dc.className = 'st'; dc.textContent = Array.isArray(c.dates) && c.dates.length ? c.dates.map(fmtShort).join(', ') : ev.dates.length > 1 ? 'Sin marcar' : '—';
+    const pc = tr.insertCell(); pc.className = 'prof';
+    PROF.forEach(([k, lab]) => { if (c[k]){ const p = el('div'); p.append(el('i', '', lab + ' '), document.createTextNode(c[k])); pc.append(p); } });
+    const soc = Object.keys(SOC).filter(k => c[k]).map(k => `${SOC[k]} ${c[k]}`).join(' · '); if (soc){ const p = el('div'); p.append(el('i', '', 'Redes '), document.createTextNode(soc)); pc.append(p); }
+    if (!pc.childNodes.length) pc.textContent = '—';
+    const sc = tr.insertCell(), s = document.createElement('select'); s.setAttribute('aria-label', `Mesa de ${r.name}`);
+    s.append(new Option('Sin mesa', ''));
+    tids.forEach(tid => { const t = ev.tables[tid], occ = seatsIn(ev, tid, regs).size, full = occ >= t.seats && cur !== tid, no = Array.isArray(c.dates) && c.dates.length && !c.dates.includes(t.d);
+      const o = new Option(`${t.name} · ${fmtShort(t.d)} (${occ}/${t.seats})${no ? ' · no le va' : ''}${full ? ' · llena' : ''}`, tid); o.disabled = full; s.append(o); });
+    s.value = cur; s.onchange = () => act(s, async () => { await store.assign(eid, r.id, s.value || null); toast(s.value ? `${first(r.name)} a ${ev.tables[s.value]?.name || 'la mesa'}` : `${first(r.name)} sin mesa`); });
+    sc.append(s); fancy(s, 'sm'); if (cur && a) sc.append(el('span', 'tseat', ` sitio ${a.seat}`));
+    const xc = tr.insertCell(); let armed = false;
+    const rm = btn('Quitar', () => { if (!armed){ armed = true; rm.textContent = '¿Seguro?'; return; } act(rm, async () => { await store.removeGuest(r.id, eid); toast(`${first(r.name)} quitado`); }); }); xc.append(rm);
+  });
+}
+$('rFilter').onchange = () => { rFilter = $('rFilter').value; paintOrg(); };
+$('addTbl').onclick = () => { if (!ev) return; const n = Object.keys(ev.tables).length + 1, x = ev.dates[0] || {d: todayStr(), t: '21:00'};
+  const tid = 't' + Math.random().toString(36).slice(2, 8).replace(/[^a-z0-9]/g, 'x');
+  act($('addTbl'), async () => { await store.saveTable(eid, tid, {name: `Mesa ${n}`, d: x.d, t: x.t, seats: 8}, ''); }); };
+
+/* custom dropdowns and date picker */
+let popEl = null, popOwner = null;
+function closePop(){ if (!popEl) return; popEl.remove(); popEl = null; popOwner.setAttribute('aria-expanded', 'false'); popOwner = null; }
+function placePop(){ if (!popEl) return; const r = popOwner.getBoundingClientRect(), p = popEl; p.style.minWidth = `${r.width}px`;
+  let top = r.bottom + 6; if (top + p.offsetHeight > innerHeight - 8 && r.top - p.offsetHeight - 6 > 8) top = r.top - p.offsetHeight - 6;
+  p.style.top = `${Math.max(8, top)}px`; p.style.left = `${Math.max(8, Math.min(r.left, innerWidth - p.offsetWidth - 8))}px`; }
+function openPop(owner, build){
+  if (popOwner === owner){ closePop(); return; }
+  closePop(); const p = el('div', 'pop'); popEl = p; popOwner = owner; build(p); document.body.append(p); placePop();
+  owner.setAttribute('aria-expanded', 'true');
+  p.addEventListener('keydown', e => { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault();
+    const bs = [...p.querySelectorAll('.opt:not(:disabled), .day:not(:disabled)')]; let i = bs.indexOf(document.activeElement);
+    bs[e.key === 'ArrowDown' ? Math.min(bs.length - 1, i + 1) : Math.max(0, i - 1)]?.focus(); });
+  (p.querySelector('[aria-selected="true"]') || p.querySelector('.opt:not(:disabled), .day:not(:disabled)'))?.focus({preventScroll: true});
+}
+document.addEventListener('pointerdown', e => { if (popEl && !popEl.contains(e.target) && !popOwner.contains(e.target)) closePop(); }, true);
+addEventListener('scroll', e => { if (popEl && !popEl.contains(e.target)) closePop(); }, true);
+addEventListener('resize', closePop);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && popEl){ e.stopImmediatePropagation(); const o = popOwner; closePop(); o.focus(); } }, true);
+function fancy(sel, cls = ''){
+  let b = sel._fb;
+  if (!b){
+    b = el('button', 'cs' + (cls ? ' ' + cls : '')); b.type = 'button'; b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false');
+    const lab = sel.getAttribute('aria-label') || (sel.id && document.querySelector(`label[for="${sel.id}"]`)?.textContent) || '';
+    b.sync = () => { const o = sel.selectedOptions[0]; b.textContent = o ? o.textContent : ''; b.disabled = sel.disabled; if (lab) b.setAttribute('aria-label', `${lab}: ${b.textContent}`); };
+    b.onclick = () => openPop(b, p => { p.setAttribute('role', 'listbox');
+      [...sel.options].forEach(o => { const it = el('button', 'opt', o.textContent); it.type = 'button'; it.setAttribute('role', 'option'); it.setAttribute('aria-selected', String(o.selected)); it.disabled = o.disabled;
+        it.onclick = () => { sel.value = o.value; b.sync(); closePop(); b.focus(); sel.dispatchEvent(new Event('change', {bubbles: true})); }; p.append(it); }); });
+    sel._fb = b; sel.hidden = true; sel.tabIndex = -1;
+  }
+  if (b.parentNode !== sel.parentNode || b.previousSibling !== sel) sel.after(b);
+  b.sync(); return b;
+}
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function datePick(v = ''){
+  const b = el('button', 'cs dD'); b.type = 'button'; b.dataset.day = v; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
+  const show = () => { b.textContent = b.dataset.day ? fmtDay(b.dataset.day) : 'Elige el día'; b.classList.toggle('ph', !b.dataset.day); b.setAttribute('aria-label', `Día: ${b.textContent}`); };
+  b.onclick = () => { const cur = parseDay(b.dataset.day || todayStr()); cur.setDate(1);
+    openPop(b, p => { p.classList.add('calp'); p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Elige el día');
+      const draw = () => { p.textContent = ''; const today = todayStr(), hd = el('div', 'calh');
+        const prev = btn('‹', () => { cur.setMonth(cur.getMonth() - 1); draw(); prev2()?.focus(); }, 'calnav'), next = btn('›', () => { cur.setMonth(cur.getMonth() + 1); draw(); p.querySelectorAll('.calnav')[1]?.focus(); }, 'calnav');
+        const prev2 = () => p.querySelector('.calnav');
+        prev.setAttribute('aria-label', 'Mes anterior'); next.setAttribute('aria-label', 'Mes siguiente');
+        hd.append(prev, el('b', '', cur.toLocaleDateString('es-ES', {month: 'long', year: 'numeric'})), next);
+        const g = el('div', 'cal'); ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach(d => g.append(el('span', 'dow', d)));
+        for (let i = (cur.getDay() + 6) % 7; i > 0; i--) g.append(el('span'));
+        const days = new Date(cur.getFullYear(), cur.getMonth() + 1, 0).getDate();
+        for (let d = 1; d <= days; d++){ const sd = ymd(new Date(cur.getFullYear(), cur.getMonth(), d));
+          const x = btn(String(d), () => { b.dataset.day = sd; show(); closePop(); b.focus(); }, 'day'); x.disabled = sd < today && sd !== b.dataset.day;
+          if (sd === today) x.classList.add('today'); if (sd === b.dataset.day){ x.classList.add('on'); x.setAttribute('aria-selected', 'true'); }
+          x.setAttribute('aria-label', fmtDay(sd)); g.append(x); }
+        p.append(hd, g); placePop(); };
+      draw(); }); };
+  show(); return b;
+}
+fancy($('fAge')); fancy($('fPrice'));
+
+let tt; function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3400); }
+
+function openReg(){
+  if (view !== 'event' || !ev) return;
+  $('panel').hidden = false; $('pTitle').textContent = myReg ? 'Tus preferencias' : 'Apúntate';
+  $('mineRow').hidden = !myReg; $('form').hidden = false;
+  if (!store || !store.canWrite){ $('pText').textContent = 'Tu acceso no permite apuntarse. Pide a quien organiza que te invite.'; $('form').hidden = true; return; }
+  if (full()){ $('pText').textContent = 'Ya no quedan plazas en esta gula.'; $('form').hidden = true; return; }
+  $('pText').textContent = myTable ? `Ya tienes sitio en ${myTable.name}. Puedes cambiar tus preferencias.` : myReg ? 'Ya estás apuntado. Puedes cambiar lo que nos contaste.' : 'Cuéntanos un poco de ti y quien organiza te sentará en una mesa a tu medida.';
+  $('fGo').textContent = myReg ? 'Guardar' : 'Apuntarme';
+  const fl = {...ev.fields, dates: ev.dates.length > 1};
+  document.querySelectorAll('#form .fld').forEach(f => f.hidden = !fl[f.dataset.f]);
+  const mc = myContact[eid] || {};
+  if (!$('fName').value && myReg) $('fName').value = myReg.name;
+  FIELDS.forEach(([f, id]) => { $(id).value = mc[f] || ($(id).value || ''); }); ['fAge', 'fPrice'].forEach(i => fancy($(i)));
+  const box = $('fDates'); box.textContent = '';
+  ev.dates.forEach(x => { const l = el('label', 'chk'), c = document.createElement('input'); c.type = 'checkbox'; c.value = x.d; c.checked = !Array.isArray(mc.dates) || mc.dates.includes(x.d); l.append(c, document.createTextNode(` ${fmtDay(x.d)}, ${x.t}`)); box.append(l); });
+}
+function closePanel(){ $('panel').hidden = true; paint(); }
+
+tagBox.addEventListener('pointerover', e => { const b = e.target.closest('.tag'); hover = b ? +b.dataset.k : null; });
+tagBox.addEventListener('pointerout', () => { hover = null; });
+fig.addEventListener('pointermove', e => {
+  const r = fig.getBoundingClientRect(); parT = ((e.clientX - r.left)/r.width)*2 - 1;
+  if (!G || !G.table || e.target.closest('.tag')) return;
+  hover = view === 'event' && myTable ? pick(e) : null;
+});
+fig.addEventListener('pointerleave', () => { hover = null; parT = 0; });
+$('regBtn').onclick = openReg;
+$('pClose').onclick = closePanel;
+$('viewBtn').onclick = () => { overview = !overview; paint(); };
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const b = RM ? 'auto' : 'smooth'; if (a.dataset.go === 'cena') scrollTo({top: 0, behavior: b}); else $(a.dataset.go).scrollIntoView({behavior: b, block: 'start'}); }));
+function storyP(){
+  if (view !== 'landing'){ sp = 0; document.body.classList.remove('revealed'); return; }
+  sp = PLAY_END*clamp01(lt/PLAY_S);
+  const cp = (innerWidth <= 600 ? .9 : .7)*smooth(clamp01(lt/OPEN_S)), co = 0, c = $('curtain');
+  c.style.setProperty('--cp', cp.toFixed(3)); c.style.setProperty('--co', co.toFixed(3)); c.style.setProperty('--lead', (cp < .5 ? Math.sin(Math.PI*cp) : 1 - (cp - .5)*1.2).toFixed(3)); c.classList.toggle('gone', co >= 1); c.classList.toggle('shut', lt === 0); window.curtainDraw?.();
+  document.body.classList.toggle('revealed', sp > .84); if (sp <= .84) $('joinF').hidden = true;
+  const on = sp < .12 ? -1 : sp < .44 ? 0 : sp < .67 ? 1 : 2;
+  [...$('steps').children].forEach((li, i) => li.classList.toggle('on', i <= on));
+  $('steps').style.setProperty('--rev', (1 - clamp01((sp - .69)/.14)).toFixed(3));
+}
+function seam(){ const r = document.querySelector('.logo img').getBoundingClientRect(); if (r.width){ $('curtain').style.setProperty('--seam', `${r.left + r.width/2}px`); $('joinF').style.setProperty('--seam', `${r.left + r.width/2}px`); window.curtainDraw?.(); } }
+$('joinL').addEventListener('click', e => { e.preventDefault(); const f = $('joinF'); f.hidden = !f.hidden; if (!f.hidden) $('joinI').focus(); });
+$('joinF').addEventListener('submit', e => { e.preventDefault(); const m = $('joinI').value.match(/#?e-([a-z0-9]{4,16})/i);
+  if (!m){ toast('Ese enlace no parece una invitación'); return; } $('joinF').hidden = true; $('joinI').value = ''; location.hash = 'e-' + m[1].toLowerCase(); });
+/* Portada sin scroll: la escena entera (se abre el telón, sube la cámara, se reparten los antifaces, se desvela la
+   dirección) va por tiempo, no por scroll. Arranca con un clic o toque en el telón, o al intentar bajar (rueda, deslizar,
+   flechas, espacio); con movimiento reducido salta al final. Una sola vez por carga: al volver a la portada se queda abierta. */
+let playing = false;
+function playStory(){
+  if (view !== 'landing' || playing || lt > 0) return;
+  if (RM){ lt = PLAY_S; storyP(); return; }
+  playing = true; const t0 = performance.now();
+  const step = now => {
+    lt = Math.min(PLAY_S, (now - t0)/1000); storyP();
+    if (lt < PLAY_S && view === 'landing') requestAnimationFrame(step); else playing = false;
+  };
+  requestAnimationFrame(step);
+}
+$('curtain').addEventListener('click', playStory);
+addEventListener('wheel', e => { if (e.deltaY > 0) playStory(); }, {passive: true});
+let ty = null; addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive: true});
+addEventListener('touchmove', e => { if (ty !== null && ty - e.touches[0].clientY > 20){ ty = null; playStory(); } }, {passive: true});
+addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key) && !e.target.closest('input,textarea,select,button')) playStory(); });
+if (matchMedia('(pointer: coarse)').matches) $('cue').textContent = 'Toca para abrir';
+addEventListener('resize', () => { storyP(); seam(); }); storyP(); seam();
+document.querySelector('.logo img').addEventListener('load', seam); document.fonts?.ready.then(seam);
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('panel').hidden) closePanel(); });
+let swap;
+addEventListener('hashchange', () => {
+  sel = null; overview = false; $('panel').hidden = true;
+  const go = () => { route(); scrollTo({top: 0, behavior: 'auto'}); };
+  if (RM){ go(); return; }
+  clearTimeout(swap); document.body.classList.add('leaving');
+  swap = setTimeout(() => {
+    go(); document.body.classList.replace('leaving', 'entering');
+    void document.body.offsetWidth; document.body.classList.remove('entering');
+  }, 320);
+});
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('fName').value.trim().slice(0, 40);
+  if (!name || !ev) return;
+  if (full()){ toast('Ya no quedan plazas'); return; }
+  const c = {}; FIELDS.forEach(([f, id, max]) => { const v = $(id).value.trim().slice(0, max); if (ev.fields[f] && v) c[f] = v; });
+  if (ev.dates.length > 1){ c.dates = [...$('fDates').querySelectorAll('input:checked')].map(x => x.value); if (!c.dates.length){ toast('Marca al menos una fecha'); return; } }
+  const was = !!myReg; $('fGo').disabled = true;
+  try { await store.register(eid, name, c); $('panel').hidden = true; paint(); toast(was ? 'Preferencias guardadas' : `Apuntado. Te avisaremos, ${first(name)}.`); }
+  catch(err){ toast(err && err.code === 'invalid_argument' ? 'Tu acceso no permite apuntarse.' : 'No se pudo guardar. Prueba otra vez.'); }
+  $('fGo').disabled = false;
+});
+let relArmed = false;
+$('release').onclick = async () => {
+  if (!relArmed){ relArmed = true; $('release').textContent = '¿Seguro? Pulsa otra vez'; return; }
+  relArmed = false; $('release').textContent = 'Borrarme';
+  try { await store.unregister(eid); closePanel(); toast('Te has borrado de esta gula'); } catch(e){ toast('No se pudo borrar'); }
+};
+
+/* organiser: create or edit a gula */
+FIELDS.forEach(([f, , , lab]) => { const l = el('label', 'chk'), c = document.createElement('input'); c.type = 'checkbox'; c.dataset.f = f; c.checked = DEF_F.includes(f); l.append(c, document.createTextNode(' ' + lab)); $('eFields').append(l); });
+function dateRow(d = '', t = '21:00'){
+  const r = el('div', 'drow'), di = datePick(d), ti = document.createElement('select');
+  ti.className = 'dT'; ti.setAttribute('aria-label', 'Hora');
+  const times = []; for (let m = 12*60; m < 24*60; m += 30) times.push(`${String(m/60|0).padStart(2, '0')}:${String(m%60).padStart(2, '0')}`);
+  if (!times.includes(t)) times.push(t); times.sort().forEach(x => ti.append(new Option(x, x))); ti.value = t;
+  const x = btn('Quitar', () => { if ($('eDates').children.length > 1) r.remove(); });
+  r.append(di, ti, x); $('eDates').append(r); fancy(ti);
+}
+$('eAddDate').onclick = () => dateRow();
+let editing = null;
+function startEdit(e){
+  if (orgSel !== e.id){ orgSel = e.id; route(); }
+  editing = e.id;
+  $('evFormT').textContent = `Editar · ${e.city}`;
+  $('eCity').value = e.city; $('eLimit').value = e.limit || ''; $('eVisible').checked = e.visible;
+  $('eDates').textContent = ''; (e.dates.length ? e.dates : [{d: '', t: '21:00'}]).forEach(x => dateRow(x.d, x.t));
+  document.querySelectorAll('#newEv [data-f]').forEach(c => c.checked = !!e.fields[c.dataset.f]);
+  $('evGo').textContent = 'Actualizar gula'; $('evCancel').hidden = false;
+  $('newEv').hidden = false; $('newEv').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'});
+}
+function endEdit(){
+  editing = null; const city = $('eCity').value;
+  $('newEv').reset(); $('eCity').value = city || 'Madrid';
+  $('eDates').textContent = ''; dateRow();
+  document.querySelectorAll('#newEv [data-f]').forEach(c => c.checked = DEF_F.includes(c.dataset.f));
+  $('evFormT').textContent = 'Nueva gula'; $('evGo').textContent = 'Crear gula'; $('evCancel').hidden = false; $('newEv').hidden = true;
+}
+$('newBtn').onclick = () => { endEdit(); $('newEv').hidden = false; $('eCity').focus(); };
+endEdit();
+$('evCancel').onclick = endEdit;
+$('newEv').addEventListener('submit', async e => {
+  e.preventDefault();
+  const city = $('eCity').value.trim().slice(0, 40), lv = $('eLimit').value.trim(), limit = lv ? Math.round(+lv) : 0;
+  const seen = new Set(), dates = [...$('eDates').children].map(r => ({d: r.querySelector('.dD').dataset.day, t: r.querySelector('select.dT').value || '21:00'}))
+    .filter(x => x.d && !seen.has(x.d) && seen.add(x.d)).sort((a, b) => a.d < b.d ? -1 : 1);
+  if (!city || !dates.length){ toast('Pon la ciudad y al menos una fecha.'); return; }
+  if (lv && !(limit >= 2)){ toast('El límite tiene que ser de 2 personas o más, o déjalo vacío.'); return; }
+  const fields = {}; document.querySelectorAll('#newEv [data-f]').forEach(c => fields[c.dataset.f] = c.checked);
+  const data = {city, limit, dates, visible: $('eVisible').checked, fields};
+  if (editing){
+    try { await store.updateEvent(editing, data); toast('Gula actualizada'); endEdit(); } catch(err){ toast('No se pudo actualizar'); }
+    return;
+  }
+  const id = 'e' + Math.random().toString(36).slice(2, 9).replace(/[^a-z0-9]/g, 'x');
+  try {
+    await store.createEvent(id, {...data, createdAt: Date.now(), tables: {}, assign: {}});
+    endEdit(); orgSel = id; route();
+    navigator.clipboard?.writeText(inviteLink(id)).then(() => toast('Gula creada. Enlace copiado.'), () => toast('Gula creada. Copia el enlace en Tus gulas.'));
+  } catch(err){ toast('No se pudo crear la gula'); }
+});
+
+/* ---------- data ---------- */
+function onEvents(map){ events = map; eventsLoaded = true; route(); autoReveal(); }
+function onSeats(map){ seatsAll = map; ready = true; recompute(); }
+function onContacts(map){ contactsAll = map; paintOrg(); }
+function onSecrets(map){ secrets = map; autoReveal(); paint(); }
+function autoReveal(){
+  if (!store || !store.isOwner) return;
+  const today = todayStr();
+  for (const e of events.values()){ const s = secrets.get(e.id) || {}; for (const [tid, t] of Object.entries(e.tables)) if (s[tid] && !t.address && t.d <= today) store.reveal(e.id, tid, s[tid]).catch(() => {}); }
+}
+function cleanEvent(id, x){
+  const raw = Array.isArray(x.dates) && x.dates.length ? x.dates : x.date ? [{d: x.date, t: x.time}] : [];
+  const seen = new Set(), dates = raw.map(o => ({d: String(o && o.d || '').slice(0, 10), t: String(o && o.t || '21:00').slice(0, 5)})).filter(o => /^\d{4}-\d\d-\d\d$/.test(o.d) && !seen.has(o.d) && seen.add(o.d)).sort((a, b) => a.d < b.d ? -1 : 1);
+  const size = 8, limit = Math.max(0, Math.round(+x.limit) || 0);
+  const tables = {}; for (const [tid, t] of Object.entries(x.tables && typeof x.tables === 'object' ? x.tables : {})) if (t && typeof t === 'object')
+    tables[tid] = {name: String(t.name || 'Mesa').slice(0, 40), d: String(t.d || dates[0]?.d || '').slice(0, 10), t: String(t.t || '21:00').slice(0, 5), seats: Math.min(MAXS, Math.max(2, Math.round(+t.seats) || size)), address: t.address ? String(t.address).slice(0, 140) : ''};
+  const assign = {}; for (const [uid, a] of Object.entries(x.assign && typeof x.assign === 'object' ? x.assign : {})) if (a && tables[a.t] && +a.seat >= 1) assign[uid] = {t: String(a.t), seat: Math.round(+a.seat)};
+  return {id, city: String(x.city || 'Madrid').slice(0, 40), limit, dates, tables, assign, createdAt: +x.createdAt || 0, visible: x.visible !== false,
+    fields: Object.fromEntries(FIELDS.map(([f]) => [f, x.fields && typeof x.fields === 'object' && f in x.fields ? !!x.fields[f] : DEF_F.includes(f)]))};
+}
+function cleanSecret(x){ const t = x && typeof x.tables === 'object' && x.tables ? x.tables : {}; return Object.fromEntries(Object.entries(t).map(([k, v]) => [k, String(v || '').slice(0, 140)]).filter(([, v]) => v)); }
+function freeSeat(id, tid, uid){
+  const e = events.get(id), t = e && e.tables[tid]; if (!t) return null;
+  const used = new Set([...seatsIn(e, tid, regsOf(id)).entries()].filter(([, u]) => u !== uid).map(([s]) => s));
+  for (let s = 1; s <= t.seats; s++) if (!used.has(s)) return s; return null;
+}
+function nextAssign(id, uid, tid){
+  const e = events.get(id), assign = {...e.assign};
+  if (!tid){ delete assign[uid]; return assign; }
+  if (assign[uid]?.t === tid) return assign;
+  const seat = freeSeat(id, tid, uid); if (!seat) throw new Error('full');
+  assign[uid] = {t: tid, seat}; return assign;
+}
+
+function localStore(){
+  const KEY = 'gula:v3'; let st;
+  try { st = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
+  if (!st){
+    const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+    const d1 = day(30), d2 = day(37);
+    const ppl = [
+      ['ex-1', 'Marta', {email: 'marta@example.com', food: 'Japonés', price: '25–40 €', diet: 'Sin gluten', interests: 'Arte, diseño', lang: 'Español, inglés', age: '26–35', instagram: '@marta', dates: [d1, d2]}],
+      ['ex-2', 'Iñigo', {food: 'De cuchara', price: 'Menos de 25 €', interests: 'Montaña, vino', lang: 'Español', age: '36–45', dates: [d1]}],
+      ['ex-3', 'Lucía', {email: 'lucia@example.com', food: 'Italiano', price: '40–60 €', interests: 'Cine, libros', lang: 'Español, francés', age: '26–35', with: 'Marta', dates: [d1, d2]}],
+      ['ex-4', 'Pablo', {diet: 'Vegetariano', food: 'Indio', interests: 'Tecnología', lang: 'Español, inglés', age: '26–35', github: 'pablo', dates: [d2]}],
+      ['ex-5', 'Carmen', {food: 'Mediterráneo', interests: 'Política, historia', age: '46–60', dates: [d1, d2]}],
+      ['ex-6', 'Teo', {food: 'Lo que sea', interests: 'Música', lang: 'Español, inglés', age: '18–25', avoid: 'Iñigo', dates: [d2]}],
+      ['ex-7', 'Ana', {diet: 'Sin lactosa', food: 'Japonés', interests: 'Arte, viajes', age: '26–35', dates: [d1]}],
+      ['ex-8', 'Bruno', {food: 'Brasa', price: 'Más de 60 €', interests: 'Deporte', lang: 'Español, portugués', age: '36–45', dates: [d1, d2]}],
+      ['ex-9', 'Sofía', {food: 'Vegetariano', diet: 'Vegetariana', interests: 'Cine, fotografía', age: '18–25', dates: [d2]}],
+      ['ex-10', 'Hugo', {food: 'Italiano', interests: 'Tecnología, música', lang: 'Inglés', age: '26–35', note: 'Llego un poco tarde', dates: [d1, d2]}]];
+    st = {events: {demo01: {city: 'Madrid', limit: 24, dates: [{d: d1, t: '21:00'}, {d: d2, t: '21:30'}], createdAt: 1, visible: true,
+        fields: Object.fromEntries(FIELDS.map(([f]) => [f, !['x', 'linkedin'].includes(f)])),
+        tables: {t1: {name: 'Mesa 1', d: d1, t: '21:00', seats: 8}, t2: {name: 'Mesa 2', d: d2, t: '21:30', seats: 8}},
+        assign: {'ex-1': {t: 't1', seat: 1}, 'ex-3': {t: 't1', seat: 2}, 'ex-7': {t: 't1', seat: 4}, 'ex-4': {t: 't2', seat: 1}, 'ex-6': {t: 't2', seat: 3}}}},
+      secrets: {demo01: {t1: 'Calle de Ejemplo 12, Madrid', t2: 'Plaza de Muestra 3, Madrid'}},
+      seats: Object.fromEntries(ppl.map(([id, name], i) => [id, {demo01: {name, at: i + 1}}])),
+      contacts: Object.fromEntries(ppl.map(([id, , c]) => [id, {demo01: c}]))};
+  }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
+  const emit = () => {
+    onSecrets(new Map(Object.entries(st.secrets).map(([k, v]) => [k, cleanSecret({tables: v})])));
+    onEvents(new Map(Object.entries(st.events).map(([id, x]) => [id, cleanEvent(id, x)])));
+    onSeats(new Map(Object.entries(st.seats)));
+    myContact = st.contacts[me] || {}; onContacts(new Map(Object.entries(st.contacts)));
+  };
+  const up = () => { save(); emit(); };
+  setTimeout(emit, 0);
+  return { local: true, isOwner: true, canWrite: true,
+    register: async (e, name, c) => { const old = st.seats[me]?.[e]; st.seats[me] = {...(st.seats[me] || {}), [e]: {name, at: old ? old.at : Date.now()}}; st.contacts[me] = {...(st.contacts[me] || {}), [e]: c}; up(); },
+    unregister: async e => { if (st.seats[me]) delete st.seats[me][e]; if (st.contacts[me]) delete st.contacts[me][e]; if (st.events[e]?.assign) delete st.events[e].assign[me]; up(); },
+    removeGuest: async (uid, e) => { if (st.seats[uid]) delete st.seats[uid][e]; if (st.contacts[uid]) delete st.contacts[uid][e]; if (st.events[e]?.assign) delete st.events[e].assign[uid]; up(); },
+    createEvent: async (id, data) => { st.events[id] = data; up(); },
+    deleteEvent: async id => { delete st.events[id]; delete st.secrets[id]; up(); },
+    updateEvent: async (id, patch) => { st.events[id] = {...st.events[id], ...patch}; up(); },
+    saveTable: async (id, tid, t, addr) => { const e = st.events[id], old = (e.tables || {})[tid] || {};
+      e.tables = {...(e.tables || {}), [tid]: {...t, address: old.address ? addr : ''}}; st.secrets[id] = {...(st.secrets[id] || {}), [tid]: addr}; if (!addr) delete st.secrets[id][tid]; up(); },
+    deleteTable: async (id, tid) => { const e = st.events[id]; e.tables = {...e.tables}; delete e.tables[tid]; e.assign = Object.fromEntries(Object.entries(e.assign || {}).filter(([, a]) => a.t !== tid)); if (st.secrets[id]) delete st.secrets[id][tid]; up(); },
+    assign: async (id, uid, tid) => { st.events[id].assign = nextAssign(id, uid, tid); up(); },
+    reveal: async (id, tid, addr) => { const e = st.events[id]; e.tables = {...e.tables, [tid]: {...e.tables[tid], address: addr}}; up(); } };
+}
+
+async function dbStore(db, user){
+  const isOwner = (await user?.isOwner()) ?? false;
+  const can = await user?.can?.('data.write');
+  const without = (obj, key) => { const o = {...(obj || {})}; delete o[key]; return o; };
+  const putOrDrop = (path, obj) => Object.keys(obj).length ? db.doc(path).set(obj) : db.doc(path).delete();
+  const rawTables = id => { const e = events.get(id); return Object.fromEntries(Object.entries(e ? e.tables : {}).map(([k, t]) => [k, {...t}])); };
+  const s = { isOwner, canWrite: !!me && can !== false,
+    register: async (e, name, c) => {
+      const old = (seatsAll.get(me) || {})[e];
+      await db.doc('seats/' + me).set({...(seatsAll.get(me) || {}), [e]: {name, at: old && old.at ? old.at : Date.now()}});
+      await db.doc('contact/' + me).set({...myContact, [e]: c}).catch(() => {});
+    },
+    unregister: async e => { await putOrDrop('seats/' + me, without(seatsAll.get(me), e)); await putOrDrop('contact/' + me, without(myContact, e)).catch(() => {}); },
+    removeGuest: async (uid, e) => {
+      await db.doc('events/' + e).update({assign: without(events.get(e)?.assign, uid)});
+      await putOrDrop('seats/' + uid, without(seatsAll.get(uid), e)); await putOrDrop('contact/' + uid, without(contactsAll.get(uid), e)).catch(() => {});
+    },
+    createEvent: async (id, data) => { await db.doc('events/' + id).set(data); },
+    deleteEvent: async id => { await db.doc('events/' + id).delete(); await db.doc('secret/' + id).delete().catch(() => {}); },
+    updateEvent: async (id, patch) => db.doc('events/' + id).update(patch),
+    saveTable: async (id, tid, t, addr) => {
+      const tables = rawTables(id), old = tables[tid] || {};
+      tables[tid] = {...t, address: old.address ? addr : ''};
+      await db.doc('events/' + id).update({tables});
+      const sec = {...(secrets.get(id) || {})}; if (addr) sec[tid] = addr; else delete sec[tid];
+      await db.doc('secret/' + id).set({tables: sec});
+    },
+    deleteTable: async (id, tid) => {
+      const tables = rawTables(id); delete tables[tid];
+      const assign = Object.fromEntries(Object.entries(events.get(id)?.assign || {}).filter(([, a]) => a.t !== tid));
+      await db.doc('events/' + id).update({tables, assign});
+      const sec = {...(secrets.get(id) || {})}; delete sec[tid]; await db.doc('secret/' + id).set({tables: sec}).catch(() => {});
+    },
+    assign: async (id, uid, tid) => db.doc('events/' + id).update({assign: nextAssign(id, uid, tid)}),
+    reveal: async (id, tid, addr) => { const tables = rawTables(id); if (!tables[tid]) return; tables[tid].address = addr; await db.doc('events/' + id).update({tables}); } };
+  store = s;
+  const timer = setTimeout(() => { if (!eventsLoaded){ $('h1b').textContent = 'No se pudo cargar la invitación. Recarga la página.'; } }, 10000);
+  db.collection('events').onSnapshot(q => { clearTimeout(timer); onEvents(new Map(q.docs.map(d => [d.id, cleanEvent(d.id, d.data())]))); },
+    () => { clearTimeout(timer); $('h1b').textContent = 'No se pudo cargar la invitación.'; });
+  db.collection('seats').onSnapshot(q => onSeats(new Map(q.docs.map(d => [d.id, d.data()]))), () => {});
+  if (me) db.doc('contact/' + me).onSnapshot(sn => { myContact = sn.exists ? {...sn.data()} : {}; }, () => {});
+  if (isOwner){
+    db.collection('contact').onSnapshot(q => onContacts(new Map(q.docs.map(d => [d.id, d.data()]))), () => {});
+    db.collection('secret').onSnapshot(q => onSecrets(new Map(q.docs.map(d => [d.id, cleanSecret(d.data())]))), () => {});
+  }
+  return s;
+}
+
+try {
+  initScene(); buildTable();
+  new ResizeObserver(() => fit()).observe(fig);
+  requestAnimationFrame(loop);
+  setTimeout(() => $('loading').classList.add('done'), 250);
+  document.fonts?.load('96px "Instrument Serif"').then(() => { seatObjs.forEach(o => o.name = undefined); paint(true); }).catch(() => {});
+} catch(err){
+  $('loading').textContent = 'Tu navegador no puede mostrar la mesa en 3D.';
+  console.error(err);
+}
+
+(async () => {
+  const use = window.claude?.use ? (n => window.claude.use(n)) : null;
+  const db = use ? await use('db').catch(() => null) : null;
+  if (db){
+    const user = await use('user').catch(() => null);
+    me = user ? await user.id().catch(() => null) : null;
+    await dbStore(db, user);
+  } else {
+    me = 'local-me'; store = localStore();
+  }
+  paint();
+})();
+}
+</script>
