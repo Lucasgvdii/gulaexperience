@@ -414,9 +414,11 @@ void main(){
       gl.uniform2f(U.R, W, H); gl.uniform1f(U.VH, innerHeight*D); gl.uniform1f(U.S, seam*D); gl.uniform1f(U.D, D);
       gl.uniform1f(U.CP, cp); gl.uniform1f(U.CO, parseFloat(st.getPropertyValue('--co')) || 0);
       const ld = cp < .5 ? Math.sin(Math.PI*cp) : 1 - (cp - .5)*1.2, gv = st.getPropertyValue('--gcp').trim();
-      gl.uniform1f(U.LD, ld);
-      gl.uniform1f(U.GC, gv ? parseFloat(gv) : cp); gl.uniform1f(U.GL, gv ? parseFloat(st.getPropertyValue('--gld')) : ld);
-      gl.uniform1f(U.CK, gv ? parseFloat(st.getPropertyValue('--ck')) || 0 : 0);
+      /* en el cierre de cambio de escena (--gcp puesto) pliegues y borde van juntos y solo hacia cerrado: la curva de apertura
+         sube antes de bajar y hacía que los pliegues se fueran hacia fuera al empezar, como si el telón se retirara */
+      const ck = gv ? parseFloat(st.getPropertyValue('--ck')) || 0 : 0, gc = gv ? parseFloat(gv) : cp, gld = gv ? parseFloat(st.getPropertyValue('--gld')) : ld;
+      gl.uniform1f(U.LD, gv ? gld*(1 - ck) : ld); gl.uniform1f(U.CP, gv ? gc*(1 - ck) : cp);
+      gl.uniform1f(U.GC, gc); gl.uniform1f(U.GL, gld); gl.uniform1f(U.CK, ck);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     cv.addEventListener('webglcontextlost', () => c.classList.remove('gl'));
