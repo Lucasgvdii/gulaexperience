@@ -1175,7 +1175,7 @@ function seam(){ const r = document.querySelector('.logo img').getBoundingClient
    Se cierra (si ya habías bajado, los paños entran desde los lados), se ve el nombre de la cara nueva,
    cambia la página por debajo y el telón se vuelve a abrir. */
 const easeS = t => (1 - Math.cos(Math.PI*t))/2;
-let sceneBusy = false;
+let sceneBusy = false, ownHash = false;
 /* win (opcional): tramo [inicio, fin] de cada canal en fracción de ms, para encadenar canales solapados en un solo movimiento */
 function curtainTo(c, from, to, ms, win = {}){
   return new Promise(res => {
@@ -1217,13 +1217,18 @@ async function sceneTo(hash, title, sub, fromNav){
   scrollTo(0, 0); st.transform = ''; st.height = tall + 'px';
   $('cscene').innerHTML = `${title}<small>${sub}</small>`; c.classList.add('show');
   // la página cambia por debajo del telón cerrado; con atrás/adelante el hash ya ha cambiado y solo falta enrutar
-  if (fromNav) route(); else { location.hash = hash; if (!hash) history.replaceState(null, '', location.pathname + location.search); } // sin «#» suelto
-  await wait(1100);
+  if (fromNav) route(); else { ownHash = true; location.hash = hash; if (!hash) history.replaceState(null, '', location.pathname + location.search); } // sin «#» suelto
+  await wait(1100); ownHash = false; // por si el hash no llegó a cambiar
   $('vipL').textContent = hash === 'vip' ? 'Pública' : 'VIP'; $('vipL').href = hash === 'vip' ? '#' : '#vip';
   $('mesa').style.setProperty('--stage-top', Math.round($('story').getBoundingClientRect().top + scrollY) + 'px');
   c.classList.remove('show'); await wait(250);
   await curtainTo(c, {cp: 0, co: 0}, {cp: cap, co: 0}, 1200);
-  document.body.classList.remove('scene'); sceneBusy = false; storyP();
+  document.body.classList.remove('scene'); sceneBusy = false; storyP(); syncScene();
+}
+/* si durante una escena se pulsó atrás/adelante, al terminar se hace el cambio que quedó pendiente, también con telón */
+function syncScene(){
+  const want = location.hash === '#vip' ? 'vip' : location.hash.length <= 1 ? 'landing' : null;
+  if (want && want !== view && stageView()) want === 'vip' ? sceneTo('vip', 'Gula VIP', 'Solo con invitación', true) : sceneTo('', 'Gula', 'Mesa abierta', true);
 }
 /* VIP: pasar por un evento lo cuenta a la izquierda y la mesa apunta una silla hacia él */
 document.querySelectorAll('#vipsec .evs li').forEach(li => {
@@ -1266,7 +1271,7 @@ if (view === 'vip'){
   $('vipL').textContent = 'Pública'; $('vipL').href = '#'; // si no, se veía «VIP» hasta el final de la apertura
   /* se abre cuando la mesa ya está pintada y el velo de carga se ha ido, no sobre «Poniendo la mesa…» */
   const go = () => { setTimeout(() => document.body.classList.add('revealed'), RM ? 0 : 700);
-    curtainTo(c, {cp: 0, co: 0}, {cp: innerWidth <= 600 ? .9 : .7, co: 0}, 1200).then(() => { document.body.classList.remove('scene'); storyP(); }); };
+    curtainTo(c, {cp: 0, co: 0}, {cp: innerWidth <= 600 ? .9 : .7, co: 0}, 1200).then(() => { document.body.classList.remove('scene'); storyP(); syncScene(); }); };
   setTimeout(go, RM ? 0 : 650);
 }
 $('joinL').addEventListener('click', e => { e.preventDefault(); const f = $('joinF'); f.hidden = !f.hidden; if (!f.hidden) $('joinI').focus(); });
@@ -1301,7 +1306,8 @@ let swap;
 addEventListener('hashchange', () => {
   sel = null; overview = false; $('panel').hidden = true;
   const want = location.hash === '#vip' ? 'vip' : location.hash.length <= 1 ? 'landing' : null;
-  if (document.body.classList.contains('scene')){ if (!sceneBusy || want === view) return; route(); return; }
+  if (ownHash){ ownHash = false; route(); return; }                 // el propio cambio de escena, con el telón ya cerrado
+  if (document.body.classList.contains('scene')) return;           // atrás/adelante en plena escena: syncScene lo hace al terminar
   if (want && want !== view && stageView() && lt >= PLAY_S){ want === 'vip' ? sceneTo('vip', 'Gula VIP', 'Solo con invitación', true) : sceneTo('', 'Gula', 'Mesa abierta', true); return; }
   const go = () => { route(); scrollTo({top: 0, behavior: 'auto'}); };
   if (RM){ go(); return; }
