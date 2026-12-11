@@ -385,8 +385,8 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</scrip
     const pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
     gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;
-uniform vec2 R; uniform float S, CP, LD, CO, D, VH, GC, GL, CK, UP;
-vec4 drape(float x, float W0, float v, float vs, float sd, out float shadow){
+uniform vec2 R; uniform float S, CP, LD, CO, D, VH, GC, GL, CK, UP, VO;
+vec4 drape(float x, float W0, float v, float vs, float vw, float sd, out float shadow){
   /* forma del borde con (GC, GL); CK lleva ese borde hasta cerrado de forma uniforme en toda la altura (cierre de cambio de escena) */
   float E = mix(W0*(1. - .82*GC)*(1. - GL*.4*v*v), W0, CK) - CO*W0;
   float d = E - x;
@@ -395,7 +395,7 @@ vec4 drape(float x, float W0, float v, float vs, float sd, out float shadow){
   float u = pow(clamp(x/max(E, 1.), 0., 1.), 1./p);
   float cmp = E*p*pow(max(u, .001), p - 1.)/(W0*1.35);
   float k = clamp(sqrt(max(1./(cmp*cmp) - 1., 0.))*1.3, .35, 3.5);
-  float ph = 6.2832*(N*u + .3*sin(u*7.3 + sd) + .12*sin(u*17. + sd*2.) + v*(.15 + .3*LD)*sin(u*4.1 + sd*3.));
+  float ph = 6.2832*(N*u + .3*sin(u*7.3 + sd) + .12*sin(u*17. + sd*2.) + vw*(.15 + .3*LD)*sin(u*4.1 + sd*3.));
   k *= .8 + .2*sin(u*23. + sd*5.);
   float z = sin(ph), s = k*cos(ph);
   float a = clamp(d + .5, 0., 1.);
@@ -410,8 +410,8 @@ vec4 drape(float x, float W0, float v, float vs, float sd, out float shadow){
 }
 void main(){
   vec2 f = vec2(gl_FragCoord.x, R.y - gl_FragCoord.y);
-  float v = f.y/VH, vs = (f.y - UP)/VH, sl, sr;
-  vec4 l = drape(f.x, S + D, v, vs, 1.3, sl), r = drape(R.x - f.x, R.x - S, v, vs, 4.1, sr);
+  float v = f.y/VH, vs = (f.y - UP)/VH, vw = (f.y + VO)/VH, sl, sr; // vw: ondulación de los pliegues; VO la mantiene quieta cuando el telón cerrado vuelve arriba
+  vec4 l = drape(f.x, S + D, v, vs, vw, 1.3, sl), r = drape(R.x - f.x, R.x - S, v, vs, vw, 4.1, sr);
   vec4 o = vec4(0., 0., 0., max(sl, sr));
   o = r + o*(1. - r.a);
   gl_FragColor = (l + o*(1. - l.a))*clamp((R.y - f.y)/(60.*D), 0., 1.); // el borde de abajo del telón se desvanece, sin corte
@@ -422,7 +422,7 @@ void main(){
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; ['R', 'S', 'CP', 'LD', 'CO', 'D', 'VH', 'GC', 'GL', 'CK', 'UP'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
+    const U = {}; ['R', 'S', 'CP', 'LD', 'CO', 'D', 'VH', 'GC', 'GL', 'CK', 'UP', 'VO'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
     let raf = 0;
     const draw = () => {
       raf = 0;
@@ -440,11 +440,14 @@ void main(){
       const ck = gv ? parseFloat(st.getPropertyValue('--ck')) || 0 : 0, gc = gv ? parseFloat(gv) : cp, gld = gv ? parseFloat(st.getPropertyValue('--gld')) : ld;
       gl.uniform1f(U.LD, gv ? gld*(1 - ck) : ld); gl.uniform1f(U.CP, gv ? gc*(1 - ck) : cp);
       gl.uniform1f(U.GC, gc); gl.uniform1f(U.GL, gld); gl.uniform1f(U.CK, ck);
-      const tm = /translateY\((-?[\d.]+)px\)/.exec(st.transform); gl.uniform1f(U.UP, (tm ? -parseFloat(tm[1]) : 0)*D);
+      const tm = /translateY\((-?[\d.]+)px\)/.exec(st.transform); gl.uniform1f(U.UP, (tm ? -parseFloat(tm[1]) : 0)*D); gl.uniform1f(U.VO, (parseFloat(st.getPropertyValue('--vo')) || 0)*D);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     cv.addEventListener('webglcontextlost', () => c.classList.remove('gl'));
-    window.curtainDraw = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    /* si el telón se ha movido (transform), se pinta ya, en el mismo fotograma: esperando al siguiente se veía un fotograma
+       del dibujo anterior en la posición nueva (un parpadeo de tono al volver arriba con el telón cerrado) */
+    let lastTf = null;
+    window.curtainDraw = () => { const tf = c.style.transform; if (tf !== lastTf){ lastTf = tf; if (raf){ cancelAnimationFrame(raf); } draw(); return; } if (!raf) raf = requestAnimationFrame(draw); };
     /* la costura bajo el logo desde el primer fotograma: si no, se pintaba en el centro de la pantalla y saltaba unos px
        (y con ella todos los pliegues) cuando el script principal la medía, en un momento distinto en cada carga */
     const lg = document.querySelector('.logo img'), lr = lg && lg.getBoundingClientRect(); if (lr && lr.width) c.style.setProperty('--seam', `${lr.left + lr.width/2}px`);
@@ -1231,7 +1234,9 @@ async function sceneTo(hash, title, sub, fromNav){
       if (t < 1) requestAnimationFrame(f); else res(); };
     requestAnimationFrame(f); });
   ['--gcp', '--gld', '--ck'].forEach(k => st.removeProperty(k)); window.curtainDraw?.();
-  scrollTo(0, 0); st.transform = ''; st.height = tall + 'px';
+  /* el telón cerrado vuelve arriba sin que se note: --vo deja los pliegues donde estaban (si no, saltaban en ese fotograma)
+     y se va a cero mientras se reabre, cuando los pliegues ya se están moviendo */
+  scrollTo(0, 0); st.transform = ''; st.height = tall + 'px'; if (y0 > .5) st.setProperty('--vo', String(y0)); window.curtainDraw?.();
   $('cscene').innerHTML = `${title}<small>${sub}</small>`; c.classList.add('show');
   // la página cambia por debajo del telón cerrado; con atrás/adelante el hash ya ha cambiado y solo falta enrutar
   if (fromNav) route(); else { ownHash = true; location.hash = hash; if (!hash) history.replaceState(null, '', location.pathname + location.search); } // sin «#» suelto
@@ -1239,7 +1244,9 @@ async function sceneTo(hash, title, sub, fromNav){
   $('vipL').textContent = hash === 'vip' ? 'Pública' : 'VIP'; $('vipL').href = hash === 'vip' ? '#' : '#vip';
   $('mesa').style.setProperty('--stage-top', Math.round($('story').getBoundingClientRect().top + scrollY) + 'px');
   c.classList.remove('show'); await wait(250);
-  await curtainTo(c, {cp: 0, co: 0}, {cp: cap, co: 0}, 1200);
+  const vo0 = parseFloat(st.getPropertyValue('--vo')) || 0;
+  await curtainTo(c, {cp: 0, co: 0}, {cp: cap, co: 0}, 1200, {cp: t => { if (vo0) st.setProperty('--vo', (vo0*(1 - easeS(t))).toFixed(2)); return easeS(t); }});
+  st.removeProperty('--vo');
   document.body.classList.remove('scene'); sceneBusy = false; storyP(); syncScene();
 }
 /* si durante una escena se pulsó atrás/adelante, al terminar se hace el cambio que quedó pendiente, también con telón */
