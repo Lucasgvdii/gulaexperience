@@ -621,7 +621,8 @@ let N = 12, eid = null, ev = null, missing = false, eventsLoaded = false, orgSel
 let sp = 0, lt = 0; // portada: progreso de la historia (0..1) y segundos de escena transcurridos
 /* cuánto ha subido el telón con el scroll: al ritmo de la página, salvo que la página sea corta; entonces sube lo justo más rápido
    para que al llegar abajo los paños (que se curvan hacia fuera hasta ~1.9 pantallas) ya no tapen nada */
-const curtUp = y => Math.min(innerHeight*CURT_H, y*Math.max(1, innerHeight*1.9/Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+/* el telón sube a la par con el scroll, pero nunca se va del todo: como mucho sube 1.2 pantallas y siempre queda un trozo de los paños a los lados */
+const curtUp = y => Math.min(y, innerHeight*1.2);
 const REVEAL_S = .85, CURT_H = 2.4, PLAY_S = 1.4, PLAY_END = .88, OPEN_S = 1.2; // duración de la escena, progreso final (se desvela en .84) y lo que tarda en abrirse el telón
 const stageView = () => view === 'landing' || view === 'vip'; // portada y cara VIP comparten mesa y telón
 let view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : location.hash === '#vip' ? 'vip' : 'landing'; document.body.dataset.view = view;
