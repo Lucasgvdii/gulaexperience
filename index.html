@@ -215,7 +215,7 @@ body[data-view="vip"] #fig{background:#121212}
 body[data-view="vip"] #fig canvas{filter:grayscale(1) contrast(1.03) invert(1)}
 body[data-view="vip"] .what .how li,body[data-view="vip"] .evs li{border-color:#2c2c2b}
 @media(max-width:860px){body[data-view="vip"] .what .wrap{background:rgba(18,18,18,.88)}}
-body[data-view="vip"] .loading{background:#121212} /* el velo de carga era claro y se veía blanco al abrirse el telón */
+body[data-view="vip"] .loading{background:#121212;color:transparent;transition-duration:.35s} /* el velo de carga era claro y se veía blanco al abrirse el telón */
 html:has(body[data-view="vip"]){background:#121212;scrollbar-color:rgba(255,255,255,.16) #121212}
 body[data-view="vip"]{background:#121212;color:#ecebe8}
 body[data-view="vip"] .top nav.l{justify-content:flex-end;padding-right:clamp(10px,1.6vw,24px)}
@@ -1251,8 +1251,11 @@ if (view === 'vip'){
   /* entrada directa en la VIP: el telón ya mide lo que medirá después (cambiarlo al final vaciaba el lienzo un fotograma: parpadeo),
      los menús aparecen mientras termina de abrirse, como en la portada, y al acabar storyP deja scroll y telón al día */
   const c = $('curtain'); document.body.classList.add('scene'); c.style.height = innerHeight*CURT_H + 'px';
-  setTimeout(() => document.body.classList.add('revealed'), RM ? 0 : 700);
-  curtainTo(c, {cp: 0, co: 0}, {cp: innerWidth <= 600 ? .9 : .7, co: 0}, 1200).then(() => { document.body.classList.remove('scene'); storyP(); });
+  $('vipL').textContent = 'Pública'; $('vipL').href = '#'; // si no, se veía «VIP» hasta el final de la apertura
+  /* se abre cuando la mesa ya está pintada y el velo de carga se ha ido, no sobre «Poniendo la mesa…» */
+  const go = () => { setTimeout(() => document.body.classList.add('revealed'), RM ? 0 : 700);
+    curtainTo(c, {cp: 0, co: 0}, {cp: innerWidth <= 600 ? .9 : .7, co: 0}, 1200).then(() => { document.body.classList.remove('scene'); storyP(); }); };
+  setTimeout(go, RM ? 0 : 650);
 }
 $('joinL').addEventListener('click', e => { e.preventDefault(); const f = $('joinF'); f.hidden = !f.hidden; if (!f.hidden) $('joinI').focus(); });
 $('joinF').addEventListener('submit', e => { e.preventDefault(); const m = $('joinI').value.match(/#?e-([a-z0-9]{4,16})/i);
