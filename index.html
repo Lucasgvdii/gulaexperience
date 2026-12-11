@@ -1165,7 +1165,7 @@ function curtainTo(c, from, to, ms, win = {}){
       const t = Math.min(1, (now - t0)/ms), kk = ch => { if (typeof win[ch] === 'function') return win[ch](t); const [a, b] = win[ch] || [0, 1]; return easeS(Math.min(1, Math.max(0, (t - a)/(b - a)))); }, k = t;
       const cp = from.cp + (to.cp - from.cp)*kk('cp'), co = from.co + (to.co - from.co)*kk('co'), up = (from.up || 0) + ((to.up || 0) - (from.up || 0))*kk('up');
       c.style.setProperty('--cp', cp.toFixed(4)); c.style.setProperty('--co', co.toFixed(4)); if ('up' in from || 'up' in to) c.style.transform = up > .5 ? `translateY(${-up}px)` : '';
-      c.style.setProperty('--lead', (cp < .5 ? Math.sin(Math.PI*cp) : 1 - (cp - .5)*1.2).toFixed(4)); window.curtainDraw?.();
+      c.style.setProperty('--lead', (win.lead ? win.lead(cp) : cp < .5 ? Math.sin(Math.PI*cp) : 1 - (cp - .5)*1.2).toFixed(4)); window.curtainDraw?.();
       if (k < 1) requestAnimationFrame(f); else res();
     };
     requestAnimationFrame(f);
@@ -1182,7 +1182,10 @@ async function sceneTo(hash, title, sub){
   /* el telón mide CURT_H pantallas: si has bajado más, se alarga lo justo (sin moverlo) para que al cerrarse cubra la pantalla */
   if (y0 + innerHeight > tall) st.height = Math.ceil(y0 + innerHeight) + 'px';
   st.transform = y0 > .5 ? `translateY(${-y0}px)` : '';
-  await curtainTo(c, {cp: cp0, co: 0}, {cp: 0, co: 0}, OPEN_S*1000, {cp: smooth});
+  /* la curva del borde (--lead) en la apertura sube y luego baja; cerrando, eso hacía que en la parte baja los paños primero se
+     retiraran y luego entraran. Al cerrar solo va a menos, en proporción a lo que queda abierto, y el paño avanza siempre hacia dentro */
+  const ld0 = cp0 < .5 ? Math.sin(Math.PI*cp0) : 1 - (cp0 - .5)*1.2;
+  await curtainTo(c, {cp: cp0, co: 0}, {cp: 0, co: 0}, OPEN_S*1000, {cp: smooth, lead: cp => ld0*cp/cp0});
   scrollTo(0, 0); st.transform = ''; st.height = tall + 'px';
   $('cscene').innerHTML = `${title}<small>${sub}</small>`; c.classList.add('show');
   location.hash = hash; // la página cambia por debajo del telón cerrado
