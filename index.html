@@ -228,7 +228,7 @@ body[data-view="vip"] #orgLink{display:none}
 body[data-view="vip"] .toast{background:#ecebe8;color:#121212}
 /* móvil: la cabecera fija ocupa tres filas; al bajar, una franja del color de la página detrás de ella para que el texto que pasa
    por debajo no se mezcle con el logo y los menús */
-@media(max-width:860px){body:is([data-view="landing"],[data-view="vip"])::before{content:"";position:fixed;left:0;right:0;top:0;height:150px;z-index:13;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(var(--hb,#f6f6f4) 62%,transparent)}
+@media(max-width:860px){body:is([data-view="landing"],[data-view="vip"])::before{content:"";position:fixed;left:0;right:0;top:0;height:180px;z-index:13;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(var(--hb,#f6f6f4) 74%,transparent)}
   body[data-view="vip"]{--hb:#121212}
   body:is([data-view="landing"],[data-view="vip"]).scrolled::before{opacity:1}}
 .vdef,.vdet{grid-area:1/1;align-self:center;transition:opacity .35s,transform .35s}
@@ -409,7 +409,7 @@ void main(){
   vec4 l = drape(f.x, S + D, v, 1.3, sl), r = drape(R.x - f.x, R.x - S, v, 4.1, sr);
   vec4 o = vec4(0., 0., 0., max(sl, sr));
   o = r + o*(1. - r.a);
-  gl_FragColor = l + o*(1. - l.a);
+  gl_FragColor = (l + o*(1. - l.a))*clamp((R.y - f.y)/(60.*D), 0., 1.); // el borde de abajo del telón se desvanece, sin corte
 }`));
     gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
@@ -1205,7 +1205,7 @@ async function sceneTo(hash, title, sub, fromNav){
   const y0 = stageView() && lt >= PLAY_S ? curtUp(scrollY) : 0, cp0 = parseFloat(st.getPropertyValue('--cp')) || cap, tall = innerHeight*CURT_H;
   document.body.classList.add('scene'); c.classList.remove('gone', 'off');
   /* el telón mide CURT_H pantallas: si has bajado más, se alarga lo justo (sin moverlo) para que al cerrarse cubra la pantalla */
-  if (y0 + innerHeight > tall) st.height = Math.ceil(y0 + innerHeight) + 'px';
+  if (y0 + innerHeight + 80 > tall) st.height = Math.ceil(y0 + innerHeight + 80) + 'px'; // +80: el desvanecido del borde inferior, fuera de la vista
   st.transform = y0 > .5 ? `translateY(${-y0}px)` : '';
   /* cerrar invirtiendo la apertura hacía que, en la parte baja del telón (la que ves si has bajado), los paños casi no se movieran
      al principio y luego entraran de golpe. Al cerrar, el borde pasa de su forma de abierto a cerrado al mismo ritmo en toda la
