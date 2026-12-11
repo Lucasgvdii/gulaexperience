@@ -1183,9 +1183,9 @@ async function sceneTo(hash, title, sub){
   if (y0 + innerHeight > tall) st.height = Math.ceil(y0 + innerHeight) + 'px';
   st.transform = y0 > .5 ? `translateY(${-y0}px)` : '';
   /* la curva del borde (--lead) en la apertura sube y luego baja; cerrando, eso hacía que en la parte baja los paños primero se
-     retiraran y luego entraran. Al cerrar solo va a menos, en proporción a lo que queda abierto, y el paño avanza siempre hacia dentro */
-  const ld0 = cp0 < .5 ? Math.sin(Math.PI*cp0) : 1 - (cp0 - .5)*1.2;
-  await curtainTo(c, {cp: cp0, co: 0}, {cp: 0, co: 0}, OPEN_S*1000, {cp: smooth, lead: cp => ld0*cp/cp0});
+     retiraran y luego entraran. Se usa la misma curva que al abrir pero sin pasar de la que tenía abierto: el paño solo avanza */
+  const lead = p => p < .5 ? Math.sin(Math.PI*p) : 1 - (p - .5)*1.2, ld0 = lead(cp0);
+  await curtainTo(c, {cp: cp0, co: 0}, {cp: 0, co: 0}, OPEN_S*1000, {cp: smooth, lead: p => Math.min(ld0, lead(p))});
   scrollTo(0, 0); st.transform = ''; st.height = tall + 'px';
   $('cscene').innerHTML = `${title}<small>${sub}</small>`; c.classList.add('show');
   location.hash = hash; // la página cambia por debajo del telón cerrado
