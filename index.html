@@ -215,6 +215,7 @@ body[data-view="vip"] #fig{background:#121212}
 body[data-view="vip"] #fig canvas{filter:grayscale(1) contrast(1.03) invert(1)}
 body[data-view="vip"] .what .how li,body[data-view="vip"] .evs li{border-color:#2c2c2b}
 @media(max-width:860px){body[data-view="vip"] .what .wrap{background:rgba(18,18,18,.88)}}
+body[data-view="vip"] .loading{background:#121212} /* el velo de carga era claro y se veía blanco al abrirse el telón */
 html:has(body[data-view="vip"]){background:#121212;scrollbar-color:rgba(255,255,255,.16) #121212}
 body[data-view="vip"]{background:#121212;color:#ecebe8}
 body[data-view="vip"] .top nav.l{justify-content:flex-end;padding-right:clamp(10px,1.6vw,24px)}
@@ -335,7 +336,9 @@ body:is([data-view="landing"],[data-view="vip"]) .stage{max-width:none}
 </style>
 
 <div class="topspace" aria-hidden="true"></div>
-<script>document.body.dataset.view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : location.hash === '#vip' ? 'vip' : 'landing';</script>
+<script>document.body.dataset.view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : location.hash === '#vip' ? 'vip' : 'landing';
+/* entrando directo en la VIP el telón se abre solo: desde el primer pintado, nada de la portada (titular y «Haz clic para abrir») */
+if (location.hash === '#vip') document.body.classList.add('scene');</script>
 <div class="top front" data-v="landing vip"><span></span><a class="logo" href="#" aria-label="Gula, inicio"><span aria-hidden="true">GU</span><img src="logo.png" alt="" width="94" height="64"><span aria-hidden="true">LA</span></a><span></span></div>
 <div class="top">
   <nav class="l" aria-label="Secciones">
@@ -1244,7 +1247,13 @@ $('wlF').addEventListener('submit', async e => {
 $('vipL').addEventListener('click', e => { e.preventDefault(); if (view === 'landing') sceneTo('vip', 'Gula VIP', 'Solo con invitación'); else if (view === 'vip') sceneTo('', 'Gula', 'Mesa abierta'); });
 document.querySelector('.logo').addEventListener('click', e => { if (view === 'vip'){ e.preventDefault(); sceneTo('', 'Gula', 'Mesa abierta'); } });
 /* entrar directamente por #vip: el telón se abre solo sobre la cara VIP */
-if (view === 'vip'){ document.body.classList.add('scene'); curtainTo($('curtain'), {cp: 0, co: 0}, {cp: innerWidth <= 600 ? .9 : .7, co: 0}, 1200).then(() => { document.body.classList.remove('scene'); storyP(); }); } // storyP: menús, scroll y telón al día al terminar (sin él, al recargar en #vip se quedaba a medias)
+if (view === 'vip'){
+  /* entrada directa en la VIP: el telón ya mide lo que medirá después (cambiarlo al final vaciaba el lienzo un fotograma: parpadeo),
+     los menús aparecen mientras termina de abrirse, como en la portada, y al acabar storyP deja scroll y telón al día */
+  const c = $('curtain'); document.body.classList.add('scene'); c.style.height = innerHeight*CURT_H + 'px';
+  setTimeout(() => document.body.classList.add('revealed'), RM ? 0 : 700);
+  curtainTo(c, {cp: 0, co: 0}, {cp: innerWidth <= 600 ? .9 : .7, co: 0}, 1200).then(() => { document.body.classList.remove('scene'); storyP(); });
+}
 $('joinL').addEventListener('click', e => { e.preventDefault(); const f = $('joinF'); f.hidden = !f.hidden; if (!f.hidden) $('joinI').focus(); });
 $('joinF').addEventListener('submit', e => { e.preventDefault(); const m = $('joinI').value.match(/#?e-([a-z0-9]{4,16})/i);
   if (!m){ toast('Ese enlace no parece una invitación'); return; } $('joinF').hidden = true; $('joinI').value = ''; location.hash = 'e-' + m[1].toLowerCase(); });
