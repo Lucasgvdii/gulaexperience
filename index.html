@@ -6,6 +6,8 @@
 <meta name="description" content="Gula: cenas en las que sabes la ciudad y la fecha, pero no el restaurante hasta el mismo día. Y Gula VIP, cinco noches al mes solo con invitación.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, hushed: a masked dinner whose address is only revealed on the day
@@ -150,7 +152,7 @@ body[data-view="event"] .stage{max-width:none}
 .side:has(.panel:not([hidden])) .facts{display:none}
 }
 .story{position:relative}
-.curtain{display:none;position:fixed;inset:0 0 auto;height:100vh;z-index:15;pointer-events:none;--cp:0;--co:0;--lead:0;--seam:50%}
+.curtain{display:none;position:fixed;inset:0 0 auto;height:240vh;z-index:15;pointer-events:none;--cp:0;--co:0;--lead:0;--seam:50%}
 body:is([data-view="landing"],[data-view="vip"]) .curtain,body[data-view="vip"] .curtain{display:block}
 .curtain.gone,.curtain.off{visibility:hidden}
 .curtain:not(.shut) .drape{pointer-events:none}
@@ -571,11 +573,13 @@ void main(){
 <form class="join" id="joinF" data-v="landing" hidden><input id="joinI" placeholder="Pega aquí el enlace de tu invitación" aria-label="Enlace de tu invitación" autocomplete="off"><button class="btn" type="submit">Abrir</button></form>
 <div class="toast" id="toast" hidden role="status"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
 <script>
-{
+/* three.js va con defer y todo esto arranca después de pintar un fotograma: así el telón cerrado sale enseguida
+   y no hay pantalla en blanco mientras se descarga three.js y se monta la mesa */
+addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => setTimeout(() => {
 const ART_URL = 'https://claude.ai/artifact/CYLZRCTi8DG2twxond8cMk';
 const TH = 0.75, CH = 0.40, MAXS = 16;
 const $ = id => document.getElementById(id);
@@ -1304,7 +1308,7 @@ addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', ' ', 'End'].inc
 if (matchMedia('(pointer: coarse)').matches) $('cue').textContent = 'Toca para abrir';
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('scroll', storyP, {passive: true}); addEventListener('resize', () => { storyP(); seam(); }); storyP(); seam();
-document.querySelector('.logo img').addEventListener('load', seam); document.fonts?.ready.then(seam);
+document.querySelector('.logo img').addEventListener('load', seam); if (document.querySelector('.logo img').complete) seam(); document.fonts?.ready.then(seam);
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('panel').hidden) closePanel(); });
 let swap;
@@ -1548,5 +1552,5 @@ try {
   }
   paint();
 })();
-}
+})));
 </script>
