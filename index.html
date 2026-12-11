@@ -353,7 +353,10 @@ body:is([data-view="landing"],[data-view="vip"]) .stage{max-width:none}
 <div class="topspace" aria-hidden="true"></div>
 <script>document.body.dataset.view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : location.hash === '#vip' ? 'vip' : 'landing';
 /* entrando directo en la VIP el telón se abre solo: desde el primer pintado, nada de la portada (titular y «Haz clic para abrir») */
-if (location.hash === '#vip') document.body.classList.add('scene');</script>
+if (location.hash === '#vip') document.body.classList.add('scene');
+/* al refrescar, nada de recuperar el scroll de antes: el telón se coloca según el scroll y salía cada vez en un sitio.
+   Tiene que ir aquí arriba; en el script principal (que va después de pintar) llegaba tarde */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
 <div class="top front" data-v="landing vip"><span></span><a class="logo" href="#" aria-label="Gula, inicio"><span aria-hidden="true">GU</span><img src="logo.png" alt="" width="94" height="64"><span aria-hidden="true">LA</span></a><span></span></div>
 <div class="top">
   <nav class="l" aria-label="Secciones">
@@ -441,6 +444,9 @@ void main(){
     };
     cv.addEventListener('webglcontextlost', () => c.classList.remove('gl'));
     window.curtainDraw = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    /* la costura bajo el logo desde el primer fotograma: si no, se pintaba en el centro de la pantalla y saltaba unos px
+       (y con ella todos los pliegues) cuando el script principal la medía, en un momento distinto en cada carga */
+    const lg = document.querySelector('.logo img'), lr = lg && lg.getBoundingClientRect(); if (lr && lr.width) c.style.setProperty('--seam', `${lr.left + lr.width/2}px`);
     c.classList.add('gl'); draw();
   })();
   </script>
@@ -1306,7 +1312,7 @@ let ty = null; addEventListener('touchstart', e => { ty = e.touches[0].clientY; 
 addEventListener('touchmove', e => { if (ty !== null && ty - e.touches[0].clientY > 20){ ty = null; playStory(); } }, {passive: true});
 addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key) && !e.target.closest('input,textarea,select,button')) playStory(); });
 if (matchMedia('(pointer: coarse)').matches) $('cue').textContent = 'Toca para abrir';
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (view === 'landing' || view === 'vip') scrollTo(0, 0); // por si el navegador ya había recuperado el scroll
 addEventListener('scroll', storyP, {passive: true}); addEventListener('resize', () => { storyP(); seam(); }); storyP(); seam();
 document.querySelector('.logo img').addEventListener('load', seam); if (document.querySelector('.logo img').complete) seam(); document.fonts?.ready.then(seam);
 
