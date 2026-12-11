@@ -226,6 +226,11 @@ body[data-view="vip"] #orgLink{display:none}
 @media(max-width:860px){.vinfo{position:static;width:auto}.vipq .evs{grid-column:auto;grid-row:auto;margin-top:22px}} /* .vipq .evs pedía la columna 3 y en móvil creaba tres columnas (texto a 0px) */
 .what.vipq{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 body[data-view="vip"] .toast{background:#ecebe8;color:#121212}
+/* móvil: la cabecera fija ocupa tres filas; al bajar, una franja del color de la página detrás de ella para que el texto que pasa
+   por debajo no se mezcle con el logo y los menús */
+@media(max-width:860px){body:is([data-view="landing"],[data-view="vip"])::before{content:"";position:fixed;left:0;right:0;top:0;height:150px;z-index:13;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(var(--hb,#f6f6f4) 62%,transparent)}
+  body[data-view="vip"]{--hb:#121212}
+  body:is([data-view="landing"],[data-view="vip"]).scrolled::before{opacity:1}}
 .vdef,.vdet{grid-area:1/1;align-self:center;transition:opacity .35s,transform .35s}
 .vdet{opacity:0;transform:translateY(8px);pointer-events:none}
 .vinfo.on .vdef{opacity:0;transform:translateY(-8px);pointer-events:none}
