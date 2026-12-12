@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gula</title>
-<meta name="description" content="Gula: cenas en las que sabes la ciudad y la fecha, pero no el restaurante hasta el mismo día. Y Gula VIP, cinco noches al mes solo con invitación.">
+<meta name="description" content="Gula VIP: cinco noches al mes para una lista cerrada. Restaurantes que no salen en las guías y noches con tema; el sitio se desvela el mismo día.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,31 +239,35 @@ body[data-view="vip"] .toast{background:#ecebe8;color:#121212}
 .vinfo.on .vdet{opacity:1;transform:none}
 .vinfo h2{margin:0 0 18px}
 .vdn{margin:14px 0 0;font:500 11px/1.4 "Inter Tight",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8d8d8a}
-.wl{display:inline-block;margin-top:22px;font:italic 400 22px/1 "Instrument Serif",serif;color:#ecebe8;text-decoration:none;padding:6px 0;background:linear-gradient(#fff,#fff) no-repeat 0 100%/100% 1px;transition:background-size .35s ease-out}
+.wl{display:inline-block;margin-top:22px;font:italic 400 22px/1 "Instrument Serif",serif;color:var(--ink);text-decoration:none;padding:6px 0;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 100%/100% 1px;transition:background-size .35s ease-out}
 .wl:hover,.wl:focus-visible{background-size:0 1px;background-position:100% 100%;outline:none}
 .wlf{display:grid;gap:14px;margin-top:22px}.wlf[hidden],.wlm[hidden]{display:none}
 .wlf label{display:grid;gap:4px}
-.wlf label span{font:500 11px/1.4 "Inter Tight",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8d8d8a}
-.wlf input{font:16px/1.4 "Inter Tight",sans-serif;color:#ecebe8;background:none;border:0;border-bottom:1px solid #4a4a48;border-radius:0;padding:8px 0;transition:border-color .25s}
-.wlf input:focus{outline:none;border-bottom-color:#ecebe8}
-.wlf input[aria-invalid="true"]{border-bottom-color:#e0806f}
+.wlf label span{font:500 11px/1.4 "Inter Tight",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.wlf input{font:16px/1.4 "Inter Tight",sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid #bdbdb9;border-radius:0;padding:8px 0;transition:border-color .25s}
+.wlf input:focus{outline:none;border-bottom-color:var(--ink)}
+.wlf input[aria-invalid="true"]{border-bottom-color:#b3412f}
+.wlfor{margin:0;font:italic 400 19px/1.3 "Instrument Serif",serif;color:var(--mute)}.wlfor b{font-weight:400;color:var(--ink)}
 .wlf button.wl{justify-self:start;margin-top:4px;border:0;cursor:pointer;min-height:44px}
 .wlf button.wl:disabled{opacity:.5;cursor:default}
-.wlm{margin:22px 0 0;color:#b9b9b6}.wlm a{color:#ecebe8}
+.wlm{margin:22px 0 0;color:var(--mute)}.wlm a{color:var(--ink)}
 .vipq .evs li{cursor:default;transition:opacity .3s}
 .vipq .evs:has(li:hover) li:not(:hover){opacity:.45}
-.vipq .lead{color:#b9b9b6}.vipq .lead span{color:#ecebe8}
+.vipq .lead{color:var(--mute)}.vipq .lead span{color:var(--ink)}
 .vipq .evs li{grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;padding:12px 0}
 .vipq .evs h3{font-size:23px}.vipq .evs b{font-size:26px}.vipq .evs p{font-size:12.5px}.vipq .evs a{font-size:16px}
-.vk{display:block;margin:0 0 14px;font:500 11px/1 "Inter Tight",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#8d8d8a}
+.vk{display:block;margin:0 0 14px;font:500 11px/1 "Inter Tight",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
 .evs{list-style:none;margin:0;padding:0}
-.evs li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;align-items:center;gap:18px;border-top:1px solid #2c2c2b;padding:18px 0}
-.evs li:last-child{border-bottom:1px solid #2c2c2b}
-.evs b{font:400 34px/1 "Instrument Serif",serif;color:#8d8d8a}
+.evs li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;align-items:center;gap:18px;border-top:1px solid var(--edge);padding:18px 0}
+.evs li:last-child{border-bottom:1px solid var(--edge)}
+.evs b{font:400 34px/1 "Instrument Serif",serif;color:var(--mute)}
 .evs h3{margin:0;font:400 28px/1.1 "Instrument Serif",serif}
-.evs p{margin:4px 0 0;font-size:14px;color:#8d8d8a}
-.evs a{font:italic 400 19px/1 "Instrument Serif",serif;color:#ecebe8;text-decoration:none;padding:6px 0;background:linear-gradient(#fff,#fff) no-repeat 0 100%/0 1px;transition:background-size .35s ease-out}
+.evs p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.evs a{font:italic 400 19px/1 "Instrument Serif",serif;color:var(--ink);text-decoration:none;padding:6px 0;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 100%/0 1px;transition:background-size .35s ease-out}
 .evs a:hover,.evs a:focus-visible{background-size:100% 1px;outline:none}
+/* index4: las noches que ya pasaron se apagan y la próxima lleva una marca */
+.evs li.past{opacity:.38}.evs li.past a{pointer-events:none;font-style:normal;font:500 10.5px/1 "Inter Tight",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);background:none}
+.evs li.next b{color:var(--ink)}.evs li.next h3::after{content:"Próxima";display:inline-block;vertical-align:middle;margin:-3px 0 0 10px;padding:4px 7px 3px;border:1px solid var(--ink);border-radius:999px;font:500 9.5px/1 "Inter Tight",sans-serif;letter-spacing:.2em;text-transform:uppercase}
 /* cambio de escena: el telón se cierra, aparece el nombre de la cara a la que vas y se vuelve a abrir */
 .cscene{position:absolute;left:0;right:0;top:50vh;transform:translateY(-50%);text-align:center;color:#ecebe8;font:400 clamp(44px,6vw,84px)/1 "Instrument Serif",serif;letter-spacing:.04em;opacity:0;transition:opacity .45s;pointer-events:none}
 .cscene small{display:block;margin-top:14px;font:500 11px/1 "Inter Tight",sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#8d8d8a}
@@ -351,9 +355,9 @@ body:is([data-view="landing"],[data-view="vip"]) .stage{max-width:none}
 </style>
 
 <div class="topspace" aria-hidden="true"></div>
-<script>document.body.dataset.view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : location.hash === '#vip' ? 'vip' : 'landing';
-/* entrando directo en la VIP el telón se abre solo: desde el primer pintado, nada de la portada (titular y «Haz clic para abrir») */
-if (location.hash === '#vip') document.body.classList.add('scene');
+<script>/* index4: solo hay cara VIP, y es la portada (en claro). Los enlaces viejos a #vip caen en ella */
+if (location.hash === '#vip') history.replaceState(null, '', location.pathname + location.search);
+document.body.dataset.view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : 'landing';
 /* al refrescar, nada de recuperar el scroll de antes: el telón se coloca según el scroll y salía cada vez en un sitio.
    Tiene que ir aquí arriba; en el script principal (que va después de pintar) llegaba tarde */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
@@ -362,12 +366,10 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</scrip
   <nav class="l" aria-label="Secciones">
     <a data-v="event" data-go="cena" href="#cena">La cena</a><a data-v="event" data-go="mesa" href="#mesa">La mesa</a><a data-v="event" data-go="invitados" href="#invitados">Invitados</a>
     <a data-v="org" href="#">Inicio</a>
-    <a data-v="landing" class="near" id="orgL" href="#org">Organizar una gula</a>
-    <a data-v="vip" class="near" href="#vip">Este mes</a>
+    <a data-v="landing" class="near" id="mesL" href="#vipsec">Este mes</a>
   </nav>
   <a class="logo" href="#" aria-label="Gula, inicio"><span aria-hidden="true">GU</span><img src="logo.png" alt="" width="94" height="64"><span aria-hidden="true">LA</span></a>
-  <a class="vip" id="vipL" data-v="landing vip" href="#vip">VIP</a>
-  <nav class="r" aria-label="Más"><a data-v="vip" class="near" href="#vip">Mi invitación</a><a data-v="landing" class="near" id="joinL" href="#">Me han invitado</a><a data-v="event" data-go="invitacion" href="#invitacion">Invitación</a><a class="quiet" id="orgLink" href="#org">Organizar</a></nav>
+  <nav class="r" aria-label="Más"><a data-v="landing" class="near" id="wlL" href="#vipsec">Lista de espera</a><a data-v="event" data-go="invitacion" href="#invitacion">Invitación</a><a class="quiet" id="orgLink" href="#org">Organizar</a></nav>
 </div>
 
 <div class="curtain" id="curtain" data-v="landing vip" aria-hidden="false">
@@ -515,23 +517,13 @@ void main(){
 
 
 
-<section class="band what" id="que" data-v="landing"><div class="wrap">
-  <h2>¿Qué es Gula?</h2>
-  <p class="lead">Una cena en la que sabes con quién compartes ciudad y fecha, pero no dónde vas a cenar. <span>La dirección llega el mismo día.</span></p>
-  <ol class="how">
-    <li><h3>Alguien convoca</h3><p>Elige la ciudad, las fechas posibles y cuánta gente cabe, y comparte el enlace.</p></li>
-    <li><h3>Te apuntas</h3><p>Dejas tu nombre y lo que quieras contar: qué días te van, qué comes, qué te apetece. Solo lo ve quien organiza.</p></li>
-    <li><h3>Te sientan</h3><p>Quien organiza reparte a la gente en mesas pensadas para que la conversación funcione.</p></li>
-    <li><h3>Se desvela el sitio</h3><p>Hasta el día de la cena solo sabes la ciudad. Ese día, la dirección.</p></li>
-  </ol>
-</div></section>
-
-<section class="what vipq" id="vipsec" data-v="vip"><div class="wrap">
+<section class="what vipq" id="vipsec" data-v="landing"><div class="wrap">
   <div class="vinfo" id="vinfo">
     <div class="vdef"><h2><small class="vk">Gula VIP · diciembre</small>Cinco noches al mes</h2>
       <p class="lead">Para una lista cerrada. Restaurantes que no salen en las guías y noches con tema. <span>Solo con invitación.</span></p>
-      <a class="wl" id="wlBtn" href="#vip">Únete a la lista de espera</a>
+      <a class="wl" id="wlBtn" href="#vipsec">Únete a la lista de espera</a>
       <form class="wlf" id="wlF" hidden novalidate>
+        <p class="wlfor" id="wlFor" hidden></p>
         <label><span>Nombre</span><input id="wlN" name="n" autocomplete="name" maxlength="80"></label>
         <label><span>Email</span><input id="wlE" name="e" type="email" autocomplete="email" inputmode="email" required maxlength="120"></label>
         <button class="wl" type="submit">Apuntarme</button>
@@ -540,11 +532,11 @@ void main(){
     <div class="vdet" aria-live="polite"><small class="vk" id="vdD"></small><h2 id="vdT"></h2><p class="lead" id="vdX"></p><p class="vdn" id="vdN"></p></div>
   </div>
   <ol class="evs">
-    <li data-d="Sábado 5 · 21:00" data-x="Una cocina de autor abre solo para Gula. Menú largo en la barra, frente al chef. El restaurante se desvela ese mismo día." data-n="8 plazas"><b>05</b><div><h3>Mesa del chef</h3><p>Restaurante por desvelar · 8 plazas</p></div><a href="#vip">Reservar</a></li>
-    <li data-d="Viernes 11 · 20:30" data-x="Founders e inversores en la misma mesa. Con cada plato se cambia de silla y cada founder tiene tres minutos." data-n="16 plazas · 8 founders, 8 inversores"><b>11</b><div><h3>Speed pitching</h3><p>Founders e inversores · 16 plazas</p></div><a href="#vip">Reservar</a></li>
-    <li data-d="Lunes 14 · 21:30" data-x="Todos llegan con máscara y nadie sabe quién es quién. Se descubren las caras con el postre." data-n="24 plazas"><b>14</b><div><h3>Cena de máscaras</h3><p>Nadie se la quita hasta el postre · 24</p></div><a href="#vip">Reservar</a></li>
-    <li data-d="Sábado 19 · 21:00" data-x="Doce personas, seis platos y seis conversaciones. Con cada plato cambias de silla." data-n="12 plazas"><b>19</b><div><h3>Speed dating</h3><p>Cambio de silla en cada plato · 12</p></div><a href="#vip">Reservar</a></li>
-    <li data-d="Domingo 27 · 20:00" data-x="Una bodega privada abre de noche: cata con el enólogo y cena entre barricas." data-n="10 plazas"><b>27</b><div><h3>Bodega cerrada</h3><p>Cata y cena privada · 10 plazas</p></div><a href="#vip">Reservar</a></li>
+    <li data-d="Sábado 5 · 21:00" data-x="Una cocina de autor abre solo para Gula. Menú largo en la barra, frente al chef. El restaurante se desvela ese mismo día." data-n="8 plazas"><b>05</b><div><h3>Mesa del chef</h3><p>Restaurante por desvelar · 8 plazas</p></div><a href="#vipsec">Reservar</a></li>
+    <li data-d="Viernes 11 · 20:30" data-x="Founders e inversores en la misma mesa. Con cada plato se cambia de silla y cada founder tiene tres minutos." data-n="16 plazas · 8 founders, 8 inversores"><b>11</b><div><h3>Speed pitching</h3><p>Founders e inversores · 16 plazas</p></div><a href="#vipsec">Reservar</a></li>
+    <li data-d="Lunes 14 · 21:30" data-x="Todos llegan con máscara y nadie sabe quién es quién. Se descubren las caras con el postre." data-n="24 plazas"><b>14</b><div><h3>Cena de máscaras</h3><p>Nadie se la quita hasta el postre · 24</p></div><a href="#vipsec">Reservar</a></li>
+    <li data-d="Sábado 19 · 21:00" data-x="Doce personas, seis platos y seis conversaciones. Con cada plato cambias de silla." data-n="12 plazas"><b>19</b><div><h3>Speed dating</h3><p>Cambio de silla en cada plato · 12</p></div><a href="#vipsec">Reservar</a></li>
+    <li data-d="Domingo 27 · 20:00" data-x="Una bodega privada abre de noche: cata con el enólogo y cena entre barricas." data-n="10 plazas"><b>27</b><div><h3>Bodega cerrada</h3><p>Cata y cena privada · 10 plazas</p></div><a href="#vipsec">Reservar</a></li>
   </ol>
 </div></section>
 
@@ -629,7 +621,7 @@ let sp = 0, lt = 0; // portada: progreso de la historia (0..1) y segundos de esc
 const curtUp = y => Math.min(y, innerHeight*1.2);
 const REVEAL_S = .85, CURT_H = 2.4, PLAY_S = 1.4, PLAY_END = .88, OPEN_S = 1.2; // duración de la escena, progreso final (se desvela en .84) y lo que tarda en abrirse el telón
 const stageView = () => view === 'landing' || view === 'vip'; // portada y cara VIP comparten mesa y telón
-let view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : location.hash === '#vip' ? 'vip' : 'landing'; document.body.dataset.view = view;
+let view = /^#e-/.test(location.hash) ? 'event' : location.hash === '#org' ? 'org' : 'landing'; document.body.dataset.view = view;
 let events = new Map(), seatsAll = new Map(), contactsAll = new Map(), secrets = new Map(), myContact = {};
 let regs = [], myReg = null, myTable = null, mySeat = null, assigned = new Map(), prev = new Map();
 let store = null, me = null, sel = null, hover = null, ready = false, overview = false;
@@ -862,7 +854,7 @@ function loop(now){
   /* index2: la mesa se queda fija en el centro; al bajar, la cámara pasa a cenital con el scroll (suavizado, para que la rueda no dé saltos) */
   G.s1 = (G.s1 || 0) + ((land && lt >= PLAY_S ? smooth(clamp01(scrollY/(innerHeight*.9))) : 0) - (G.s1 || 0))*(RM ? 1 : 1 - Math.exp(-dt*6));
   const s1 = land ? G.s1 : 0;
-  if (land){ const vipv = view === 'vip';
+  if (land){ const vipv = true; // index4: la portada es la cara VIP
     /* VIP: al bajar del todo (cenital) la mesa deja de girar; con un evento bajo el ratón gira hasta que la silla más cercana apunta hacia él.
        En cenital una silla de ángulo a se ve en pantalla con ángulo -(a + az), así que para apuntar a θ: az = -θ - a */
     G.spin = (G.spin || 0) + dt*.16*(vipv ? 1 - s1 : 1);
@@ -920,7 +912,7 @@ function pickDefault(){
 }
 function route(){
   const m = location.hash.match(/^#e-([a-z0-9]{4,16})$/);
-  view = m ? 'event' : location.hash === '#org' ? 'org' : location.hash === '#vip' ? 'vip' : 'landing';
+  view = m ? 'event' : location.hash === '#org' ? 'org' : 'landing';
   document.body.dataset.view = view;
   missing = false;
   if (view === 'event'){ eid = m[1]; if (eventsLoaded && !events.has(eid)) missing = true; }
@@ -1000,7 +992,7 @@ function el(tag, cls, text){ const x = document.createElement(tag); if (cls) x.c
 async function act(b, fn){ b.disabled = true; try { await fn(); } catch(e){ toast('No se pudo guardar'); } b.disabled = false; }
 let rFilter = '';
 function paintOrg(){
-  const own = !!(store && store.isOwner); $('orgNo').hidden = own; $('orgBody').hidden = !own; $('orgLink').hidden = store && !own; $('orgL').hidden = $('orgLink').hidden;
+  const own = !!(store && store.isOwner); $('orgNo').hidden = own; $('orgBody').hidden = !own; $('orgLink').hidden = store && !own;
   if (!own) return;
   const list = $('evList'); list.textContent = '';
   const evs = [...events.values()].sort((a, b) => lastDate(a) < lastDate(b) ? 1 : -1);
@@ -1175,8 +1167,6 @@ document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', 
 function storyP(){
   if (document.body.classList.contains('scene')) return;
   if (!stageView()){ sp = 0; document.body.classList.remove('revealed'); return; }
-  if (view === 'vip' && lt < PLAY_S) lt = PLAY_S; // a la cara VIP se llega con la escena ya hecha
-  $('vipL').textContent = view === 'vip' ? 'Pública' : 'VIP'; $('vipL').href = view === 'vip' ? '#' : '#vip';
   sp = PLAY_END*clamp01(lt/PLAY_S);
   const cp = (innerWidth <= 600 ? .9 : .7)*smooth(clamp01(lt/OPEN_S)), co = 0, c = $('curtain');
   /* al bajar, el telón se queda abierto como está y sube con la página. Mide CURT_H pantallas: por debajo del pliegue
@@ -1241,7 +1231,6 @@ async function sceneTo(hash, title, sub, fromNav){
   // la página cambia por debajo del telón cerrado; con atrás/adelante el hash ya ha cambiado y solo falta enrutar
   if (fromNav) route(); else { ownHash = true; location.hash = hash; if (!hash) history.replaceState(null, '', location.pathname + location.search); } // sin «#» suelto
   await wait(1100); ownHash = false; // por si el hash no llegó a cambiar
-  $('vipL').textContent = hash === 'vip' ? 'Pública' : 'VIP'; $('vipL').href = hash === 'vip' ? '#' : '#vip';
   $('mesa').style.setProperty('--stage-top', Math.round($('story').getBoundingClientRect().top + scrollY) + 'px');
   c.classList.remove('show'); await wait(250);
   const vo0 = parseFloat(st.getPropertyValue('--vo')) || 0;
@@ -1251,14 +1240,13 @@ async function sceneTo(hash, title, sub, fromNav){
 }
 /* si durante una escena se pulsó atrás/adelante, al terminar se hace el cambio que quedó pendiente, también con telón */
 function syncScene(){
-  const want = location.hash === '#vip' ? 'vip' : location.hash.length <= 1 ? 'landing' : null;
-  if (want && want !== view && stageView()) want === 'vip' ? sceneTo('vip', 'Gula VIP', 'Solo con invitación', true) : sceneTo('', 'Gula', 'Mesa abierta', true);
+  /* index4: una sola cara; ya no hay cambio de escena pendiente */
 }
 /* VIP: pasar por un evento lo cuenta a la izquierda y la mesa apunta una silla hacia él */
 document.querySelectorAll('#vipsec .evs li').forEach(li => {
   li.addEventListener('pointerenter', () => {
     $('vdD').textContent = li.dataset.d; $('vdT').textContent = li.querySelector('h3').textContent; $('vdX').textContent = li.dataset.x; $('vdN').textContent = li.dataset.n;
-    $('vinfo').classList.add('on');
+    if (!wlOpen()) $('vinfo').classList.add('on'); // con la lista de espera abierta, el texto de la izquierda no se cambia
     const r = li.getBoundingClientRect(); if (G) G.aim = Math.atan2(-(r.top + r.height/2 - innerHeight/2), r.left - innerWidth/2);
   });
 });
@@ -1285,20 +1273,41 @@ $('wlF').addEventListener('submit', async e => {
   }
   btn.disabled = false; $('wlF').hidden = true; msg.hidden = false;
 });
-$('vipL').addEventListener('click', e => { e.preventDefault(); if (view === 'landing') sceneTo('vip', 'Gula VIP', 'Solo con invitación'); else if (view === 'vip') sceneTo('', 'Gula', 'Mesa abierta'); });
-document.querySelector('.logo').addEventListener('click', e => { if (view === 'vip'){ e.preventDefault(); sceneTo('', 'Gula', 'Mesa abierta'); } });
-/* entrar directamente por #vip: el telón se abre solo sobre la cara VIP */
-if (view === 'vip'){
-  /* entrada directa en la VIP: el telón ya mide lo que medirá después (cambiarlo al final vaciaba el lienzo un fotograma: parpadeo),
-     los menús aparecen mientras termina de abrirse, como en la portada, y al acabar storyP deja scroll y telón al día */
-  const c = $('curtain'); document.body.classList.add('scene'); c.style.height = innerHeight*CURT_H + 'px';
-  $('vipL').textContent = 'Pública'; $('vipL').href = '#'; // si no, se veía «VIP» hasta el final de la apertura
-  /* se abre cuando la mesa ya está pintada y el velo de carga se ha ido, no sobre «Poniendo la mesa…» */
-  const go = () => { setTimeout(() => document.body.classList.add('revealed'), RM ? 0 : 700);
-    curtainTo(c, {cp: 0, co: 0}, {cp: innerWidth <= 600 ? .9 : .7, co: 0}, 1200).then(() => { document.body.classList.remove('scene'); storyP(); syncScene(); }); };
-  setTimeout(go, RM ? 0 : 650);
+/* index4: «Este mes» y «Lista de espera» bajan la página como bajarías tú, con la mesa pasando a cenital por el camino.
+   Si el telón aún no se ha abierto, primero se abre y luego baja. Cualquier rueda o toque tuyo corta el descenso */
+let glideRaf = 0;
+function glide(y){
+  cancelAnimationFrame(glideRaf);
+  return new Promise(res => {
+    const y0 = scrollY, dy = y - y0; if (Math.abs(dy) < 2 || RM){ scrollTo(0, y); res(); return; }
+    const ms = Math.min(1900, 900 + Math.abs(dy)*.9), t0 = performance.now();
+    const stop = () => { cancelAnimationFrame(glideRaf); off(); res(); };
+    const off = () => { removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+    addEventListener('wheel', stop, {passive: true}); addEventListener('touchstart', stop, {passive: true});
+    const f = now => { const t = Math.min(1, (now - t0)/ms); scrollTo(0, y0 + dy*easeS(t)); if (t < 1) glideRaf = requestAnimationFrame(f); else { off(); res(); } };
+    glideRaf = requestAnimationFrame(f);
+  });
 }
-$('joinL').addEventListener('click', e => { e.preventDefault(); const f = $('joinF'); f.hidden = !f.hidden; if (!f.hidden) $('joinI').focus(); });
+const whenOpen = () => new Promise(res => { if (lt >= PLAY_S){ res(); return; } playStory(); const f = () => lt >= PLAY_S ? setTimeout(res, 120) : requestAnimationFrame(f); f(); });
+const monthY = () => Math.round($('vipsec').getBoundingClientRect().top + scrollY);
+const wlOpen = () => !$('wlF').hidden || !$('wlM').hidden;
+function openWL(name){
+  $('vinfo').classList.remove('on');
+  if (!$('wlM').hidden){ toast('Ya estás en la lista. Te escribiremos.'); return; }
+  $('wlFor').hidden = !name; if (name) $('wlFor').innerHTML = `«${name}» es solo para la lista. <b>Apúntate y te avisamos.</b>`;
+  $('wlBtn').hidden = true; $('wlF').hidden = false; $('wlN').focus({preventScroll: true});
+}
+$('mesL').addEventListener('click', e => { e.preventDefault(); whenOpen().then(() => glide(monthY())); });
+$('wlL').addEventListener('click', e => { e.preventDefault(); whenOpen().then(() => glide(monthY())).then(() => openWL()); });
+document.querySelectorAll('.logo').forEach(l => l.addEventListener('click', e => { if (view === 'landing'){ e.preventDefault(); if (lt >= PLAY_S) glide(0); else playStory(); } }));
+/* las noches del mes que ya pasaron se apagan; la siguiente lleva «Próxima». Reservar va por la lista de espera */
+{ const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), EVM = new Date(2026, 11, 1); let next = false;
+  document.querySelectorAll('#vipsec .evs li').forEach(li => {
+    const d = new Date(EVM.getFullYear(), EVM.getMonth(), +li.querySelector('b').textContent), a = li.querySelector('a'), name = li.querySelector('h3').textContent;
+    if (d < today){ li.classList.add('past'); a.textContent = 'Pasada'; a.tabIndex = -1; }
+    else if (!next){ next = true; li.classList.add('next'); }
+    a.addEventListener('click', e => { e.preventDefault(); if (!li.classList.contains('past')) openWL(name); });
+  }); }
 $('joinF').addEventListener('submit', e => { e.preventDefault(); const m = $('joinI').value.match(/#?e-([a-z0-9]{4,16})/i);
   if (!m){ toast('Ese enlace no parece una invitación'); return; } $('joinF').hidden = true; $('joinI').value = ''; location.hash = 'e-' + m[1].toLowerCase(); });
 /* Portada sin scroll: la escena entera (se abre el telón, sube la cámara, se reparten los antifaces, se desvela la
@@ -1329,10 +1338,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('panel'
 let swap;
 addEventListener('hashchange', () => {
   sel = null; overview = false; $('panel').hidden = true;
-  const want = location.hash === '#vip' ? 'vip' : location.hash.length <= 1 ? 'landing' : null;
+  if (location.hash === '#vip'){ history.replaceState(null, '', location.pathname + location.search); return; } // enlaces viejos: ya estás en la VIP
   if (ownHash){ ownHash = false; route(); return; }                 // el propio cambio de escena, con el telón ya cerrado
   if (document.body.classList.contains('scene')) return;           // atrás/adelante en plena escena: syncScene lo hace al terminar
-  if (want && want !== view && stageView() && lt >= PLAY_S){ want === 'vip' ? sceneTo('vip', 'Gula VIP', 'Solo con invitación', true) : sceneTo('', 'Gula', 'Mesa abierta', true); return; }
   const go = () => { route(); scrollTo({top: 0, behavior: 'auto'}); };
   if (RM){ go(); return; }
   clearTimeout(swap); document.body.classList.add('leaving');
