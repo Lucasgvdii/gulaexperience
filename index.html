@@ -857,8 +857,8 @@ function loop(now){
   if (land){ const vipv = true; // index4: la portada es la cara VIP
     /* VIP: al bajar del todo (cenital) la mesa deja de girar; con un evento bajo el ratón gira hasta que la silla más cercana apunta hacia él.
        En cenital una silla de ángulo a se ve en pantalla con ángulo -(a + az), así que para apuntar a θ: az = -θ - a */
-    G.spin = (G.spin || 0) + dt*.16*(vipv ? 1 - s1 : 1);
-    if (vipv && G.aim != null && seatObjs.length){ let best = null;
+    G.spin = (G.spin || 0) + dt*.16; // la mesa no deja de girar: ayuda a la página
+    if (false && vipv && G.aim != null && seatObjs.length){ let best = null;
       seatObjs.forEach(o => { const d = angd(-G.aim - o.a, base.az + G.spin); if (!best || Math.abs(d) < Math.abs(best.d)) best = {d, k: o.k}; });
       G.spin += best.d*(RM ? 1 : 1 - Math.exp(-dt*5)); hover = best.k; } /* index2: gira siempre a la misma velocidad, también al acabar la escena */ tAz += G.spin; /* giro a velocidad constante (no ligado al scroll) hasta desvelarse la dirección, y frena suave */ tEl = base.el + (1.45 - base.el)*s1; tD = distFor(base.el, half)*(1 - s1) + distFor(1.45, half)*1.08*s1; lookT.set(0, TH*(.5 + .1*s1), 0); }
   if (fo){ tAz = Math.atan2(Math.cos(fo.a), Math.sin(fo.a)); const sh = (L/2 + CH)*.28; tEl = 1.4; tD = distFor(1.4, half)*1.08; lookT.set(Math.cos(fo.a)*sh, TH*.6, Math.sin(fo.a)*sh); }
@@ -874,7 +874,8 @@ function loop(now){
     const target = !started ? .6 : taken ? .03 : (hover === o.k || sel === o.k) ? .28 : 0;
     o.off += (target - o.off)*(started ? kk : 1);
     o.chair.position.z = -CH - o.off;
-    o.f = RM ? (taken ? 1 : 0) : Math.max(0, Math.min(1, o.f + (taken ? dt/1.1 : -dt/.5)));
+    const fl = taken || (land && !!G.liftSet && G.liftSet.has(o.k)); // hover de una noche: sube una máscara por plaza
+    o.f = RM ? (fl ? 1 : 0) : Math.max(0, Math.min(1, o.f + (fl ? dt/(.7 + o.k*.05) : -dt/.5)));
     const e2 = smooth(o.f);
     o.c += ((taken ? 1 : 0) - o.c)*kk; o.card.visible = o.c > .01; o.card.scale.setScalar(Math.max(o.c, .001));
     o.lift += (((hover === o.k || sel === o.k) && !taken ? 1 : 0) - o.lift)*kk;
@@ -1247,10 +1248,11 @@ document.querySelectorAll('#vipsec .evs li').forEach(li => {
   li.addEventListener('pointerenter', () => {
     $('vdD').textContent = li.dataset.d; $('vdT').textContent = li.querySelector('h3').textContent; $('vdX').textContent = li.dataset.x; $('vdN').textContent = li.dataset.n;
     if (!wlOpen()) $('vinfo').classList.add('on'); // con la lista de espera abierta, el texto de la izquierda no se cambia
-    const r = li.getBoundingClientRect(); if (G) G.aim = Math.atan2(-(r.top + r.height/2 - innerHeight/2), r.left - innerWidth/2);
+    /* tantas máscaras como plazas suben del plato y flotan sobre su silla; con más plazas que sillas, la mesa entera */
+    if (G){ const n = seatObjs.length, c = Math.min(n, parseInt(li.dataset.n, 10) || n); G.liftSet = new Set(Array.from({length: c}, (_, j) => 1 + Math.floor(j*n/c))); }
   });
 });
-$('vipsec').querySelector('.evs').addEventListener('pointerleave', () => { $('vinfo').classList.remove('on'); if (G) G.aim = null; hover = null; });
+$('vipsec').querySelector('.evs').addEventListener('pointerleave', () => { $('vinfo').classList.remove('on'); if (G) G.liftSet = null; hover = null; });
 /* Lista de espera VIP: va a un Google Form (las respuestas caen en su hoja). Google no contesta a otra web (no-cors),
    así que si el envío sale damos por buena la inscripción. Donde la página no puede enviar a Google (el artefacto de Claude),
    se ofrece el mismo formulario ya rellenado para terminarlo allí. */
